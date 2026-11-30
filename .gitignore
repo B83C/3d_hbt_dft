@@ -1,0 +1,25 @@
+# Copyrighted or licensed material: keep local only
+*.pdf
+siemens-3d-dft.html
+prebond-papers/
+open3dbench-references/papers/
+
+# Third-party clones and environments
+benchmarks/
+Open3DBench
+.venv/
+__pycache__/
+
+# Scratch, logs and run directories
+.txt/
+*.log
+*.err
+*.flag
+nix-setup.log
+smoke.log
+exp/w/
+exp/w_*/
+exp/work*/
+exp/timing/chip_work/
+exp/timing/prim_work/
+exp/t/

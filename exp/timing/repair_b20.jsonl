@@ -1,0 +1,16 @@
+{"tag": "b20_k16", "variant": "ctl_mux", "target_ns": 6.0, "pre_wns": -7.980558662021346, "post_wns": -5.503021305513512, "area_um2": 47678}
+{"tag": "b20_k16", "variant": "base", "target_ns": 6.0, "pre_wns": -7.109711687284804, "post_wns": -4.041060489504007, "area_um2": 42476}
+{"tag": "b20_k16", "variant": "ctl_tri", "target_ns": 6.0, "pre_wns": -7.36446258154172, "post_wns": -4.225488523124669, "area_um2": 42496}
+{"tag": "b20_k16", "variant": "obs_buf", "target_ns": 6.0, "pre_wns": -7.345976035391247, "post_wns": -4.118455026917913, "area_um2": 44690}
+{"tag": "b20_k16", "variant": "reuse", "target_ns": 6.0, "pre_wns": -8.486273257646467, "post_wns": -5.647929395142707, "area_um2": 52474}
+{"tag": "b20_k16", "variant": "proposed", "target_ns": 6.0, "pre_wns": -7.5962625006952775, "post_wns": -4.387209386625076, "area_um2": 44354}
+{"tag": "b20_k16", "variant": "obs_xor", "target_ns": 6.0, "pre_wns": -7.596723465308139, "post_wns": -4.386633402903611, "area_um2": 46870}
+{"tag": "b20_k1024", "variant": "base", "target_ns": 6.0, "pre_wns": -8.571975372143992, "post_wns": -4.587138798643174, "area_um2": 43409}
+{"tag": "b20_k1024", "variant": "obs_buf", "target_ns": 6.0, "pre_wns": -9.420612112600155, "post_wns": -4.884503162414864, "area_um2": 50445}
+{"tag": "b20_k1024", "variant": "ctl_tri", "target_ns": 6.0, "pre_wns": -9.469080010333956, "post_wns": -4.936334591919197, "area_um2": 43933}
+{"tag": "b20_k1024", "variant": "ctl_mux", "target_ns": 6.0, "pre_wns": -10.483931353132089, "post_wns": -8.321673363717178, "area_um2": 61802}
+{"tag": "b20_k1024", "variant": "proposed", "target_ns": 6.0, "pre_wns": -10.309868806051693, "post_wns": -5.185988674170516, "area_um2": 50498}
+{"tag": "b20_k1024", "variant": "reuse", "target_ns": 6.0, "pre_wns": -12.2134821269076, "post_wns": -8.827626879343956, "area_um2": 79033}
+{"tag": "b20_k1024", "variant": "obs_xor", "target_ns": 6.0, "pre_wns": -10.326960023865356, "post_wns": -5.195382937581372, "area_um2": 59591}
+
+[exited with code 0]
