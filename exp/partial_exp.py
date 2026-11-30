@@ -33,6 +33,8 @@ def main():
     ap.add_argument("--q", type=int, default=4)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workdir", default="work_partial")
+    ap.add_argument("--x-aware", action="store_true",
+                    help="pass uncontrolled inputs to quaigh as --x-inputs (needs the quaigh fork)")
     a = ap.parse_args()
     inputs, outputs, gates = parse_bench(a.bench)
     kind, arg = a.part.split(":", 1)
@@ -72,7 +74,11 @@ def main():
             tag = f"{name}_{kind}{os.path.basename(arg)}_{sel}_c{fc:g}_o{fob:g}"
             p = os.path.join(a.workdir, tag + ".bench")
             open(p, "w").write(text)
-            r = subprocess.run(["quaigh", "atpg", p, "-o", p + ".test"], capture_output=True, text=True)
+            cmd = ["quaigh", "atpg", p, "-o", p + ".test"]
+            if a.x_aware and free:
+                open(p + ".x", "w").write("\n".join(free) + "\n")
+                cmd += ["--x-inputs", p + ".x"]
+            r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode:
                 sys.exit(r.stderr[-1500:])
             ii, oo, gg = parse_bench(p)
@@ -84,6 +90,7 @@ def main():
             det_free, _ = fs.coverage(sites, list(D.gates))
             print(json.dumps(dict(
                 bench=name, part=a.part, select=sel, frac=f, ctl_frac=fc, obs_frac=fob, q=a.q,
+                x_aware=a.x_aware,
                 die_gates=len(D.gates), cut_in=len(D.cut_in), cut_out=len(D.cut_out),
                 ctl_signals=len(ci), obs_signals=len(co), new_cells=nc + nco,
                 patterns=len(pats), faults=tot,

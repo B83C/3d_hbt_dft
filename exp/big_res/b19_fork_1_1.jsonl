@@ -1,0 +1,1 @@
+{"bench": "b19_C", "part": "file:parts/b19_k4096.txt", "select": "cone", "frac": 1.0, "ctl_frac": 1.0, "obs_frac": 1.0, "q": 4, "die_gates": 112312, "cut_in": 9281, "cut_out": 7751, "ctl_signals": 9281, "obs_signals": 7751, "new_cells": 0, "patterns": 8945, "faults": 509344, "cov_x": 99.74, "cov_if_free": 99.74, "t_s": 2262.4}
