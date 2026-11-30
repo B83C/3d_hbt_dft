@@ -186,3 +186,44 @@ ideal, with no clock-tree synthesis. Both choices apply equally to every variant
   compaction leaf behind each buffer tap. With every DFT cell counted (`area_table.md`), the small tri-state
   plus buffer tap plus XOR leaf adds about 60 % at hybrid-bond density, against 66–68 % for MUX + XOR. The
   tri-state scheme wins on timing, not area. See `area_study.md` for the per-signal area model.
+
+# Timing on real 3D placements (Open3DBench, NanGate45_3D, wn)
+
+Script: `o3d_timing.tcl` (one variant), `run_o3d_timing.sh` (sweep). Raw rows: `o3d_timing.jsonl`.
+
+Placements are Open3DBench's converted ICCAD contest outputs: ibex placed by `cadb1021`, aes by `cadb1051`.
+The flow loads them with Open3DBench's own two-die technology files, liberty files, clock constraints and
+layer RC, then estimates wire parasitics from placement. Hybrid-bond terminals (HBT_BOTIN, HBT_TOPIN) are
+Open3DBench's ideal zero-delay cells.
+
+DFT is added as real cells at every bond terminal's location:
+- **MUX control (papers 11/13):** MUX2_X1 on the receiving die, after the terminal, with select held at functional.
+- **Injector load:** an INV_X1 input (1.7 fF) on the net. This is conservative: the SPICE pass gate is about 0.5 fF.
+- **Observation tap:** an XOR2_X1 input (2.2 fF) on the sending half of the net.
+
+No resizing or repair is run. The numbers are the raw delay cost on the placement as given.
+
+| Design | Cross-die nets | Clock | Min period, as placed | Bond crossings on critical path |
+| --- | --- | --- | --- | --- |
+| ibex | 1,599 | 2.20 ns | 2.147 ns | 5 |
+| aes | 2,883 | 0.82 ns | 0.895 ns | 3 |
+
+| Scheme | ibex period change | aes period change |
+| --- | --- | --- |
+| Injector load only | +0.6 % | +3.2 % |
+| Observation XOR tap only | +1.6 % | +4.1 % |
+| Injector + XOR tap (proposed) | +2.3 % | +8.3 % |
+| MUX control only | +58.1 % | +112.8 % |
+| MUX + XOR tap (papers 11/13) | +59.8 % | +118.0 % |
+
+## Takeaways
+
+- **On real contest placements the series MUX is far worse than on ITC99.** It costs 58 % of the clock period on
+  ibex and 113 % on aes, because the design has slack only where the placer left it, and MUX delay is about a
+  quarter of aes's 0.82 ns cycle.
+- **The proposed scheme costs 2.3 % on ibex and 8.3 % on aes, before any repair.** The injector here is a
+  conservative 1.7 fF load; the SPICE pass gate is about a third of that.
+- **Observation now costs more than control.** The XOR leaf input (2.2 fF) is the larger load. A buffered tap,
+  or a smaller compaction cell, would lower it further.
+- **aes is the hard case.** At 0.22 cross-die nets per cell and a 0.82 ns clock, every femtofarad on a
+  critical crossing shows. Timing repair, which the ITC99 runs showed absorbs most load-only cost, is the next check.

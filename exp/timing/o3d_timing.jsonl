@@ -1,0 +1,12 @@
+{"design": "ibex", "variant": "base", "hbt": 1599, "period": 2.200000, "wns": 0.05259970385910204, "tns": 0.0, "min_period": 2.1474002961408982, "crit_hbt": 5, "crit_pins": 26}
+{"design": "ibex", "variant": "tap", "hbt": 1599, "period": 2.200000, "wns": 0.01755617922952518, "tns": 0.0, "min_period": 2.182443820770475, "crit_hbt": 5, "crit_pins": 26}
+{"design": "ibex", "variant": "inj", "hbt": 1599, "period": 2.200000, "wns": 0.03942890570087327, "tns": 0.0, "min_period": 2.1605710942991267, "crit_hbt": 5, "crit_pins": 26}
+{"design": "ibex", "variant": "inj_tap", "hbt": 1599, "period": 2.200000, "wns": 0.0037219117730162283, "tns": 0.0, "min_period": 2.196278088226984, "crit_hbt": 5, "crit_pins": 26}
+{"design": "ibex", "variant": "mux", "hbt": 1599, "period": 2.200000, "wns": -1.194511190437782, "tns": -913.3691750343253, "min_period": 3.3945111904377825, "crit_hbt": 5, "crit_pins": 36}
+{"design": "ibex", "variant": "mux_tap", "hbt": 1599, "period": 2.200000, "wns": -1.2317827106961887, "tns": -952.6059144468775, "min_period": 3.431782710696189, "crit_hbt": 5, "crit_pins": 36}
+{"design": "aes", "variant": "base", "hbt": 2883, "period": 0.820000, "wns": -0.07497336297332834, "tns": -1.2673618069279917, "min_period": 0.8949733629733283, "crit_hbt": 3, "crit_pins": 38}
+{"design": "aes", "variant": "inj", "hbt": 2883, "period": 0.820000, "wns": -0.10398787680831743, "tns": -1.8299433597503507, "min_period": 0.9239878768083174, "crit_hbt": 4, "crit_pins": 40}
+{"design": "aes", "variant": "mux", "hbt": 2883, "period": 0.820000, "wns": -1.0845571414598478, "tns": -135.2871133412285, "min_period": 1.904557141459848, "crit_hbt": 6, "crit_pins": 52}
+{"design": "aes", "variant": "tap", "hbt": 2883, "period": 0.820000, "wns": -0.111509304945966, "tns": -2.807710365897323, "min_period": 0.931509304945966, "crit_hbt": 4, "crit_pins": 40}
+{"design": "aes", "variant": "inj_tap", "hbt": 2883, "period": 0.820000, "wns": -0.1494934218728819, "tns": -4.024551916750146, "min_period": 0.9694934218728819, "crit_hbt": 4, "crit_pins": 40}
+{"design": "aes", "variant": "mux_tap", "hbt": 2883, "period": 0.820000, "wns": -1.1307690659438079, "tns": -138.74676023034465, "min_period": 1.950769065943808, "crit_hbt": 6, "crit_pins": 52}
