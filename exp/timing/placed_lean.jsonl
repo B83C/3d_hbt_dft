@@ -1,0 +1,12 @@
+{"bench": "b17", "k": 16, "variant": "lean", "corner": "tt_025C_1v80", "target_ns": 6.0, "placed_wns": -11.345756655315377, "post_wns": -3.6797317345825267, "area_um2": 116845}
+{"bench": "b17", "k": 16, "variant": "lean", "corner": "ss_100C_1v60", "target_ns": 12.0, "placed_wns": -21.532657155681804, "post_wns": -6.3514244550386865, "area_um2": 118048}
+{"bench": "b17", "k": 1024, "variant": "lean", "corner": "tt_025C_1v80", "target_ns": 6.0, "placed_wns": -12.143276949915284, "post_wns": -4.248009619860736, "area_um2": 135352}
+{"bench": "b17", "k": 1024, "variant": "lean", "corner": "ss_100C_1v60", "target_ns": 12.0, "placed_wns": -23.527680025721647, "post_wns": -7.145711780099451, "area_um2": 138447}
+{"bench": "b20", "k": 16, "variant": "lean", "corner": "ss_100C_1v60", "target_ns": 12.0, "placed_wns": -19.32883774412001, "post_wns": -8.576973152252993, "area_um2": 51345}
+{"bench": "b20", "k": 1024, "variant": "lean", "corner": "ss_100C_1v60", "target_ns": 12.0, "placed_wns": -24.370733676473673, "post_wns": -9.407134892878464, "area_um2": 63779}
+{"bench": "b20", "k": 1024, "variant": "lean", "corner": "tt_025C_1v80", "target_ns": 6.0, "placed_wns": -11.239965720752922, "post_wns": -5.108080769615504, "area_um2": 61557}
+{"bench": "b20", "k": 16, "variant": "lean", "corner": "tt_025C_1v80", "target_ns": 6.0, "placed_wns": -8.809515144497196, "post_wns": -4.447348393213029, "area_um2": 50371}
+{"bench": "b22", "k": 16, "variant": "lean", "corner": "ss_100C_1v60", "target_ns": 12.0, "placed_wns": -20.238041149085305, "post_wns": -4.868203755684759, "area_um2": 72082}
+{"bench": "b22", "k": 1024, "variant": "lean", "corner": "ss_100C_1v60", "target_ns": 12.0, "placed_wns": -24.08262102347245, "post_wns": -5.867625662539487, "area_um2": 91222}
+{"bench": "b22", "k": 16, "variant": "lean", "corner": "tt_025C_1v80", "target_ns": 6.0, "placed_wns": -10.51059624640246, "post_wns": -2.8699772259944516, "area_um2": 73888}
+{"bench": "b22", "k": 1024, "variant": "lean", "corner": "tt_025C_1v80", "target_ns": 6.0, "placed_wns": -12.616315460555496, "post_wns": -3.7463251339289827, "area_um2": 88673}

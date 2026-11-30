@@ -1,0 +1,3 @@
+{"bench": "b20_C", "model": "undivided", "patterns": 3446, "sa_cov": 98.88, "tf_cov": 60.46, "faults": 86728, "t_s": 537.6}
+{"bench": "b20_C", "model": "die0 ctl 1 obs 1", "part": "file:parts/b20_k1024.txt", "cut_in": 1143, "cut_out": 969, "flops_on_die": 225, "flops_d_off_die": 36, "patterns": 1930, "sa_cov": 99.87, "tf_cov": 33.2, "faults": 43752, "t_s": 30.6}
+{"bench": "b20_C", "model": "die0 ctl 1 obs 0.75", "part": "file:parts/b20_k1024.txt", "cut_in": 1143, "cut_out": 969, "flops_on_die": 225, "flops_d_off_die": 36, "patterns": 1916, "sa_cov": 97.84, "tf_cov": 33.98, "faults": 43634, "t_s": 31.8}

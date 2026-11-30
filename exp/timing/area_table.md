@@ -31,3 +31,22 @@ observed signal behind buffer taps. Means over b17, b20, b22.
 | k=1024 | ss | Observe: buffer tap + XOR leaf | -0.8 % | +42.4 % |
 | k=1024 | ss | ebufn_1 + buffer tap + XOR leaf | +2.2 % | +78.0 % |
 | k=1024 | ss | einvn_0 + buffer tap + XOR leaf | +1.9 % | +60.4 % |
+
+## Lean variant (placed, all DFT cells counted)
+
+Means over b17, b20, b22.
+
+| Density | Corner | Scheme | Period change | Area change |
+|---|---|---|---|---|
+| k=16 | tt | MUX + XOR (papers 11/13) | +13.0 % | +15.5 % |
+| k=16 | tt | einvn_0 + buffer tap + XOR leaf | +0.2 % | +16.2 % |
+| k=16 | tt | Lean: einvn_0 + XOR leaf on the net | +1.0 % | +14.7 % |
+| k=16 | ss | MUX + XOR (papers 11/13) | +12.2 % | +16.6 % |
+| k=16 | ss | einvn_0 + buffer tap + XOR leaf | -0.1 % | +17.9 % |
+| k=16 | ss | Lean: einvn_0 + XOR leaf on the net | +0.8 % | +13.4 % |
+| k=1024 | tt | MUX + XOR (papers 11/13) | +43.5 % | +68.0 % |
+| k=1024 | tt | einvn_0 + buffer tap + XOR leaf | +3.9 % | +59.4 % |
+| k=1024 | tt | Lean: einvn_0 + XOR leaf on the net | +6.7 % | +49.3 % |
+| k=1024 | ss | MUX + XOR (papers 11/13) | +39.2 % | +66.0 % |
+| k=1024 | ss | einvn_0 + buffer tap + XOR leaf | +1.9 % | +60.4 % |
+| k=1024 | ss | Lean: einvn_0 + XOR leaf on the net | +3.3 % | +49.2 % |
