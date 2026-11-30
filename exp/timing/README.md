@@ -227,3 +227,22 @@ No resizing or repair is run. The numbers are the raw delay cost on the placemen
   or a smaller compaction cell, would lower it further.
 - **aes is the hard case.** At 0.22 cross-die nets per cell and a 0.82 ns clock, every femtofarad on a
   critical crossing shows. Timing repair, which the ITC99 runs showed absorbs most load-only cost, is the next check.
+
+## After bounded timing repair (real 3D placements)
+
+OpenROAD's full `repair_timing` stalled at its first iteration for three hours on these placements. A bounded repair
+does run: `repair_design`, then `repair_timing -sequence "sizeup,swap" -max_passes 200`, without legalization, since
+the 3D placement keeps both dies in one plane. Each variant is repaired on its own. ibex without MUXes already meets its
+2.2 ns clock, so repair leaves it unchanged. Raw rows: `o3d_fastrepair.jsonl`.
+
+| Scheme | aes min period | Change vs no DFT | ibex min period | Change vs no DFT |
+| --- | --- | --- | --- | --- |
+| No DFT | 0.889 ns | – | 2.147 ns | – |
+| Injector only | 0.901 ns | +1.4 % | 2.161 ns | +0.6 % |
+| Injector + XOR tap (proposed) | 0.933 ns | +5.0 % | 2.196 ns | +2.3 % |
+| MUX + XOR tap (papers 11/13) | 1.372 ns | +54.3 % | 2.974 ns | +38.5 % |
+
+Repair recovers part of every scheme's cost, but the series MUX still costs about half of aes's clock period. The
+proposed scheme ends at 5 % on aes and 2.3 % on ibex, and its injector here is a conservative 1.7 fF stand-in. With
+ATPG-guided observation (`../night_results.md`) about half of the XOR taps go away, which should cut the tap share
+of that cost roughly in half.
