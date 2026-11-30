@@ -14,13 +14,15 @@ nand2_1, 3.75 µm². The custom transmission gate is an estimate, not a library 
 | mux2_1 | control, papers 11/13 | 11.26 | 3.0 | 1.56 (A0 pin) | yes, in series |
 | ebufn_1 | control, tri-state injector | 10.01 | 2.7 | 2.26 | no, load only |
 | einvn_0 | control, smallest tri-state | 5.00 | 1.3 | 1.46 | no, load only |
-| Custom transmission gate (estimate) | control | about 3.75 | about 1.0 | about 0.5–1 | no, load only |
+| Custom transmission gate | control | about 3.75 alone; about 2.2 in a 4-bit cell (estimate) | 1.0 / 0.6 | about 0.5 (from SPICE: +1.0 ps) | no, load only |
 | xor2_1 | observation, compaction leaf | 8.76 | 2.3 | 4.38 | no, load only |
 | buf_1 tap | isolates the XOR leaf | 3.75 | 1.0 | 2.10 | no, load only |
 
-The transmission gate is two transistors. In this library's 2.72 µm row and 0.46 µm site, a cell that small
-is limited by pin access to about the size of inv_1, so it is estimated at inv_1's area. It also needs a
-complementary enable pair, which is shared by all injectors and not counted per signal.
+The transmission gate is two transistors, validated in SPICE (`../spice/README.md`): +1.0 ps post-bond, 3–16 pA
+leakage, and fast pre-bond drive. In this library's 2.72 µm row and 0.46 µm site, a single-bit cell is limited by
+pin access to about inv_1's size. A 4-bit cell sharing the enable pair, as multi-bit flip-flops do, would need about
+7 sites, roughly 2.2 µm² per signal. That is a layout estimate, not a drawn cell. The complementary enable pair is
+shared by all injectors and not counted per signal.
 
 ## Per-signal totals
 
@@ -31,7 +33,8 @@ complementary enable pair, which is shared by all injectors and not counted per 
 | einvn_0 + buffer tap | einvn_0 | buf_1 + xor2_1 | 4.7 | +2 to +4 % |
 | Lean: einvn_0 + XOR leaf | einvn_0 | xor2_1 | 3.7 | see placed "lean" run |
 | Lean, 75 % observed | einvn_0 | 0.75 × xor2_1 | 3.1 | slightly below lean |
-| Transmission gate + XOR leaf, 75 % observed | custom TG | 0.75 × xor2_1 | 2.8 | estimate only |
+| Transmission gate + XOR leaf, 75 % observed | custom TG | 0.75 × xor2_1 | 2.8 | +1.0 ps per crossing (SPICE) |
+| 4-bit TG cell + XOR leaf, 75 % observed | 4-bit TG cell | 0.75 × xor2_1 | 2.3 | as above; layout estimate |
 
 ## Scaled to the target (5 M gates, 500 k cross-die signals)
 
@@ -44,6 +47,7 @@ Per-signal cost × 500 k signals, against 5 M GE of logic:
 | Lean | 1.8 M | about 37 % |
 | Lean, 75 % observed | 1.6 M | about 31 % |
 | Transmission gate + XOR leaf, 75 % observed | 1.4 M | about 28 % |
+| 4-bit TG cell + XOR leaf, 75 % observed | 1.2 M | about 23 % |
 
 This assumes the target's "5 M gates" means NAND2 equivalents, and it counts logic only. Memories,
 macros and routing make total die area larger, so the share of the whole die is smaller.
@@ -54,6 +58,8 @@ macros and routing make total die area larger, so the share of the whole die is 
   leanest standard-cell option adds roughly a third of the logic.
 - **Observation dominates once control is a small injector.** The XOR leaf is about 2.3 GE, larger than any
   injector. Pruning to the 75 % largest-cone outputs (`../partial_results.md`) is the cheapest saving found so far.
+- **The injector is now small; observation is the bulk.** With a TG injector, the XOR leaf is about 75 % of the
+  per-signal area. A custom compaction cell is the remaining lever.
 - **Cell design is the next lever.** A transistor-level XOR leaf (pass-transistor style, 4–6 devices) or an
   injector built into the bond-pad cell would cut the per-signal cost below what standard cells allow.
 - **The tri-state advantage is timing, not area.** It removes the series MUX, which is what makes the papers'

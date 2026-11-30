@@ -1,0 +1,11 @@
+80:        L.append(".control\nop\nprint v(hb) i(Vinj) i(Vrx)" +
+{'corner': 'tt', 'variant': 'none', 'tpd_ps': 168.6, 'float_rx_uA': 4.23}
+{'corner': 'tt', 'variant': 'mux', 'tpd_ps': 282.7}
+{'corner': 'tt', 'variant': 'einv', 'tpd_ps': 171.4, 'leak_nA': 0.009, 'fight_net_V': 0.02330972, 'prebond_tpd_ps': 229.6}
+{'corner': 'tt', 'variant': 'tg', 'tpd_ps': 169.6, 'leak_nA': 0.016, 'fight_net_V': 1.4477, 'prebond_tpd_ps': 171.5}
+{'corner': 'ss', 'variant': 'none', 'tpd_ps': 251.1, 'float_rx_uA': 1.1}
+{'corner': 'ss', 'variant': 'mux', 'tpd_ps': 435.8}
+{'corner': 'ss', 'variant': 'einv', 'tpd_ps': 255.2, 'leak_nA': 0.008, 'fight_net_V': 0.0241628, 'prebond_tpd_ps': 353.5}
+{'corner': 'ss', 'variant': 'tg', 'tpd_ps': 252.6, 'leak_nA': 0.003, 'fight_net_V': 1.501276, 'prebond_tpd_ps': 274.7}
+
+[exited with code 0]
