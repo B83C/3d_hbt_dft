@@ -108,6 +108,20 @@ if {[string match "*inj*" $variant] || [string match "*tap*" $variant]} {
 }
 
 estimate_parasitics -placement
+if {[info exists ::env(REPAIR)] && $::env(REPAIR) eq "1"} {
+  # Resizing and buffering toward the SDC clock, without legalization: the 3D placement keeps both
+  # dies in one plane, so detailed placement would push cells across dies. Positions stay as placed.
+  puts "AREA_BEFORE [sta::format_area [rsz::design_area] 0]"
+  repair_design
+  if {[info exists ::env(REPAIR_FAST)] && $::env(REPAIR_FAST) eq "1"} {
+    # sizing and pin swapping only, bounded passes: the full repair stalls on these 3D placements
+    repair_timing -setup -setup_margin 0 -sequence "sizeup,swap" -max_passes 200
+  } else {
+    repair_timing -setup -setup_margin 0
+  }
+  estimate_parasitics -placement
+  puts "AREA_AFTER [sta::format_area [rsz::design_area] 0]"
+}
 set clk [lindex [all_clocks] 0]
 set period [get_property $clk period]
 set wns [sta::worst_slack -max]

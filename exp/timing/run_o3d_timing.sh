@@ -10,12 +10,12 @@ mkdir -p o3d_timing_logs
 {
 for spec in "ibex cadb1021/ibex.def ibex_core/ibex_core.sdc" "aes cadb1051/aes.def aes_cipher_top/aes_cipher_top.sdc"; do
   set -- $spec
-  for v in base mux inj tap inj_tap mux_tap; do echo "$1 $D/$2 $S/$3 $v"; done
+  for v in ${VARIANTS:-base mux inj tap inj_tap mux_tap}; do echo "$1 $D/$2 $S/$3 $v"; done
 done
 } | xargs -P ${PAR:-6} -L 1 bash -c '
-  INJ_FF=0.5 TAP_FF=2.23 DEF=$1 SDC=$2 VARIANT=$3 timeout 3600 openroad -no_init -exit o3d_timing.tcl > o3d_timing_logs/$0_$3.log 2>&1
-  log=o3d_timing_logs/$0_$3.log
+  log=o3d_timing_logs/$0_$3${TAG:-}.log
+  INJ_FF=0.5 TAP_FF=2.23 DEF=$1 SDC=$2 VARIANT=$3 timeout ${TMO:-10800} openroad -no_init -exit o3d_timing.tcl > $log 2>&1
   g() { v=$(grep -oP "^$1 \K\S+" $log | tail -1); echo ${v:-null}; }
-  echo "{\"design\": \"$0\", \"variant\": \"$3\", \"hbt\": $(g HBT_COUNT), \"period\": $(g PERIOD), \"wns\": $(g WNS), \"tns\": $(g TNS), \"min_period\": $(g MIN_PERIOD), \"crit_hbt\": $(g CRIT_HBT), \"crit_pins\": $(g CRIT_PINS)}"
-' > o3d_timing.jsonl
-touch o3d_timing.done
+  echo "{\"design\": \"$0\", \"variant\": \"$3\", \"hbt\": $(g HBT_COUNT), \"period\": $(g PERIOD), \"wns\": $(g WNS), \"tns\": $(g TNS), \"min_period\": $(g MIN_PERIOD), \"crit_hbt\": $(g CRIT_HBT), \"crit_pins\": $(g CRIT_PINS), \"area_before\": $(g AREA_BEFORE), \"area_after\": $(g AREA_AFTER), \"repair\": \"${REPAIR:-0}\"}"
+' > ${OUT:-o3d_timing.jsonl}
+touch ${OUT:-o3d_timing.jsonl}.done

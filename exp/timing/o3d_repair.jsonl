@@ -1,0 +1,5 @@
+{"design": "ibex", "variant": "base", "hbt": 1599, "period": 2.200000, "wns": 0.05259970385910204, "tns": 0.0, "min_period": 2.1474002961408982, "crit_hbt": 3, "crit_pins": 22, "area_before": 34432, "area_after": 34445, "repair": "1"}
+{"design": "ibex", "variant": "inj_tap", "hbt": 1599, "period": 2.200000, "wns": 0.0037219117730162283, "tns": 0.0, "min_period": 2.196278088226984, "crit_hbt": 3, "crit_pins": 22, "area_before": 37835, "area_after": 37849, "repair": "1"}
+{"design": "ibex", "variant": "mux_tap", "hbt": 1599, "period": null, "wns": null, "tns": null, "min_period": null, "crit_hbt": null, "crit_pins": null, "area_before": 39962, "area_after": null, "repair": "1"}
+{"design": "aes", "variant": "base", "hbt": 2883, "period": null, "wns": null, "tns": null, "min_period": null, "crit_hbt": null, "crit_pins": null, "area_before": 25489, "area_after": null, "repair": "1"}
+{"design": "aes", "variant": "inj_tap", "hbt": 2883, "period": null, "wns": null, "tns": null, "min_period": null, "crit_hbt": null, "crit_pins": null, "area_before": 31624, "area_after": null, "repair": "1"}
