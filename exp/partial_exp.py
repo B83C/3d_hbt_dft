@@ -28,6 +28,7 @@ def main():
     ap.add_argument("bench")
     ap.add_argument("--part", required=True, help="cluster:S or file:PATH")
     ap.add_argument("--fracs", default="0,0.25,0.5,0.75,0.9,1.0")
+    ap.add_argument("--pairs", default="", help="ctl:obs fraction pairs, e.g. 1:0.5,0.9:1; overrides --fracs")
     ap.add_argument("--select", default="cone,random")
     ap.add_argument("--q", type=int, default=4)
     ap.add_argument("--seed", type=int, default=1)
@@ -52,12 +53,15 @@ def main():
             ins_order, outs_order = D.cut_in[:], D.cut_out[:]
             rng.shuffle(ins_order)
             rng.shuffle(outs_order)
-        for f in map(float, a.fracs.split(",")):
-            if sel == "random" and f in (0.0, 1.0) and "cone" in a.select:
+        pairs = ([tuple(map(float, x.split(":"))) for x in a.pairs.split(",")] if a.pairs
+                 else [(f, f) for f in map(float, a.fracs.split(","))])
+        for fc, fob in pairs:
+            f = fc if fc == fob else None
+            if sel == "random" and fc == fob and fc in (0.0, 1.0) and "cone" in a.select:
                 continue  # identical to the cone rows
             t0 = time.time()
-            ci = ins_order[: round(f * len(ins_order))]
-            co = outs_order[: round(f * len(outs_order))]
+            ci = ins_order[: round(fc * len(ins_order))]
+            co = outs_order[: round(fob * len(outs_order))]
             ctl, nc, _ = assign(ci, fo, D.pis, fo, "wcm", a.q, 1.0, random.Random(a.seed))
             obs, nco, _ = assign(co, fi, D.pos, fi, "wcm", a.q, 1.0, random.Random(a.seed + 1))
             text, _ = build_netlist(D, ctl, obs)
@@ -65,7 +69,7 @@ def main():
             # uncontrolled inbound signals: free inputs for ATPG, X for grading
             hdr = "".join(f"INPUT({s})\n" for s in free)
             text = hdr + text
-            tag = f"{name}_{kind}{os.path.basename(arg)}_{sel}_f{f:g}"
+            tag = f"{name}_{kind}{os.path.basename(arg)}_{sel}_c{fc:g}_o{fob:g}"
             p = os.path.join(a.workdir, tag + ".bench")
             open(p, "w").write(text)
             r = subprocess.run(["quaigh", "atpg", p, "-o", p + ".test"], capture_output=True, text=True)
@@ -79,7 +83,7 @@ def main():
             fs.good(pats, [])
             det_free, _ = fs.coverage(sites, list(D.gates))
             print(json.dumps(dict(
-                bench=name, part=a.part, select=sel, frac=f, q=a.q,
+                bench=name, part=a.part, select=sel, frac=f, ctl_frac=fc, obs_frac=fob, q=a.q,
                 die_gates=len(D.gates), cut_in=len(D.cut_in), cut_out=len(D.cut_out),
                 ctl_signals=len(ci), obs_signals=len(co), new_cells=nc + nco,
                 patterns=len(pats), faults=tot,
