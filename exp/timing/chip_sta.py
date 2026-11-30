@@ -139,7 +139,9 @@ VARIANTS = {  # name: (control primitive on receiving side, observation primitiv
     "obs_buf": (None, "buf"),
     "reuse": ("mux", "xor"),      # papers 11/13: MUX control, XOR-into-scan-cell observation
     "proposed": ("tri", "buf"),   # tri-state injector + min-size buffer tap feeding the XOR tree
+    "proposed_small": ("tri0", "buf"),  # same with the smallest tri-state, einvn_0
 }
+TRI_CAPS_PF = {"tri": TRI_CAP_PF, "tri0": 0.001455}  # ebufn_1 / einvn_0 Z pin, tt
 
 
 def write_variant(path, head, insts, cross, variant):
@@ -169,7 +171,7 @@ def write_variant(path, head, insts, cross, variant):
 
 
 def sta(lib, vpath, cross, variant, hb_pf, period, workdir, tag, want_path=False):
-    extra_c = TRI_CAP_PF if VARIANTS[variant][0] == "tri" else 0.0
+    extra_c = TRI_CAPS_PF.get(VARIANTS[variant][0], 0.0)
     loads = [f"set_load {hb_pf + extra_c:.6f} [get_nets {{{n}}}]" for n in cross]
     open(os.path.join(workdir, f"{tag.replace('_probe', '')}_{variant}.loads.tcl"), "w").write("\n".join(loads) + "\n")
     tcl = f"""read_liberty {lib}

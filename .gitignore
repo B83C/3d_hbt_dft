@@ -23,3 +23,5 @@ exp/work*/
 exp/timing/chip_work/
 exp/timing/prim_work/
 exp/t/
+exp/timing/placed_logs/
+exp/timing/placed_jobs.txt
