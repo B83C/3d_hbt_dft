@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--select", default="cone,random")
     ap.add_argument("--q", type=int, default=4)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--die", type=int, default=0, help="die to evaluate")
     ap.add_argument("--workdir", default="work_partial")
     ap.add_argument("--x-aware", action="store_true",
                     help="pass uncontrolled inputs to quaigh as --x-inputs (needs the quaigh fork)")
@@ -40,10 +41,10 @@ def main():
     kind, arg = a.part.split(":", 1)
     die = (cluster_partition(inputs, gates, int(arg), random.Random(a.seed)) if kind == "cluster"
            else read_partition(arg, gates, inputs))
-    D = Die(inputs, outputs, gates, die, 0)
+    D = Die(inputs, outputs, gates, die, a.die)
     fo = D.fanout_cones(D.cut_in + D.pis)
     fi = D.fanin_cones(D.cut_out + D.pos)
-    sites = list(D.gates) + list(D.pis)
+    sites = [g for g in D.gates if D.gates[g][0] not in ("VDD", "GND")] + list(D.pis)
     name = os.path.basename(a.bench).split(".")[0]
     os.makedirs(a.workdir, exist_ok=True)
     for sel in a.select.split(","):
@@ -71,7 +72,7 @@ def main():
             # uncontrolled inbound signals: free inputs for ATPG, X for grading
             hdr = "".join(f"INPUT({s})\n" for s in free)
             text = hdr + text
-            tag = f"{name}_{kind}{os.path.basename(arg)}_{sel}_c{fc:g}_o{fob:g}"
+            tag = f"{name}_d{a.die}_{kind}{os.path.basename(arg)}_{sel}_c{fc:g}_o{fob:g}"
             p = os.path.join(a.workdir, tag + ".bench")
             open(p, "w").write(text)
             cmd = ["quaigh", "atpg", p, "-o", p + ".test"]
@@ -89,7 +90,7 @@ def main():
             fs.good(pats, [])
             det_free, _ = fs.coverage(sites, list(D.gates))
             print(json.dumps(dict(
-                bench=name, part=a.part, select=sel, frac=f, ctl_frac=fc, obs_frac=fob, q=a.q,
+                bench=name, die=a.die, part=a.part, select=sel, frac=f, ctl_frac=fc, obs_frac=fob, q=a.q,
                 x_aware=a.x_aware,
                 die_gates=len(D.gates), cut_in=len(D.cut_in), cut_out=len(D.cut_out),
                 ctl_signals=len(ci), obs_signals=len(co), new_cells=nc + nco,

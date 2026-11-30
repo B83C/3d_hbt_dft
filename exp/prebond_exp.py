@@ -36,6 +36,10 @@ def parse_bench(path):
         elif line.startswith("OUTPUT("):
             outputs.append(line[7:-1].strip())
         else:
+            c = re.match(r"^\s*(\S+)\s*=\s*(vdd|gnd)\s*$", line, re.I)
+            if c:
+                gates[c.group(1)] = (c.group(2).upper(), [])
+                continue
             m = GATE_RE.match(line)
             if not m:
                 raise ValueError(f"cannot parse: {line}")

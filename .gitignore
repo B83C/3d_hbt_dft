@@ -32,3 +32,6 @@ exp/w_big/
 exp/w_tf/
 exp/w_split/
 exp/w_split*/
+tools/
+exp/o3d_data/
+exp/w_o3d/

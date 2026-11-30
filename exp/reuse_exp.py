@@ -45,6 +45,17 @@ def read_partition(path, gates, inputs):
                 first[i] = die[g]
     for i in inputs:
         die[i] = first.get(i, 0)
+    iod = re.sub(r"\.die$", ".iodie", path)
+    if iod != path and os.path.exists(iod):
+        # flip-flop pseudo inputs and outputs live on the die of their flip-flop
+        outdie = {}
+        for line in open(iod):
+            k, n, d = line.split()
+            if k == "I":
+                die[n] = int(d)
+            else:
+                outdie[n] = int(d)
+        die["__outdie__"] = outdie
     return die
 
 
@@ -79,7 +90,11 @@ class Die:
             if die[g] != d:
                 off.update(i for i in ins if die.get(i) == d)
         po_set = set(outputs)
-        self.cut_out = sorted(n for n in off if n in self.gates and n not in po_set)
+        outdie = die.get("__outdie__", {})
+        # a pseudo output belongs to the die of its flip-flop, not of its driver
+        self.pos = [o for o in outputs if outdie.get(o, die.get(o)) == d]
+        cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
+        self.cut_out = sorted({n for n in off if n in self.gates and n not in po_set} | cross_po)
         # gate index for bitsets
         self.order = self._topo()
         self.bit = {g: 1 << k for k, g in enumerate(self.order)}
@@ -191,7 +206,10 @@ def build_netlist(D, ctl, obs):
             rename[s] = c
     for g in D.order:
         typ, a = D.gates[g]
-        lines.append(f"{g} = {typ}({', '.join(rename.get(i, i) for i in a)})")
+        if typ in ("VDD", "GND"):
+            lines.append(f"{g} = {typ.lower()}")
+        else:
+            lines.append(f"{g} = {typ}({', '.join(rename.get(i, i) for i in a)})")
     groups = collections.defaultdict(list)
     for s, c in obs.items():
         groups[c].append(s)
