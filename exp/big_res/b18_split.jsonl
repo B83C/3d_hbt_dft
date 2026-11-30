@@ -1,0 +1,2 @@
+{"bench": "b18_C", "part": "file:parts/b18_k4096.txt", "ctl_frac": 1.0, "obs_frac": 1.0, "groups": 8, "die_gates": 55621, "cut_in": 5950, "cut_out": 5357, "group_gates_max": 17967, "patterns_total": 23959, "faults": 253876, "cov_x_lower_bound": 99.74, "t_s": 309.8}
+{"bench": "b18_C", "part": "file:parts/b18_k4096.txt", "ctl_frac": 1.0, "obs_frac": 0.75, "groups": 8, "die_gates": 55621, "cut_in": 5950, "cut_out": 5357, "group_gates_max": 18082, "patterns_total": 24544, "faults": 253142, "cov_x_lower_bound": 98.35, "t_s": 304.5}

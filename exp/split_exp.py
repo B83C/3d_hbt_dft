@@ -10,7 +10,7 @@ source net fans out to more than one gate in the full die netlist.
 This is a lower bound: patterns from one group are never credited for faults another group
 contains but did not detect.
 """
-import argparse, json, os, random, subprocess, sys, time
+import argparse, json, multiprocessing, os, random, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prebond_exp import parse_bench  # noqa: E402
@@ -29,12 +29,48 @@ def cone(gates, outs):
     return seen
 
 
+def run_group(job):
+    """ATPG and grading for one output group; returns (detected fault ids, gates, patterns)."""
+    gi, grp, full_path, free, stem_sites, branch, workdir, tag = job
+    free = set(free)
+    ii, oo, gg = parse_bench(full_path)
+    cg = cone(gg, grp)
+    used = {i for g in cg for i in gg[g][1] if i not in gg} | {o for o in grp if o not in gg}
+    sub_in = [i for i in ii if i in used]
+    lines = [f"INPUT({i})" for i in sub_in] + [f"OUTPUT({o})" for o in grp]
+    lines += [f"{g} = {gg[g][0]}({', '.join(gg[g][1])})" for g in cg]
+    del gg
+    sp = os.path.join(workdir, f"{tag}_g{gi}.bench")
+    open(sp, "w").write("\n".join(lines) + "\n")
+    r = subprocess.run(["quaigh", "atpg", sp, "-o", sp + ".test"], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"quaigh failed on group {gi} (code {r.returncode}): {r.stderr[-800:]}")
+    si, so, sg = parse_bench(sp)
+    pats = read_patterns(sp + ".test", len(si))
+    fs = FaultSim(si, so, sg)
+    fs.good(pats, [i for i in si if i in free])
+    sset = set(si) | set(sg)
+    det = set()
+    for s in stem_sites:
+        if s in sset:
+            for v in (0, 1):
+                if fs.detects(s, v):
+                    det.add((s, v))
+    for g, k in branch:
+        if g in sg:
+            for v in (0, 1):
+                if fs.detects_branch(g, k, v):
+                    det.add((g, k, v))
+    return det, len(sg), len(pats)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("bench")
     ap.add_argument("--part", required=True)
     ap.add_argument("--pairs", default="1:1,1:0.75")
     ap.add_argument("--groups", type=int, default=8)
+    ap.add_argument("--jobs", type=int, default=4, help="groups run in parallel")
     ap.add_argument("--q", type=int, default=4)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workdir", default="work_split")
@@ -73,41 +109,17 @@ def main():
                 users[i] = users.get(i, 0) + 1
         branch = [(g, k) for g in orig_gates for k, i in enumerate(gg[g][1]) if users.get(i, 0) > 1]
         total = 2 * len(stem_sites) + 2 * len(branch)
-        detected = set()
         outs = list(oo)
         random.Random(a.seed).shuffle(outs)
         G = a.groups
-        sizes, pats_total = [], 0
-        for gi in range(G):
-            grp = outs[gi::G]
-            cg = cone(gg, grp)
-            sub_in = sorted({i for g in cg for i in gg[g][1] if i not in gg} | {o for o in grp if o not in gg})
-            sub_in = [i for i in ii if i in set(sub_in)]
-            lines = [f"INPUT({i})" for i in sub_in] + [f"OUTPUT({o})" for o in grp]
-            lines += [f"{g} = {gg[g][0]}({', '.join(gg[g][1])})" for g in cg]
-            sp = os.path.join(a.workdir, f"{name}_c{fc:g}_o{fob:g}_g{gi}.bench")
-            open(sp, "w").write("\n".join(lines) + "\n")
-            r = subprocess.run(["quaigh", "atpg", sp, "-o", sp + ".test"], capture_output=True, text=True)
-            if r.returncode:
-                sys.exit(f"quaigh failed on group {gi} (code {r.returncode}): {r.stderr[-800:]}")
-            si, so, sg = parse_bench(sp)
-            pats = read_patterns(sp + ".test", len(si))
-            pats_total += len(pats)
-            sizes.append(len(sg))
-            fs = FaultSim(si, so, sg)
-            fs.good(pats, [i for i in si if i in free])
-            sset = set(si) | set(sg)
-            for s in stem_sites:
-                if s in sset:
-                    for v in (0, 1):
-                        if (s, v) not in detected and fs.detects(s, v):
-                            detected.add((s, v))
-            for g, k in branch:
-                if g in sg:
-                    for v in (0, 1):
-                        if (g, k, v) not in detected and fs.detects_branch(g, k, v):
-                            detected.add((g, k, v))
-            del fs
+        jobs = [(gi, outs[gi::G], full_path, sorted(free), stem_sites, branch, a.workdir,
+                 f"{name}_c{fc:g}_o{fob:g}") for gi in range(G)]
+        detected, sizes, pats_total = set(), [], 0
+        with multiprocessing.Pool(a.jobs) as pool:
+            for det, size, npats in pool.imap_unordered(run_group, jobs):
+                detected |= det
+                sizes.append(size)
+                pats_total += npats
         print(json.dumps(dict(bench=name, part=a.part, ctl_frac=fc, obs_frac=fob, groups=G,
                               die_gates=len(D.gates), cut_in=len(D.cut_in), cut_out=len(D.cut_out),
                               group_gates_max=max(sizes), patterns_total=pats_total,
