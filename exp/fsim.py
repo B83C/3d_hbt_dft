@@ -222,6 +222,21 @@ class FaultSim:
             return 0
         return self._propagate(gate, {gate: nv})
 
+    def undetected(self, sites, branch_gates=()):
+        """Fault ids not detected: (site, v) stems and (gate, pin, v) branches, same set as coverage()."""
+        und = []
+        for s in sites:
+            for v in (0, 1):
+                if not self.detects(s, v):
+                    und.append((s, v))
+        for g in branch_gates:
+            for k, i in enumerate(self.gates[g][1]):
+                if len(self.users[i]) > 1:
+                    for v in (0, 1):
+                        if not self.detects_branch(g, k, v):
+                            und.append((g, k, v))
+        return und
+
     def coverage(self, sites, branch_gates=()):
         """Stem faults on `sites`, plus branch faults on input pins of `branch_gates` whose
         source net fans out to more than one gate (single-fanout branches equal the stem)."""

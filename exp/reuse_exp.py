@@ -23,6 +23,8 @@ Methods:
   wcm     Agrawal-style clique partitioning (greedy, DSatur-like order): cells are
           bins; a bin's cone grows as members join; at most q signals per bin;
           only a fraction p of existing cells is eligible.
+  ovl     as wcm but ignoring the disjoint-cone rule (overlapping cones may share a cell),
+          relying on ATPG and fault simulation to show what coverage is lost.
   full    one dedicated wrapper cell per cross-die signal (reference).
 
 In the combinational model the pre-bond MUX is a rename: s is replaced by j.
@@ -157,7 +159,7 @@ def assign(signals, cones, cells, cell_cones, method, q, p, rng):
     """Return (assignment signal->cell, number of new cells, reused existing cells)."""
     cells = list(cells)
     rng.shuffle(cells)
-    eligible = cells[: int(round(p * len(cells)))] if method == "wcm" else cells
+    eligible = cells[: int(round(p * len(cells)))] if method in ("wcm", "ovl") else cells
     bins = {c: cell_cones[c] for c in eligible}
     members = collections.defaultdict(list)
     # conflict weight: number of existing cells incompatible with the signal
@@ -170,11 +172,11 @@ def assign(signals, cones, cells, cell_cones, method, q, p, rng):
         cs = cones[s]
         cand = []
         for c, bc in bins.items():
-            if bc & cs:
+            if bc & cs and method != "ovl":
                 continue
             if method == "lx" and c in used_once:
                 continue
-            if method == "wcm" and len(members[c]) >= q:
+            if method in ("wcm", "ovl") and len(members[c]) >= q:
                 continue
             cand.append(c)
         if cand:
