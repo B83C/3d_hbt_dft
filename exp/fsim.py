@@ -95,6 +95,60 @@ class FaultSim:
         self.val, self.full, self.P = val, full, P
         return val
 
+    def good_vals(self, inval, P):
+        """Good simulation from explicit input value pairs {name: (one, zero)}; missing = X."""
+        full = (1 << P) - 1
+        val = {name: inval.get(name, (0, 0)) for name in self.inputs}
+        for g in self.order:
+            t, ins = self.gates[g]
+            if t == "VDD":
+                val[g] = (full, 0)
+            elif t == "GND":
+                val[g] = (0, full)
+            else:
+                val[g] = _eval(t, [val[i] for i in ins])
+        self.val, self.full, self.P = val, full, P
+        return val
+
+    def tf_coverage(self, patterns, x_inputs, loc_map, sites, branch_gates=()):
+        """Launch-on-capture transition-fault coverage.
+
+        V1 = `patterns` (scan-loaded). V2 inputs: each input in `loc_map` takes the V1 response
+        of its mapped net (the flop's captured D value; X if the net is not in this netlist);
+        other inputs hold their V1 value; `x_inputs` stay X. A slow-to-rise fault at a line is
+        detected by a pair if the line is 0 in V1 and the V2 pattern detects stuck-at-0 there
+        (slow-to-fall symmetric). Returns (detected, total)."""
+        v1 = self.good(patterns, x_inputs)
+        P = self.P
+        init = {n: v for n, v in v1.items()}
+        xs = set(x_inputs)
+        inval = {}
+        for name in self.inputs:
+            if name in xs:
+                continue
+            if name in loc_map:
+                src = loc_map[name]
+                inval[name] = v1.get(src, (0, 0)) if src is not None else (0, 0)
+            else:
+                inval[name] = v1[name]
+        self.good_vals(inval, P)
+        det = tot = 0
+        for s in sites:
+            i1, i0 = init[s]
+            for v, need in ((0, i0), (1, i1)):  # slow-to-rise needs 0 in V1, then s-a-0 test in V2
+                tot += 1
+                if need and (self.detects(s, v) & need):
+                    det += 1
+        for g in branch_gates:
+            for k, i in enumerate(self.gates[g][1]):
+                if len(self.users[i]) > 1:
+                    i1, i0 = init[i]
+                    for v, need in ((0, i0), (1, i1)):
+                        tot += 1
+                        if need and (self.detects_branch(g, k, v) & need):
+                            det += 1
+        return det, tot
+
     def detects(self, site, stuck):
         """Return bitmask of patterns that detect `site` stuck-at `stuck`."""
         val, full = self.val, self.full

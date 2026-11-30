@@ -182,6 +182,7 @@ ideal, with no clock-tree synthesis. Both choices apply equally to every variant
   in placement and repair, so differences under about 3 % should not be read as real.
 - **The series MUX is the whole problem.** MUX control alone accounts for 36–39 of the 39–44 points.
   Observation is cheap either way at 1–4 %.
-- **Area is the remaining cost.** At hybrid-bond density, the small tri-state (einvn_0) plus buffer tap adds about
-  30 %, against 66–68 % for MUX + XOR. The buffer tap costs 13–14 %, and the injector the rest.
-  A smaller custom injector is the obvious next step.
+- **Area is the remaining cost.** Correction, 2026-11-30: the area figures in the table above omit the XOR
+  compaction leaf behind each buffer tap. With every DFT cell counted (`area_table.md`), the small tri-state
+  plus buffer tap plus XOR leaf adds about 60 % at hybrid-bond density, against 66–68 % for MUX + XOR. The
+  tri-state scheme wins on timing, not area. See `area_study.md` for the per-signal area model.

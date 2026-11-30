@@ -28,3 +28,5 @@ exp/timing/placed_jobs.txt
 exp/w_partial/
 exp/t2/
 exp/w_partial2/
+exp/w_big/
+exp/w_tf/

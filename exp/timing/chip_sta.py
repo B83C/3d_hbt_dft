@@ -140,6 +140,7 @@ VARIANTS = {  # name: (control primitive on receiving side, observation primitiv
     "reuse": ("mux", "xor"),      # papers 11/13: MUX control, XOR-into-scan-cell observation
     "proposed": ("tri", "buf"),   # tri-state injector + min-size buffer tap feeding the XOR tree
     "proposed_small": ("tri0", "buf"),  # same with the smallest tri-state, einvn_0
+    "lean": ("tri0", "xor"),      # smallest tri-state + XOR compaction leaf directly on the net
 }
 TRI_CAPS_PF = {"tri": TRI_CAP_PF, "tri0": 0.001455}  # ebufn_1 / einvn_0 Z pin, tt
 

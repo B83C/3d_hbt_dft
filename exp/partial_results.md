@@ -52,9 +52,10 @@ Coverage with uncontrolled inputs at X. In brackets: the optimistic value if tho
 4. **Observation can be pruned.** With all inputs controlled, observing the 75 % of outbound signals with the
    largest fan-in cones gives 97.6–98.7 %, which meets the 97 % target on all four designs. Observing 90 %
    gives 99.4–99.6 %. Random choice does much worse than cone order.
-5. **Consequence for area.** About a quarter of the observation taps can be dropped. In the placed runs,
-   observation taps were about 13–14 of the 29–31 points of area, so this saves roughly 3–4 points. The
-   injectors stay, so a smaller injector cell remains the main area lever.
+5. **Consequence for area.** About a quarter of the observation elements can be dropped. Each observed
+   signal costs a buffer tap or an XOR compaction leaf, about 1–2.3 gate equivalents, and observation is the
+   larger part of per-signal area once control is a small injector. The saving is roughly a quarter of the
+   observation area. See `timing/area_study.md` (corrected 2026-11-30 to count the XOR leaves).
 
 Caveats: stuck-at only; ITC99 designs; quaigh patterns are not targeted at the X conditions, so coverage
 under X is a lower bound for that pattern set.
