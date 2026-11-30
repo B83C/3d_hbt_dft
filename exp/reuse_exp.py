@@ -92,7 +92,10 @@ class Die:
         po_set = set(outputs)
         outdie = die.get("__outdie__", {})
         # a pseudo output belongs to the die of its flip-flop, not of its driver
-        self.pos = [o for o in outputs if outdie.get(o, die.get(o)) == d]
+        # (a flip-flop whose D is driven from the other die is skipped: pre-bond it would only
+        # capture its own injector's value)
+        self.pos = [o for o in outputs if outdie.get(o, die.get(o)) == d
+                    and (o in self.gates or o in self.pis)]
         cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
         self.cut_out = sorted({n for n in off if n in self.gates and n not in po_set} | cross_po)
         # gate index for bitsets

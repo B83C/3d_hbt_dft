@@ -1,0 +1,5 @@
+quaigh 98.22% of 55862 collapsed faults; fsim stem+branch faults 97.79% of 156822; patterns 926
+same patterns with bits shuffled: 97.34%
+{"bench": "aes", "die": 0, "part": "file:o3d_data/aes.die", "select": "cone", "frac": 1.0, "ctl_frac": 1.0, "obs_frac": 1.0, "q": 1, "x_aware": false, "die_gates": 14208, "cut_in": 587, "cut_out": 1917, "ctl_signals": 587, "obs_signals": 1917, "new_cells": 1520, "patterns": 567, "faults": 49374, "cov_x": 95.71, "cov_if_free": 95.71, "t_s": 21.4}
+
+[exited with code 0]
