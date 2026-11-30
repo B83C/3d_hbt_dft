@@ -119,3 +119,69 @@ Flow:
 - Shrink the injector: einvn_0 is 5 µm², half of ebufn_1. A custom transmission-gate cell would be smaller still.
 - Put the injector inside the bond-pad cell, so each pad carries its own tiny test driver.
 - Repeat with placement in the LibreLane flow, and at slow corners, on b17 and b22.
+
+
+# Placed timing on b17, b20, b22 (wn, sky130, OpenROAD placement + repair)
+
+Scripts: `gen_variants.sh` (variant netlists, needs KaHyPar), `placed.tcl`, `run_placed.sh`.
+Raw rows: `placed_results.jsonl`. Per-design tables: `placed_table.md`.
+
+Flow per variant:
+1. Floorplan at 40 % utilization, random pin placement, then global placement.
+2. Wire RC estimated from placement, using the metal 2 layer RC.
+3. `repair_design`, then `repair_timing` toward an aggressive target: 6 ns at tt, 12 ns at ss.
+4. Detailed placement, then STA.
+
+Corners are typical (tt, 25 °C, 1.8 V) and slow (ss, 100 °C, 1.6 V). k=16 is near the papers' density.
+k=1024 is near the problem's target of about 0.1 cross-die nets per gate.
+
+Both dies are placed in one plane, so each cross-die net is a short wire plus the 5 fF bond load. The clock is
+ideal, with no clock-tree synthesis. Both choices apply equally to every variant.
+
+## Average over b17, b20, b22
+
+| Density | Corner | Scheme | Mean period change | Range | Mean area change |
+|---|---|---|---|---|---|
+| k=16 | tt_025C_1v80 | MUX + XOR (papers 11/13) | +13.0 % | +5.7 to +18.1 % | +15.5 % |
+| k=16 | tt_025C_1v80 | Tri-state + buffer tap | +1.7 % | +0.4 to +4.0 % | +13.4 % |
+| k=16 | tt_025C_1v80 | Small tri-state + buffer tap | +0.2 % | -0.8 to +1.9 % | +8.4 % |
+| k=16 | tt_025C_1v80 | Control: series MUX | +11.7 % | +5.2 to +15.5 % | +6.9 % |
+| k=16 | tt_025C_1v80 | Control: tri-state | +0.9 % | -0.0 to +1.5 % | +8.5 % |
+| k=16 | tt_025C_1v80 | Observe: XOR tap | +0.3 % | -1.5 to +2.2 % | +9.2 % |
+| k=16 | tt_025C_1v80 | Observe: buffer tap | -0.2 % | -1.1 to +0.9 % | +3.7 % |
+| k=16 | ss_100C_1v60 | MUX + XOR (papers 11/13) | +12.2 % | +4.2 to +19.3 % | +16.6 % |
+| k=16 | ss_100C_1v60 | Tri-state + buffer tap | +0.1 % | -3.0 to +4.4 % | +13.5 % |
+| k=16 | ss_100C_1v60 | Small tri-state + buffer tap | -0.1 % | -2.4 to +4.0 % | +10.2 % |
+| k=16 | ss_100C_1v60 | Control: series MUX | +11.0 % | +3.7 to +17.6 % | +8.0 % |
+| k=16 | ss_100C_1v60 | Control: tri-state | +0.1 % | -1.6 to +1.3 % | +9.3 % |
+| k=16 | ss_100C_1v60 | Observe: XOR tap | +0.6 % | -2.5 to +3.5 % | +9.6 % |
+| k=16 | ss_100C_1v60 | Observe: buffer tap | -1.8 % | -2.7 to -0.2 % | +4.7 % |
+| k=1024 | tt_025C_1v80 | MUX + XOR (papers 11/13) | +43.5 % | +35.7 to +51.8 % | +68.0 % |
+| k=1024 | tt_025C_1v80 | Tri-state + buffer tap | +5.8 % | +3.8 to +8.9 % | +46.8 % |
+| k=1024 | tt_025C_1v80 | Small tri-state + buffer tap | +3.9 % | +3.3 to +5.1 % | +29.3 % |
+| k=1024 | tt_025C_1v80 | Control: series MUX | +38.7 % | +34.0 to +46.6 % | +36.3 % |
+| k=1024 | tt_025C_1v80 | Control: tri-state | +3.8 % | +2.9 to +5.4 % | +35.5 % |
+| k=1024 | tt_025C_1v80 | Observe: XOR tap | +3.5 % | +1.6 to +5.6 % | +33.0 % |
+| k=1024 | tt_025C_1v80 | Observe: buffer tap | +1.8 % | +0.9 to +2.7 % | +14.3 % |
+| k=1024 | ss_100C_1v60 | MUX + XOR (papers 11/13) | +39.2 % | +31.8 to +44.5 % | +66.0 % |
+| k=1024 | ss_100C_1v60 | Tri-state + buffer tap | +2.2 % | +1.3 to +3.8 % | +48.7 % |
+| k=1024 | ss_100C_1v60 | Small tri-state + buffer tap | +1.9 % | +0.4 to +2.8 % | +31.1 % |
+| k=1024 | ss_100C_1v60 | Control: series MUX | +35.8 % | +30.6 to +39.4 % | +34.9 % |
+| k=1024 | ss_100C_1v60 | Control: tri-state | +0.9 % | -1.5 to +2.8 % | +35.3 % |
+| k=1024 | ss_100C_1v60 | Observe: XOR tap | +1.2 % | -0.8 to +4.4 % | +33.7 % |
+| k=1024 | ss_100C_1v60 | Observe: buffer tap | -0.8 % | -1.7 to +0.0 % | +13.1 % |
+
+
+## Takeaways from placement
+
+- **The timing claim survives placement and the slow corner.** At hybrid-bond density the papers' MUX + XOR
+  scheme costs 39–44 % of the clock period. The small tri-state plus buffer tap costs 2–4 %, about 10–20 times less.
+- **At the papers' density, load-only DFT is within noise.** Its period change is about 0 %, while MUX + XOR
+  still costs 12–13 %.
+- **Noise floor.** Several load-only variants come out up to 3 % faster than no DFT. That is run-to-run variation
+  in placement and repair, so differences under about 3 % should not be read as real.
+- **The series MUX is the whole problem.** MUX control alone accounts for 36–39 of the 39–44 points.
+  Observation is cheap either way at 1–4 %.
+- **Area is the remaining cost.** At hybrid-bond density, the small tri-state (einvn_0) plus buffer tap adds about
+  30 %, against 66–68 % for MUX + XOR. The buffer tap costs 13–14 %, and the injector the rest.
+  A smaller custom injector is the obvious next step.
