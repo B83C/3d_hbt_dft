@@ -1,5 +1,7 @@
 # Real 3D placements: Open3DBench logic-on-logic (2026-11-30)
 
+> ATPG completeness: Quaigh skips some XOR faults, so faults missed here are not all proven untestable. See `xor_results.md`.
+
 > **Superseded, 2026-12-01: converter error.** `def2bench.py` modelled a flip-flop's Q and QN as two independent
 > inputs. ATPG could set them freely, and sharing could use one flip-flop as two control sources. Every coverage,
 > sharing and cell-count result below for **ibex, aes or bp_quad** is invalid. QN is now NOT(Q). ITC99 results and

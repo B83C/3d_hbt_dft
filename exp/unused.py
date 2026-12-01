@@ -4,7 +4,7 @@
 A fault site is unused if it has no path to any output in the FULL, undivided full-scan netlist
 (for example a flip-flop output pin connected to nothing). This is decided from connectivity
 alone, never from ATPG results, so faults lost to the split, X, sharing or ATPG still count.
-  unused.py small <bench> <die file> <die>           shared cells (q=4), complete ATPG
+  unused.py small <bench> <die file> <die>           shared cells (q=4); see xor_results.md
   unused.py sample <bench> <workdir of scale.py>     regrade a scale.py sample (no ATPG)
 """
 import collections, json, math, os, random, sys

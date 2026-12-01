@@ -70,13 +70,16 @@ This is still open.
 
 ## 10. Larger designs and the Quaigh fork (`exp/large_and_xaware_results.md`)
 
-Quaigh ran out of memory on b19. The fork in `tools/quaigh`, a local repo not pushed, fixes this: sparse detection
+Quaigh ran out of memory on b19. The fork, https://github.com/B83C/quaigh (branch `x-support`), fixes this: sparse detection
 storage takes b18 from 13 GB to 0.48 GB with identical patterns. It also adds `--x-inputs` for X-aware ATPG.
 - b18 and b19 (up to 225 k gates) reach 98.4–99.75 %.
 - X-aware ATPG adds only 0.5–1 point, so the X limit is structural.
 - Correction: stock Quaigh discarded the pattern its SAT solver found, so chapters 3–12 can slightly understate
   coverage, and small differences between schemes may move. The fork now fixes this (b14: 21,945–21,956 detected
   depending on the seed, now 21,982 every time). Only the corrected ibex, aes and bp_quad runs use the fix so far.
+
+- Still open: Quaigh also skips some XOR faults, so its ATPG is not complete. On ibex and aes this costs at most 0.08
+  points; bp_quad and ITC99 are not measured (`exp/xor_results.md`).
 
 ## 11. Real 3D designs (`exp/o3d_results.md`, `exp/timing/README.md` last two sections)
 

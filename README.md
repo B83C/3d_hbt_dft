@@ -26,6 +26,7 @@ See `CATCHUP.md` for the order to read them in. Main result files:
 | `exp/large_and_xaware_results.md` | b18, b19 and X-aware ATPG with the Quaigh fork |
 | `exp/o3d_results.md` | Coverage on real Open3DBench 3D placements |
 | `exp/bpquad_results.md` | Preliminary coverage on bp_quad, 1.17 M logic cells |
+| `exp/xor_results.md` | Quaigh skips some XOR faults: effect on ibex and aes |
 | `exp/night_results.md` | ATPG-guided observation and sharing limits |
 
 Headline:

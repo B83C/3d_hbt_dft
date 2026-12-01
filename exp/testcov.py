@@ -6,7 +6,8 @@ ATPG then scores 100 % by construction, even with no DFT. Here a fault is exclud
 is undetected with a dedicated control and observation point on every cross-die signal. That
 gives at least the access of the undivided full-scan design, so such a fault is redundant there
 too. Faults lost to the split, to X, or to cell sharing count against the scheme.
-Fault universe and X handling as in partial_exp.py. Needs the quaigh fork (complete ATPG).
+Fault universe and X handling as in partial_exp.py. Needs the quaigh fork. Caution: Quaigh skips some
+XOR faults (xor_results.md), so ATPG is not complete and an excluded fault can still be testable.
 """
 import argparse, json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

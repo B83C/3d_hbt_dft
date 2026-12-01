@@ -1,5 +1,7 @@
 # bp_quad, 1.17 M logic cells (preliminary, 2026-12-01)
 
+> ATPG completeness: Quaigh skips some XOR faults, so faults missed here are not all proven untestable. See `xor_results.md`.
+
 Open3DBench's bp_quad (tcad25 placement): 932 k combinational and 238 k sequential cells, plus 220 SRAM macros. This is
 not the 5 M-gate, 500 k-signal target. Corrected converter (QN = NOT(Q)), fixed Quaigh fork, `scale.py`, every inbound
 signal controlled and every outbound signal observed, up to 16 signals per cell. Stuck-at faults; 100,000 sampled
