@@ -40,7 +40,8 @@ Headline:
 - The 5 M-gate target is not yet demonstrated.
 - The papers' series-MUX control costs 38–54 % of the clock period on real 3D placements after repair.
 - A test-only pass-gate injector plus XOR observation costs 2–5 %.
-- Area is the remaining cost, about 23–28 % of logic at the target; ATPG-guided observation halves its observation part.
+- Area is the remaining cost, about 23–28 % of logic at the target; ATPG-guided observation
+  needs only 45–60 % of the observation points on eight dies, but the area saved has not been measured.
 
 ## Setup
 

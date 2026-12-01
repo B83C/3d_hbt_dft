@@ -81,7 +81,7 @@ storage takes b18 from 13 GB to 0.48 GB with identical patterns. It also adds `-
   depending on the seed, now 21,982 every time). Only the corrected ibex, aes and bp_quad runs use the fix so far.
 
 - Quaigh also skipped some testable faults (two bugs). On ibex and aes this cost at most 0.08 points. The fork now
-  fixes both, but published results have not been rerun. bp_quad and ITC99 are not measured (`exp/xor_results.md`).
+  fixes both. Chapter 12 has been rerun; other results have not. bp_quad and ITC99 are not measured (`exp/xor_results.md`).
 
 ## 11. Real 3D designs (`exp/o3d_results.md`, `exp/timing/README.md` last two sections)
 
@@ -95,14 +95,15 @@ and merges each cross-die net across its bond terminal.
 
 ## 12. Overnight improvements (`exp/night_results.md`)
 
-Guided observation has been rerun with the corrected converter and fixed Quaigh: 45–60 % of outbound signals still
-gets within 0.2 points of observing all of them on all eight dies. aes die 0 and ibex die 0 stay below 97 %. The sharing
-rerun is not finished, and its earlier ibex and aes rows are invalid (the Q/QN error in chapter 11).
+Rerun on 2026-12-02 with the corrected converter and fixed Quaigh, so these numbers replace the original ones.
 
-- **ATPG-guided observation:** within 0.2 points of full coverage with 45–60 % of outbound signals observed. This
-  halves observation area and load.
+- **ATPG-guided observation:** within 0.2 points of observing everything with 45–60 % of outbound signals observed, on
+  all eight dies. aes die 0 and ibex die 0 are below 97 % even with everything observed. Area and timing savings are
+  not measured.
 - **Overlap sharing:** loses 5–43 points. The disjoint-cone rule is essential.
-- **Disjoint sharing:** up to 32 signals per cell, coverage stays within 0.15 points while control cells drop 2–6 times.
+- **Disjoint sharing:** q=4 to q=32 differ by at most 0.01 points. Control cells drop 2.1–5.5 times on ITC99 and
+  aes, but barely on ibex (0–4 %). Correction: this file used to say 2–6 times everywhere. New control cells reach
+  zero by q=16, but new observation cells mostly do not shrink.
 
 ## Where it stands
 
@@ -110,10 +111,10 @@ rerun is not finished, and its earlier ibex and aes rows are invalid (the Q/QN e
 | --- | --- |
 | At least 97 % coverage | Above 97 % on fully instrumented ITC99 dies. On real placements, two of four dies are below (93.6 % and 97.0 %, rounded); used logic only, all are above 99 %. 5 M gates not yet shown |
 | Timing | Proposed scheme 2–5 % on real placements after repair, against 38–54 % for the papers' scheme |
-| Area | About 23–28 % of logic at the target before guided observation; roughly half the observation cost can now go |
+| Area | About 23–28 % of logic at the target before guided observation; guided observation needs 45–60 % of the observation points, area saved not measured |
 
-Recipe: inject on every inbound signal with a pass gate, share control sources up to 32 per cell under the
-disjoint-cone rule, and XOR-observe only the ATPG-selected half of outbound signals.
+Recipe: inject on every inbound signal with a pass gate, share control sources under the disjoint-cone rule
+(8–16 signals per cell gets most of the reduction, where there is any), and XOR-observe only the ATPG-selected half of outbound signals.
 
 Open items:
 - Rerun real-placement timing and the area table with guided observation, to measure the combined recipe.

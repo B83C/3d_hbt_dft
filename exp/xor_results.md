@@ -20,8 +20,8 @@ The same comparison with the fixed Quaigh, whose default fault list is compared 
 | ibex_d1_share_wcm_q4 | 69 | 0 | 98.06 % | 98.14 % |
 
 On these four dies, skipping now loses nothing that `fsim.py` grades. The "before" column covers both bugs together;
-their effects were not measured separately. **Other published results still use the old Quaigh and have not been
-rerun**, so their small differences stay provisional. A fault is still only shown to be untestable if Quaigh targets it
+their effects were not measured separately. **Only `night_results.md` has been rerun since; other published
+results still use the old Quaigh**, so their small differences stay provisional. A fault is still only shown to be untestable if Quaigh targets it
 (or a fault equivalent to it) and proves it, which needs per-fault results that Quaigh does not write yet.
 
 ---
