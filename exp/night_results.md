@@ -4,7 +4,36 @@
 > inputs. ATPG could set them freely, and sharing could use one flip-flop as two control sources. Every coverage,
 > sharing and cell-count result below for **ibex, aes or bp_quad** is invalid. QN is now NOT(Q). ITC99 results and
 > the OpenROAD timing results do not use this converter's netlists and are unaffected.
-> The ITC99 rows also predate the Quaigh lost-pattern fix, so the guided-observation selection needs a rerun.
+> The guided-observation runs below also predate the Quaigh lost-pattern fix.
+
+## Guided observation, rerun with the corrected converter and fixed Quaigh (2026-12-01)
+
+This replaces section 1 below. Every inbound signal is controlled. Outbound signals are added in 5 % steps until coverage
+is within 0.2 points of observing all of them. Stuck-at faults, all faults counted, including logic that is unused in the
+full design. Rows: `night_res_fixed/`.
+
+| Die | Outbound signals | All observed | Guided | Outbound observed | First round at or above 97 % |
+|---|---|---|---|---|---|
+| aes_d0 | 1,946 | 93.61 % | 93.53 % | 46 % | never |
+| aes_d1 | 730 | 99.36 % | 99.21 % | 49 % | 35 % |
+| b17 | 1,489 | 99.81 % | 99.76 % | 45 % | 30 % |
+| b20 | 969 | 99.87 % | 99.87 % | 52 % | 40 % |
+| b21 | 1,009 | 99.95 % | 99.80 % | 50 % | 35 % |
+| b22 | 1,201 | 99.97 % | 99.97 % | 53 % | 35 % |
+| ibex_d0 | 741 | 96.98 % | 96.81 % | 60 % | never |
+| ibex_d1 | 716 | 98.03 % | 97.87 % | 45 % | 35 % |
+
+- **Observing 45-60 % of outbound signals is enough to get within 0.2 points** on all eight dies.
+- **aes die 0 and ibex die 0 never reach 97 %**, because they are below it even with every output observed.
+- This uses a greedy selection with one seed, so it is not a proven minimum. Quaigh's XOR fault skipping
+  (`xor_results.md`) is still present. It cost at most 0.08 points on ibex and aes and is not measured on ITC99, so small
+  differences are provisional.
+- The area and timing savings from observing fewer signals have not been measured.
+
+Section 2, sharing, is being rerun. Its ibex and aes rows are invalid.
+
+---
+
 
 Eight dies: ITC99 b17, b20, b21, b22 (KaHyPar k=1024, about 0.1 cross-die nets per gate, die 0) and both dies of
 the real Open3DBench placements of ibex and aes. Honest grading: uncontrolled inputs at X, original faults only

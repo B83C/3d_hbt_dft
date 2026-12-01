@@ -93,8 +93,9 @@ and merges each cross-die net across its bond terminal.
 
 ## 12. Overnight improvements (`exp/night_results.md`)
 
-Correction: the ibex and aes rows are invalid (the Q/QN error in chapter 11), and all of these runs predate the
-Quaigh fix. Rerun before relying on the guided-observation numbers.
+Guided observation has been rerun with the corrected converter and fixed Quaigh: 45–60 % of outbound signals still
+gets within 0.2 points of observing all of them on all eight dies. aes die 0 and ibex die 0 stay below 97 %. The sharing
+rerun is not finished, and its earlier ibex and aes rows are invalid (the Q/QN error in chapter 11).
 
 - **ATPG-guided observation:** within 0.2 points of full coverage with 45–60 % of outbound signals observed. This
   halves observation area and load.
