@@ -11,14 +11,14 @@ step "reconvert skipped: o3d_data/bp_quad.* already converted with coordinates"
 for d in 0 1; do
   step "real placement die $d"
   /run/current-system/sw/bin/time -v ./run_scale.sh bpq_real_d$d o3d_data/bp_quad.bench o3d_data/bp_quad.die $d \
-    --q 16 --groups ${GROUPS:-192} --jobs ${JOBS:-3} --faults 100000 >> $log 2>&1
+    --q 16 --groups ${NGROUPS:-192} --jobs ${NJOBS:-6} --faults 100000 >> $log 2>&1
 done
 step "resplit to 0.1 cross-die nets per cell"
 python3 -I resplit.py o3d_data/bp_quad o3d_data/bp_quad_rs10 --target 0.1 >> $log 2>&1
 for d in 0 1; do
   step "resplit die $d"
   /run/current-system/sw/bin/time -v ./run_scale.sh bpq_rs10_d$d o3d_data/bp_quad.bench o3d_data/bp_quad_rs10.die $d \
-    --q 16 --groups ${GROUPS:-192} --jobs ${JOBS:-3} --faults 100000 >> $log 2>&1
+    --q 16 --groups ${NGROUPS:-192} --jobs ${NJOBS:-6} --faults 100000 >> $log 2>&1
 done
 step done
 touch scale_res/bp_quad_chain.done

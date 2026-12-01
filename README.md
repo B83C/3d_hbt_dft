@@ -28,7 +28,9 @@ See `CATCHUP.md` for the order to read them in. Main result files:
 | `exp/night_results.md` | ATPG-guided observation and sharing limits |
 
 Headline:
-- Coverage target met as test coverage on every die tried, up to 225 k gates and on real 3D placements.
+- Stuck-at fault coverage exceeds 97 % on every fully instrumented die tried at hybrid-bond density, up to 225 k gates,
+  except aes die 0 (94.9 %, where a full wrapper does no better). Adjusted coverage there is above 99.9 %; see
+  `exp/o3d_results.md` for the definition. The 5 M-gate target is not yet demonstrated.
 - The papers' series-MUX control costs 38–54 % of the clock period on real 3D placements after repair.
 - A test-only pass-gate injector plus XOR observation costs 2–5 %.
 - Area is the remaining cost, about 23–28 % of logic at the target; ATPG-guided observation halves its observation part.

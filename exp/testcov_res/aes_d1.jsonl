@@ -1,0 +1,4 @@
+{"die": "aes_d1", "scheme": "full wrapper", "fault_cov": 99.48, "redundant": 557, "faults": 107428, "lost_testable": 0, "test_cov": 100.0}
+{"die": "aes_d1", "scheme": "shared q=4", "fault_cov": 99.63, "redundant": 557, "faults": 107428, "lost_testable": 0, "test_cov": 100.0}
+{"die": "aes_d1", "scheme": "shared q=32", "fault_cov": 99.49, "redundant": 557, "faults": 107428, "lost_testable": 0, "test_cov": 100.0}
+{"die": "aes_d1", "scheme": "no DFT", "fault_cov": 0.21, "redundant": 557, "faults": 107428, "lost_testable": 106502, "test_cov": 0.35}

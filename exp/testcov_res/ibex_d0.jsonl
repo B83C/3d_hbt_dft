@@ -1,0 +1,4 @@
+{"die": "ibex_d0", "scheme": "full wrapper", "fault_cov": 97.93, "redundant": 2033, "faults": 98112, "lost_testable": 0, "test_cov": 100.0}
+{"die": "ibex_d0", "scheme": "shared q=4", "fault_cov": 97.94, "redundant": 2033, "faults": 98112, "lost_testable": 0, "test_cov": 100.0}
+{"die": "ibex_d0", "scheme": "shared q=32", "fault_cov": 97.93, "redundant": 2033, "faults": 98112, "lost_testable": 9, "test_cov": 99.99}
+{"die": "ibex_d0", "scheme": "no DFT", "fault_cov": 3.14, "redundant": 2033, "faults": 98112, "lost_testable": 92870, "test_cov": 3.34}

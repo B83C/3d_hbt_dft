@@ -140,6 +140,11 @@ def assign_sparse(signals, sig_cone, cells, cell_cone, q, cand, cap, rng):
 
 def run_group(job):
     gi, sub_path, free, faults = job
+    res = sub_path + ".res.json"
+    if os.path.exists(res):  # finished in an earlier, interrupted run with the same arguments
+        d = json.load(open(res))
+        return {tuple(f) for f in d["det"]}, d["gates"], d["patterns"]
+    t0 = time.time()
     r = subprocess.run(["quaigh", "atpg", sub_path, "-o", sub_path + ".test"], capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"quaigh failed on group {gi} ({r.returncode}): {r.stderr[-600:]}")
@@ -154,6 +159,10 @@ def run_group(job):
                 det.add(f)
         elif fs.detects_branch(f[0], f[1], f[2]):
             det.add(f)
+    with open(res + ".tmp", "w") as f:
+        json.dump(dict(det=sorted(det, key=str), gates=len(sg), patterns=len(pats),
+                       t=round(time.time() - t0, 1)), f)
+    os.replace(res + ".tmp", res)
     return det, len(sg), len(pats)
 
 
@@ -223,11 +232,13 @@ def main():
             g, k = branch_pins[y // 2]
             sample.append((g, k, y % 2))
     # output groups and their sub-netlists
+    # neighbouring outputs share logic: contiguous groups overlap far less than shuffled ones
     o = list(oo)
-    rng.shuffle(o)
-    jobs = []
+    jobs, size = [], math.ceil(len(o) / a.groups)
     for gi in range(a.groups):
-        grp = o[gi::a.groups]
+        grp = o[gi * size:(gi + 1) * size]
+        if not grp:
+            continue
         cg = cone_of_outputs(gg, grp)
         used = {i for g in cg for i in gg[g][1] if i not in gg} | {x for x in grp if x not in gg}
         sub_in = [i for i in ii if i in used]
@@ -257,7 +268,7 @@ def main():
                           cut_in=len(D.cut_in), cut_out=len(D.cut_out), scan_in=len(D.pis), scan_out=len(D.pos),
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
-                          patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
+                          group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 
 

@@ -24,15 +24,47 @@ stems plus fanout branches on original gates only. Quaigh fork, cone order, 4 si
   its faults are untestable before any split.
 - **One signal per observation cell** (q=1) lifts aes die 0 from 94.91 % to 95.71 %, so sharing costs 0.8 points.
 - **Quaigh detects every fault except those it proves undetectable.** On aes die 0 it detects 16,730 of 17,186
-  collapsed faults; the other 456 are proven untestable by SAT. Test coverage (detected over testable faults, the
-  measure commercial ATPG tools report) is therefore 100 %.
+  collapsed faults; the other 456 are proven untestable by SAT. This alone does not justify a coverage claim; see
+  the correction below.
+
+## Correction (2026-12-01): adjusted coverage
+
+An earlier version claimed 100 % test coverage on all four dies. Only aes die 0 had been checked, and excluding every
+fault ATPG proves untestable gives 100 % by construction, even with no DFT. `testcov.py` excludes a fault only if it
+stays undetected with a dedicated control and observation point on every cross-die signal. Faults lost to the split,
+to X or to sharing count against the scheme. The no-DFT rows show that the measure can fail.
+
+| Die | Scheme | Fault coverage | Testable faults lost | Adjusted coverage |
+|---|---|---|---|---|
+| aes_d0 | full wrapper | 94.84 % | 0 | 100.00 % |
+| aes_d0 | shared q=4 | 94.91 % | 3 | 99.99 % |
+| aes_d0 | shared q=32 | 94.91 % | 2 | 100.00 % |
+| aes_d0 | no DFT | 10.42 % | 40,333 | 12.46 % |
+| aes_d1 | full wrapper | 99.48 % | 0 | 100.00 % |
+| aes_d1 | shared q=4 | 99.63 % | 0 | 100.00 % |
+| aes_d1 | shared q=32 | 99.49 % | 0 | 100.00 % |
+| aes_d1 | no DFT | 0.21 % | 106,502 | 0.35 % |
+| ibex_d0 | full wrapper | 97.93 % | 0 | 100.00 % |
+| ibex_d0 | shared q=4 | 97.94 % | 0 | 100.00 % |
+| ibex_d0 | shared q=32 | 97.93 % | 9 | 99.99 % |
+| ibex_d0 | no DFT | 3.14 % | 92,870 | 3.34 % |
+| ibex_d1 | full wrapper | 98.88 % | 0 | 100.00 % |
+| ibex_d1 | shared q=4 | 98.79 % | 84 | 99.89 % |
+| ibex_d1 | shared q=32 | 98.82 % | 58 | 99.93 % |
+| ibex_d1 | no DFT | 13.13 % | 67,319 | 13.45 % |
+
+Caveats: the full-wrapper row is 100 % by definition. Excluded faults are undetected there, not each proven redundant
+by SAT, and Quaigh does not target stem faults on inputs with fanout, so the excluded set may be slightly too large.
+Branch faults follow each netlist's fanout, so the fault sets differ slightly between schemes; that is why a shared
+scheme can show higher fault coverage than the full wrapper. Adjusted coverage is approximate. It is not
+commercial-tool test coverage. Stuck-at faults only.
 
 ## Findings
 
 - **On real 3D placements at 0.1–0.2 cross-die nets per cell, full instrumentation reaches 97.9–99.6 % fault coverage**
-  on three of four dies, and 100 % test coverage on all four.
-- **The fault-coverage shortfall on aes die 0 is redundant logic**, not a DFT limitation. Targets should be stated as
-  test coverage, or the redundant faults identified and excluded, as commercial flows do.
+  on three of four dies. aes die 0 reaches 94.9 %, below 97 %. Adjusted coverage is at least 99.89 % on all four dies.
+- **The shortfall on aes die 0 is not caused by sharing.** A full wrapper does no better (94.84 %). Whether 97 % is met
+  there depends on whether the target counts such faults, which needs confirming with the problem owner.
 - **Control must be complete here too.** With 90 % of inputs controlled, coverage drops 1.6–14 points.
 - **Observation pruning is design-dependent.** At 75 % observation, ibex stays above 97 % and aes die 1 above 99 %,
   but aes die 0, with three times more outbound than inbound signals, loses 2.4 points.

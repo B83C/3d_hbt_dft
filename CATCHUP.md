@@ -74,13 +74,17 @@ Quaigh ran out of memory on b19. The fork in `tools/quaigh`, a local repo not pu
 storage takes b18 from 13 GB to 0.48 GB with identical patterns. It also adds `--x-inputs` for X-aware ATPG.
 - b18 and b19 (up to 225 k gates) reach 98.4–99.75 %.
 - X-aware ATPG adds only 0.5–1 point, so the X limit is structural.
+- Correction: stock Quaigh discarded the pattern its SAT solver found, so chapters 3–12 can slightly understate
+  coverage, and small differences between schemes may move. The fork now fixes this (b14: 21,945–21,956 detected
+  depending on the seed, now 21,982 every time). Only the adjusted-coverage table and bp_quad use the fix so far.
 
 ## 11. Real 3D designs (`exp/o3d_results.md`, `exp/timing/README.md` last two sections)
 
 Open3DBench's contest-placed ibex and aes, converted with `exp/def2bench.py`, which keeps every cell on its placed die
 and merges each cross-die net across its bond terminal.
-- **Coverage:** 97.9–99.6 % on three dies. aes die 0 reaches 94.9 %, but every undetected fault is proven untestable,
-  so test coverage is 100 % on all four dies. State the 97 % target as test coverage.
+- **Coverage:** 97.9–99.6 % on three dies. aes die 0 reaches 94.9 %, below the target, and a full
+  wrapper does no better (94.84 %). Excluding only faults a full wrapper also misses, coverage is at least 99.89 % on
+  all four dies, against 0.4–13.5 % with no DFT. Correction: an earlier claim of 100 % test coverage was unsound.
 - **Timing, OpenROAD on the real placements:** after bounded repair, the papers' MUX + XOR costs 38–54 % of the clock
   period and the proposed injector + tap costs 2.3–5 %.
 
@@ -95,7 +99,7 @@ and merges each cross-die net across its bond terminal.
 
 | Target | Status |
 | --- | --- |
-| At least 97 % coverage | Met as test coverage on every die tried, ITC99 and real 3D placements, up to 225 k gates |
+| At least 97 % coverage | Stuck-at fault coverage above 97 % on all dies tried at hybrid-bond density except aes die 0 (94.9 %). 5 M gates not yet shown |
 | Timing | Proposed scheme 2–5 % on real placements after repair, against 38–54 % for the papers' scheme |
 | Area | About 23–28 % of logic at the target before guided observation; roughly half the observation cost can now go |
 
