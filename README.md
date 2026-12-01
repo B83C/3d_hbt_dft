@@ -5,24 +5,33 @@ ATPG coverage on a 5 M-gate design split across two hybrid-bonded dies, with 500
 
 ## Start here
 
+- **`CATCHUP.md`: the whole project in order, chapter by chapter, with current status and open items.**
 - `getting-started.md`: the problem, the core bottleneck, reading order and tool setup.
 - `paper-summaries.md`: what each of the 18 collected papers says, what to learn, what to do next.
 - `papers.md`: the paper list with links. The PDFs are not in this repo; see "Not in the repo" below.
 
 ## Experiments (`exp/`)
 
-| File | What it does | Results |
-| --- | --- | --- |
-| `prebond_exp.py`, `sweep.sh` | Gate-level two-die split of ITC99, pre-bond coverage under observe/control/sharing options | `results.md` |
-| `reuse_exp.py`, `kpart.py`, `sweep_reuse.sh` | Reproduces the scan-cell reuse baselines of papers 11 and 13 across cross-die density | `reuse_results.md`, `reuse_res/` |
-| `timing/prim_sta.py` | Delay of each DFT primitive on one bonded path, sky130 OpenSTA | `timing/README.md`, `timing/prim_table.md` |
-| `timing/chip_sta.py`, `timing/repair_all.sh` | Chip-level timing and area of each scheme on b20, with OpenROAD repair | `timing/README.md`, `timing/chip_table_*.md` |
+See `CATCHUP.md` for the order to read them in. Main result files:
 
-Headline so far:
-- Coverage is not the bottleneck. Scan-cell reuse keeps coverage within about 0.2 points of a full wrapper.
-- Timing is the bottleneck. Series-MUX control costs 15–40 % of the clock period on b20.
-- A test-only tri-state injector plus buffer taps costs 3–6 %.
-- Area is the next bottleneck.
+| Result file | Topic |
+| --- | --- |
+| `exp/results.md` | First pre-bond coverage sweep on ITC99 (constant-tie model, superseded by `partial_results.md`) |
+| `exp/reuse_results.md` | Reproduction of papers 11 and 13 across cross-die density |
+| `exp/timing/README.md` | Timing: one path, chip level, placed and repaired, and real Open3DBench 3D placements |
+| `exp/spice/README.md` | Circuit-level injector check in ngspice |
+| `exp/timing/area_study.md`, `exp/timing/area_table.md` | Area per signal and scaled to the target |
+| `exp/partial_results.md` | Honest three-valued grading; partial instrumentation |
+| `exp/tf_results.md` | Transition faults, launch-on-capture |
+| `exp/large_and_xaware_results.md` | b18, b19 and X-aware ATPG with the Quaigh fork |
+| `exp/o3d_results.md` | Coverage on real Open3DBench 3D placements |
+| `exp/night_results.md` | ATPG-guided observation and sharing limits |
+
+Headline:
+- Coverage target met as test coverage on every die tried, up to 225 k gates and on real 3D placements.
+- The papers' series-MUX control costs 38–54 % of the clock period on real 3D placements after repair.
+- A test-only pass-gate injector plus XOR observation costs 2–5 %.
+- Area is the remaining cost, about 23–28 % of logic at the target; ATPG-guided observation halves its observation part.
 
 ## Setup
 
