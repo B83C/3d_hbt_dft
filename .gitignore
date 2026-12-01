@@ -38,3 +38,7 @@ exp/w_o3d/
 exp/w_imp*/
 exp/w_partial*/
 exp/w_scale/
+exp/invalid_qn_model/
+exp/w_unused/
+exp/w_testcov/
+exp/diag/

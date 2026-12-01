@@ -1,5 +1,11 @@
 # Overnight improvement experiments (2026-12-01)
 
+> **Superseded, 2026-12-01: converter error.** `def2bench.py` modelled a flip-flop's Q and QN as two independent
+> inputs. ATPG could set them freely, and sharing could use one flip-flop as two control sources. Every coverage,
+> sharing and cell-count result below for **ibex, aes or bp_quad** is invalid. QN is now NOT(Q). ITC99 results and
+> the OpenROAD timing results do not use this converter's netlists and are unaffected.
+> The ITC99 rows also predate the Quaigh lost-pattern fix, so the guided-observation selection needs a rerun.
+
 Eight dies: ITC99 b17, b20, b21, b22 (KaHyPar k=1024, about 0.1 cross-die nets per gate, die 0) and both dies of
 the real Open3DBench placements of ibex and aes. Honest grading: uncontrolled inputs at X, original faults only
 (stems plus fanout branches), Quaigh fork. Script: `improve_exp.py`; batch: `overnight.sh`; raw rows: `night_res/`.

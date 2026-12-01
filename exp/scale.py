@@ -189,6 +189,9 @@ def main():
     ap.add_argument("--groups", type=int, default=16)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--faults", type=int, default=100000)
+    ap.add_argument("--full-wrapper", action="store_true",
+                    help="dedicated control and observation cell on every cross-die signal (baseline)")
+    ap.add_argument("--faults-file", help="grade this sample (a sample.json from another run of the same die)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workdir", default="work_scale")
     a = ap.parse_args()
@@ -204,12 +207,20 @@ def main():
     T["die"] = time.time() - t0
     t0 = time.time()
     rng = random.Random(a.seed)
-    ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, D.pis, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
+    if a.full_wrapper:
+        ctl = {s: f"__wc{k}" for k, s in enumerate(D.cut_in)}
+        nc = cu = len(ctl)
+    else:
+        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, D.pis, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
     outs = D.cut_out
     if a.obs_frac < 1.0:
         sizes = {s: len(D.fanin_cone(s, a.cone_cap) or ()) for s in outs}
         outs = sorted(outs, key=lambda s: -sizes[s])[: round(a.obs_frac * len(outs))]
-    obs, no, ou = assign_sparse(outs, D.fanin_cone, D.pos, D.fanin_cone, a.q, a.cand, a.cone_cap, rng)
+    if a.full_wrapper:
+        obs = {s: f"__wc{k}" for k, s in enumerate(outs)}
+        no = ou = len(obs)
+    else:
+        obs, no, ou = assign_sparse(outs, D.fanin_cone, D.pos, D.fanin_cone, a.q, a.cand, a.cone_cap, rng)
     T["assign"] = time.time() - t0
     t0 = time.time()
     text, _ = build_netlist(D, ctl, obs)
@@ -231,6 +242,12 @@ def main():
             y = x - 2 * len(stems)
             g, k = branch_pins[y // 2]
             sample.append((g, k, y % 2))
+    if a.faults_file:
+        sample = [tuple(f) for f in json.load(open(a.faults_file))]
+        n = len(sample)
+    with open(os.path.join(a.workdir, "sample.json"), "w") as f:
+        json.dump(sample, f)
+    in_group = set()
     # output groups and their sub-netlists
     # neighbouring outputs share logic: contiguous groups overlap far less than shuffled ones
     o = list(oo)
@@ -251,6 +268,7 @@ def main():
                 f.write(f"{g} = {t.lower()}\n" if t in ("VDD", "GND") else f"{g} = {t}({', '.join(ins)})\n")
         inset = set(sub_in)
         mine = [f for f in sample if f[0] in cg or f[0] in inset]
+        in_group.update(mine)
         jobs.append((gi, sp, free & inset, mine))
     del gg
     T["split"] = time.time() - t0
@@ -262,6 +280,16 @@ def main():
             sizes.append(size)
             npat += p
     T["atpg_grade"] = time.time() - t0
+    # where the undetected sample sits
+    und = [f for f in sample if f not in detected]
+    with open(os.path.join(a.workdir, "undetected.json"), "w") as f:
+        json.dump(und, f)
+    pis = set(D.pis)
+    why = collections.Counter("no path to any output" if f not in in_group else
+                              ("branch" if len(f) == 3 else "die input stem" if f[0] in pis else "gate stem")
+                              for f in und)
+    kinds = collections.Counter(D.gates[f[0]][0] for f in und if f[0] in D.gates)
+    internal = sum(1 for f in und if f[0].startswith("_g"))
     p = len(detected) / n
     ci = 1.96 * math.sqrt(p * (1 - p) / n)
     print(json.dumps(dict(bench=os.path.basename(a.bench), part=a.part, die=a.die, die_gates=len(D.gates),
@@ -269,6 +297,8 @@ def main():
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
+                          full_wrapper=a.full_wrapper, undetected=len(und), undetected_where=dict(why),
+                          undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 
 

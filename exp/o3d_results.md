@@ -1,5 +1,27 @@
 # Real 3D placements: Open3DBench logic-on-logic (2026-11-30)
 
+> **Superseded, 2026-12-01: converter error.** `def2bench.py` modelled a flip-flop's Q and QN as two independent
+> inputs. ATPG could set them freely, and sharing could use one flip-flop as two control sources. Every coverage,
+> sharing and cell-count result below for **ibex, aes or bp_quad** is invalid. QN is now NOT(Q). ITC99 results and
+> the OpenROAD timing results do not use this converter's netlists and are unaffected.
+
+Corrected results (every inbound signal controlled, every outbound signal observed, up to 4 signals per cell,
+stuck-at faults, fixed Quaigh fork; script `unused.py`, rows `unused_res/small_fixed.jsonl`):
+
+| Die | Published fault coverage (invalid) | Corrected fault coverage | Unused faults | Coverage of used logic |
+|---|---|---|---|---|
+| aes die 0 | 94.91 % | 93.61 % | 3,090 of 50,584 | 99.71 % |
+| aes die 1 | 99.63 % | 99.36 % | 684 of 109,308 | 99.98 % |
+| ibex die 0 | 97.94 % | 96.98 % | 2,088 of 101,518 | 99.01 % |
+| ibex die 1 | 98.79 % | 98.03 % | 1,476 of 82,382 | 99.81 % |
+
+"Unused" faults have no path to any output in the full, undivided netlist, such as a flip-flop output connected to
+nothing. This is decided from connectivity alone, so faults lost to the split, X, sharing or ATPG still count as
+missed. Plain fault coverage is below 97 % on aes die 0 and ibex die 0. SRAM read-data pins and chip inputs are
+still treated as controllable.
+
+---
+
 Designs and die split come from Open3DBench's converted ICCAD contest placements (NanGate45, two dies joined by
 hybrid-bond terminals). ibex is placed by `cadb1021`, aes by `cadb1051`. `def2bench.py` rebuilds a full-scan netlist
 from the DEF and liberty functions, merges each cross-die net's `_BOT`/`_TOP` halves across its HBT cell, and keeps

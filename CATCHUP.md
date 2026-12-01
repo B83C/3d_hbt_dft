@@ -76,19 +76,22 @@ storage takes b18 from 13 GB to 0.48 GB with identical patterns. It also adds `-
 - X-aware ATPG adds only 0.5–1 point, so the X limit is structural.
 - Correction: stock Quaigh discarded the pattern its SAT solver found, so chapters 3–12 can slightly understate
   coverage, and small differences between schemes may move. The fork now fixes this (b14: 21,945–21,956 detected
-  depending on the seed, now 21,982 every time). Only the adjusted-coverage table and bp_quad use the fix so far.
+  depending on the seed, now 21,982 every time). Only the corrected ibex, aes and bp_quad runs use the fix so far.
 
 ## 11. Real 3D designs (`exp/o3d_results.md`, `exp/timing/README.md` last two sections)
 
 Open3DBench's contest-placed ibex and aes, converted with `exp/def2bench.py`, which keeps every cell on its placed die
 and merges each cross-die net across its bond terminal.
-- **Coverage:** 97.9–99.6 % on three dies. aes die 0 reaches 94.9 %, below the target, and a full
-  wrapper does no better (94.84 %). Excluding only faults a full wrapper also misses, coverage is at least 99.89 % on
-  all four dies, against 0.4–13.5 % with no DFT. Correction: an earlier claim of 100 % test coverage was unsound.
+- **Coverage:** corrected to 93.6–99.4 % fault coverage, below 97 % on aes die 0 and ibex die 0. Without logic that
+  is unused in the full design it is 99.0–99.98 %. Correction: earlier coverage treated a flip-flop's Q and QN as
+  independent inputs and is invalid. The 100 % test-coverage and adjusted-coverage figures are withdrawn too.
 - **Timing, OpenROAD on the real placements:** after bounded repair, the papers' MUX + XOR costs 38–54 % of the clock
   period and the proposed injector + tap costs 2.3–5 %.
 
 ## 12. Overnight improvements (`exp/night_results.md`)
+
+Correction: the ibex and aes rows are invalid (the Q/QN error in chapter 11), and all of these runs predate the
+Quaigh fix. Rerun before relying on the guided-observation numbers.
 
 - **ATPG-guided observation:** within 0.2 points of full coverage with 45–60 % of outbound signals observed. This
   halves observation area and load.
@@ -99,7 +102,7 @@ and merges each cross-die net across its bond terminal.
 
 | Target | Status |
 | --- | --- |
-| At least 97 % coverage | Stuck-at fault coverage above 97 % on all dies tried at hybrid-bond density except aes die 0 (94.9 %). 5 M gates not yet shown |
+| At least 97 % coverage | Above 97 % on fully instrumented ITC99 dies. On real placements, two of four dies are below (93.6 % and 97.0 %, rounded); used logic only, all are above 99 %. 5 M gates not yet shown |
 | Timing | Proposed scheme 2–5 % on real placements after repair, against 38–54 % for the papers' scheme |
 | Area | About 23–28 % of logic at the target before guided observation; roughly half the observation cost can now go |
 

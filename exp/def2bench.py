@@ -7,8 +7,8 @@ netlist plus a die assignment, for the pre-bond experiments.
   terminal cell (HBT_BOTIN_k / HBT_TOPIN_k, pins BOT and TOP); the halves are merged back.
 - Combinational cells become bench gates from their liberty `function` strings
   (!, &, |, ^ and parentheses); multi-output cells give one expression per output.
-- Flip-flops and latches are cut for full scan: each output pin (Q, QN) becomes a pseudo
-  primary input, and each data or control input (D, RN, SN, ...) a pseudo primary output.
+- Flip-flops and latches are cut for full scan: the state bit Q becomes a pseudo
+  primary input, QN becomes NOT(Q) (the two are never independent), and each data or control input (D, RN, SN, ...) a pseudo primary output.
   Clock pins are dropped.
 - Tie cells (LOGIC0/LOGIC1) become constant gates.
 - SRAM macros (fakeram*) are cut like flip-flops: rd_out* pins become pseudo inputs, other
@@ -213,15 +213,24 @@ def main():
             skipped[base] += 1  # fillers, taps, HBTs
             continue
         if c["seq"]:
+            at = xy.get(inst, (0, 0))
+            q = pins.get("Q")
+            if q is None and "QN" in pins:
+                counter[0] += 1
+                q = f"_q{counter[0]}_"          # Q pin has no net: name the state bit
             for pin, net in pins.items():
-                if pin in c["outputs"]:
-                    inputs.append(net)          # Q / QN -> pseudo primary input
-                    iodie[("I", net)] = die
-                    ioxy[("I", net)] = xy.get(inst, (0, 0))
-                elif pin not in c["clock_pins"]:
+                if pin == "QN" and "QN" in c["outputs"]:
+                    gates[net] = ("NOT", [q])   # QN is never independent of Q
+                    gdie[net], gxy[net] = die, at
+                elif pin not in c["outputs"] and pin not in c["clock_pins"]:
                     outputs.append(net)         # D, RN, SN, ... -> pseudo primary output
                     iodie[("O", net)] = die
-                    ioxy[("O", net)] = xy.get(inst, (0, 0))
+                    ioxy[("O", net)] = at
+            for net in [q] + [n for p, n in pins.items() if p in c["outputs"] and p not in ("Q", "QN")]:
+                if net is not None:
+                    inputs.append(net)          # state bit (or other output) -> pseudo primary input
+                    iodie[("I", net)] = die
+                    ioxy[("I", net)] = at
             continue
 
         cxy = xy.get(inst, (0, 0))
