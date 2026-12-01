@@ -3,6 +3,8 @@
 Read this top to bottom. Each chapter names the file to open, the result that matters, and any later correction.
 Allow about two hours for everything, or 20 minutes for chapters 1, 2 and 12.
 
+To see the main steps and mistakes run on tiny circuits, start with `exp/demo/run.sh` (`exp/demo/README.md`).
+
 ## 1. The problem (`getting-started.md`, sections 1–2)
 
 The problem statement: pre-bond test for hybrid-bonded dies split at gate level. Target: at least 97 % ATPG coverage on
@@ -78,8 +80,8 @@ storage takes b18 from 13 GB to 0.48 GB with identical patterns. It also adds `-
   coverage, and small differences between schemes may move. The fork now fixes this (b14: 21,945–21,956 detected
   depending on the seed, now 21,982 every time). Only the corrected ibex, aes and bp_quad runs use the fix so far.
 
-- Still open: Quaigh also skips some XOR faults, so its ATPG is not complete. On ibex and aes this costs at most 0.08
-  points; bp_quad and ITC99 are not measured (`exp/xor_results.md`).
+- Quaigh also skipped some testable faults (two bugs). On ibex and aes this cost at most 0.08 points. The fork now
+  fixes both, but published results have not been rerun. bp_quad and ITC99 are not measured (`exp/xor_results.md`).
 
 ## 11. Real 3D designs (`exp/o3d_results.md`, `exp/timing/README.md` last two sections)
 

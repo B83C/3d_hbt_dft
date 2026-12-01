@@ -1,8 +1,36 @@
 # Quaigh skips some XOR faults (2026-12-01)
 
+## Fixed in the fork (commits `23fe7d8` and `9d3a7bb`)
+
+Checking the fault skipping against all 64 patterns of 3,000 small random networks found **two** bugs, both from upstream:
+1. XOR input faults were skipped (described below).
+2. When an AND-like gate reads a signal through an inversion, the wrong one of the driver's two output faults was skipped.
+
+Both are fixed, and the test now passes. The other new tests check the fault-cone search and X handling on 60 random
+networks each. They passed before and after the fixes. The b14 result is unchanged.
+
+The same comparison with the fixed Quaigh, whose default fault list is compared with skipping nothing
+(`xor_res/xorcheck_fixed.jsonl`):
+
+| Netlist | Missed only because of skipping, before | After the fixes | Graded coverage, before | After |
+|---|---|---|---|---|
+| aes_d0_share_wcm_q4 | 1 | 0 | 94.07 % | 94.07 % |
+| aes_d1_share_wcm_q4 | 1 | 0 | 99.36 % | 99.37 % |
+| ibex_d0_share_wcm_q4 | 0 | 0 | 97.03 % | 97.03 % |
+| ibex_d1_share_wcm_q4 | 69 | 0 | 98.06 % | 98.14 % |
+
+On these four dies, skipping now loses nothing that `fsim.py` grades. The "before" column covers both bugs together;
+their effects were not measured separately. **Other published results still use the old Quaigh and have not been
+rerun**, so their small differences stay provisional. A fault is still only shown to be untestable if Quaigh targets it
+(or a fault equivalent to it) and proves it, which needs per-fault results that Quaigh does not write yet.
+
+---
+
+## Before the fixes
+
 To save work, Quaigh drops faults it believes other faults cover (`redundant_faults` in `src/sim/fault.rs`). For XOR
 gates this is wrong: it drops input faults, and sometimes faults in the gate driving that input, as if tests for the
-output covered them. Upstream Quaigh does this and our fork still does. Quaigh can report 100 % and still miss testable
+output covered them. Upstream Quaigh does this, and our fork did until `23fe7d8`. Quaigh can report 100 % and still miss testable
 faults, and the fork's check that every targeted fault is accounted for cannot see faults that were never targeted.
 
 `xorcheck.py` generates patterns for the same netlist twice, with the default fault list and with
@@ -25,6 +53,6 @@ these coverages are not comparable with other tables.
   those differences need a rerun before they are treated as exact.
 - `fsim.py` grades XOR faults separately, so its coverage can only be too low because of this. Coverage reported by
   Quaigh itself can be too high.
-- "Proven undetectable" applies only to faults Quaigh targets. Until this is fixed, ATPG here is not complete, and a
+- "Proven undetectable" applies only to faults Quaigh targets. In runs made before the fix, ATPG is not complete, and a
   fault missed by the patterns is not shown to be untestable. Faults excluded by `testcov.py` may include testable ones.
-- Workaround: `--with-redundant-faults` (1.1 to 1.6 times slower on these four dies). Fix: stop skipping for XOR gates.
+- Workaround for older builds: `--with-redundant-faults` (1.1 to 1.6 times slower on these four dies).
