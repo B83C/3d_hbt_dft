@@ -1,0 +1,1 @@
+{"shared": "w_scale/wn_real_d0", "used_faults": 92389, "missed_by_both": 2855, "missed_only_shared": 7, "missed_only_wrapper": 6, "cov_used_shared": 96.9, "cov_used_wrapper": 96.9, "only_shared_kinds": {"stem": 2, "branch": 5}, "only_wrapper_on_inputs": 3}

@@ -4,7 +4,7 @@ Open3DBench's bp_quad (tcad25 placement): 932 k combinational and 238 k sequenti
 not the 5 M-gate, 500 k-signal target. Corrected converter (QN = NOT(Q)), fixed Quaigh fork, `scale.py`, every inbound
 signal controlled and every outbound signal observed, up to 16 signals per cell. Stuck-at faults; 100,000 sampled
 faults per die, 95 % intervals. All four dies are done. The full-wrapper
-baseline is done for both re-split dies; real die 0 is still running and real die 1 has not been run.
+baseline is done for real die 0 and both re-split dies; real die 1 has not been run.
 
 | Run | Inbound / outbound on the die | Fault coverage | Used logic only | Used logic, cell-pin faults only |
 |---|---|---|---|---|
@@ -34,15 +34,35 @@ Same fault samples, used logic only. The wrapper has a dedicated cell on every c
 
 | Die | Used faults sampled | Missed by both | Missed only with sharing | Missed only with the wrapper | Used-logic coverage, shared / wrapper |
 |---|---|---|---|---|---|
+| Real placement, die 0 | 92,389 | 2,855 | 7 | 6 | 96.90 % / 96.90 % |
 | Re-split, die 0 | 92,735 | 1,740 | 17 | 74 | 98.11 % / 98.04 % |
 | Re-split, die 1 | 92,824 | 1,561 | 13 | 60 | 98.30 % / 98.25 % |
 
-- **Sharing costs about 0.02 % of used faults** (17 and 13) at up to 16 signals per cell and 0.12 cross-die nets per cell.
+- **Sharing costs at most 0.02 % of used faults** (7, 17 and 13) at up to 16 signals per cell and 0.12 cross-die nets per cell.
 - **A full wrapper does not close the gap.** It misses about 99 % of the used faults that sharing misses.
-- **Faults missed only by the wrapper** are mostly (67 of 74 and 53 of 60) on flip-flop or macro outputs. Their
+- **On the re-split dies, faults missed only by the wrapper** are mostly (67 of 74 and 53 of 60) on flip-flop or macro outputs. Their
   likely cause is that sharing reuses such outputs as control sources, which makes them testable; not checked one by one.
-- These faults were missed by complete per-group ATPG. They have not each been traced to a cause, such as constant
-  or redundant logic, so the remaining gap is not yet explained. Real-placement dies are not covered here.
+
+## Missed faults explained by constants in the design
+
+`diag_const.py` propagates the design's 20,758 tie cells through the undivided netlist, giving 88,231 constant nets.
+A missed fault is explained if it sets a constant net to its own value ("tied"), or if constant inputs block every
+path from it ("blocked"). A constant that crosses the bond becomes controllable on the receiving die, so a fault that
+is untestable in the full design can be testable pre-bond. The check is therefore repeated on the die netlist with its
+DFT, and a fault counts only if both agree. None of those faults was ever detected, on any die. The first version used
+only the full netlist, and 40 to 125 of its faults per die were detected; it was rejected.
+
+| Die | Missed, used logic | Tied | Blocked | Unexplained | Used-logic coverage | Also without constant-explained faults |
+|---|---|---|---|---|---|---|
+| Real placement, die 0 | 2,862 | 918 | 346 | 1,598 | 96.90 % | 98.25 % |
+| Real placement, die 1 | 2,164 | 529 | 230 | 1,405 | 97.67 % | 98.48 % |
+| Re-split, die 0 | 1,757 | 708 | 260 | 789 | 98.11 % | 99.14 % |
+| Re-split, die 1 | 1,574 | 635 | 269 | 670 | 98.30 % | 99.27 % |
+
+Without both groups of untestable faults, unused logic and constants, coverage is 98.25 to 99.27 %. Both groups are
+found from structure, not from ATPG results. **This is not plain fault coverage, which stays at 89.5 to 91.3 %.**
+Whether the 97 % target excludes these faults must be confirmed with the problem owner. The unexplained faults have
+not been traced.
 
 An earlier real die 0 figure (92.87 %) came from the invalid Q/QN model. Do not use it.
-Raw rows: `scale_res/bpq_*.jsonl`, `unused_res/bp_quad_*.jsonl`, `unused_res/breakdown_*.jsonl`, `unused_res/wrapper_cmp_rs10.jsonl`, `scale_res/fw_*.jsonl`.
+Raw rows: `scale_res/bpq_*.jsonl`, `unused_res/bp_quad_*.jsonl`, `unused_res/breakdown_*.jsonl`, `unused_res/wrapper_cmp_*.jsonl`, `unused_res/constants_bpquad.jsonl`, `scale_res/fw_*.jsonl`.
