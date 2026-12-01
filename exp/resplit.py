@@ -21,7 +21,8 @@ def split(xy, ioxy, T):
 def n_cells(gates, ioxy):
     """Library cells: one per combinational cell output net (converter gates not named _g*_)
     plus one per sequential cell or macro (distinct pseudo-input coordinates approximate them)."""
-    comb = sum(1 for g in gates if not g.startswith("_g"))
+    # cell outputs are BUFF gates; the converter's QN = NOT(Q) gates belong to flip-flops
+    comb = sum(1 for g, (typ, _) in gates.items() if typ == "BUFF" and not g.startswith("_g"))
     seq = len({xy for (k, n), xy in ioxy.items() if k == "I"})
     return comb + seq
 

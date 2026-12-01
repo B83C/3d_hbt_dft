@@ -25,12 +25,15 @@ See `CATCHUP.md` for the order to read them in. Main result files:
 | `exp/tf_results.md` | Transition faults, launch-on-capture |
 | `exp/large_and_xaware_results.md` | b18, b19 and X-aware ATPG with the Quaigh fork |
 | `exp/o3d_results.md` | Coverage on real Open3DBench 3D placements |
+| `exp/bpquad_results.md` | Preliminary coverage on bp_quad, 1.17 M logic cells |
 | `exp/night_results.md` | ATPG-guided observation and sharing limits |
 
 Headline:
 - Stuck-at fault coverage exceeds 97 % on the fully instrumented ITC99 dies tried at hybrid-bond density, up to 225 k gates.
 - On the real ibex and aes placements it is 93.6-99.4 %, below 97 % on two of four dies. Without logic that is unused
   in the full design it is 99.0-99.98 %. Earlier ibex, aes and bp_quad coverage was invalid; see `exp/o3d_results.md`.
+- On bp_quad (1.17 M logic cells) it is 89.5-91.3 % on the three dies finished so far, and 96.9-98.3 % for used logic
+  only. Preliminary; see `exp/bpquad_results.md`.
 - The 5 M-gate target is not yet demonstrated.
 - The papers' series-MUX control costs 38–54 % of the clock period on real 3D placements after repair.
 - A test-only pass-gate injector plus XOR observation costs 2–5 %.

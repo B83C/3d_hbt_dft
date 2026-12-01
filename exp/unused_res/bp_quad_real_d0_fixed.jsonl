@@ -1,0 +1,1 @@
+{"bench": "bp_quad.bench", "design_inputs": 252814, "inputs_unused": 111, "inputs_driving_nothing": 50, "design_gates": 3646694, "gates_unused": 237172, "faults": 100000, "fault_cov": 89.53, "unused_faults": 7611, "unused_on_inputs": 3, "unused_yet_detected": 5, "used_faults": 92389, "used_missed": 2862, "cov_used": 96.9, "cov_used_ci95": 0.11}
