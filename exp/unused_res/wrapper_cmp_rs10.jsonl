@@ -1,0 +1,2 @@
+{"shared": "w_scale/bpq_rs10_d0", "used_faults": 92735, "missed_by_both": 1740, "missed_only_shared": 17, "missed_only_wrapper": 74, "cov_used_shared": 98.11, "cov_used_wrapper": 98.04, "only_shared_kinds": {"stem": 11, "branch": 6}, "only_wrapper_on_inputs": 67}
+{"shared": "w_scale/bpq_rs10_d1", "used_faults": 92824, "missed_by_both": 1561, "missed_only_shared": 13, "missed_only_wrapper": 60, "cov_used_shared": 98.3, "cov_used_wrapper": 98.25, "only_shared_kinds": {"stem": 9, "branch": 4}, "only_wrapper_on_inputs": 53}
