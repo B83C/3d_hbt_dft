@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Pre-bond coverage at multi-million-gate scale.
+
+Differences from partial_exp.py / reuse_exp.py, all needed past a few hundred thousand gates:
+
+- SparseDie: logic cones are BFS'd on demand and kept as Python sets of gate indices; the
+  quadratic per-gate bitsets of reuse_exp.Die are never built. Cones larger than --cone-cap
+  are treated as incompatible with everything (conservative: such a signal gets its own cell).
+- Sampled assignment: each signal tries --cand random open cells and takes the first one whose
+  cone is disjoint from its own (the exact disjoint-cone rule is kept).
+- Split ATPG: the die netlist is cut into output groups; each group's fan-in cone is written once
+  as a sub-netlist; groups run in parallel through the Quaigh fork.
+- Sampled grading: a uniform random sample of --faults original faults (stems on die gates and
+  die inputs, branches on fanout pins) is fault-simulated by fsim.py in each group that contains
+  it, with uncontrolled inputs at X. Coverage is reported with a 95 % confidence interval.
+"""
+import argparse, collections, json, math, multiprocessing, os, random, subprocess, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from prebond_exp import parse_bench  # noqa: E402
+from reuse_exp import build_netlist, read_partition  # noqa: E402
+from fsim import FaultSim, read_patterns  # noqa: E402
+
+
+class SparseDie:
+    def __init__(self, inputs, outputs, gates, die, d):
+        self.gates = {g: v for g, v in gates.items() if die[g] == d}
+        self.pis = [i for i in inputs if die.get(i) == d]
+        self.cut_in = sorted({i for g in self.gates for i in self.gates[g][1] if die.get(i) != d})
+        off = set()
+        for g, (_, ins) in gates.items():
+            if die[g] != d:
+                off.update(i for i in ins if die.get(i) == d)
+        po_set = set(outputs)
+        outdie = die.get("__outdie__", {})
+        self.pos = [o for o in outputs if outdie.get(o, die.get(o)) == d
+                    and (o in self.gates or o in self.pis)]
+        cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
+        self.cut_out = sorted({n for n in off if n in self.gates and n not in po_set} | cross_po)
+        self.order = self._topo()
+        self.idx = {g: k for k, g in enumerate(self.order)}
+        self.users = collections.defaultdict(list)
+        for g in self.order:
+            for i in self.gates[g][1]:
+                self.users[i].append(g)
+
+    def _topo(self):
+        indeg, users = {}, collections.defaultdict(list)
+        for g, (_, ins) in self.gates.items():
+            deps = [i for i in ins if i in self.gates]
+            indeg[g] = len(deps)
+            for i in deps:
+                users[i].append(g)
+        q = collections.deque(g for g, n in indeg.items() if n == 0)
+        out = []
+        while q:
+            g = q.popleft()
+            out.append(g)
+            for u in users[g]:
+                indeg[u] -= 1
+                if indeg[u] == 0:
+                    q.append(u)
+        assert len(out) == len(self.gates), "combinational loop"
+        return out
+
+    def fanout_cone(self, src, cap):
+        seen, stack = set(), list(self.users.get(src, ()))
+        while stack:
+            g = stack.pop()
+            k = self.idx[g]
+            if k in seen:
+                continue
+            seen.add(k)
+            if len(seen) > cap:
+                return None
+            stack.extend(self.users.get(g, ()))
+        return seen
+
+    def fanin_cone(self, sink, cap):
+        seen, stack = set(), [sink] if sink in self.gates else []
+        while stack:
+            g = stack.pop()
+            k = self.idx[g]
+            if k in seen:
+                continue
+            seen.add(k)
+            if len(seen) > cap:
+                return None
+            stack.extend(i for i in self.gates[g][1] if i in self.gates)
+        return seen
+
+
+def assign_sparse(signals, sig_cone, cells, cell_cone, q, cand, cap, rng):
+    """Disjoint-cone sharing with sampled candidates. Returns (assignment, new cells, cells used)."""
+    cones = {s: sig_cone(s, cap) for s in signals}
+    order = sorted(signals, key=lambda s: -(len(cones[s]) if cones[s] is not None else 10 ** 9))
+    bins, members = {}, collections.Counter()
+    open_bins = list(cells)
+    rng.shuffle(open_bins)
+    closed, unusable = set(), set()
+    out, new = {}, 0
+    for s in order:
+        cs = cones[s]
+        pick = None
+        if cs is not None and open_bins:
+            if len(closed) > len(open_bins) // 2:  # compact lazily removed bins
+                open_bins = [b for b in open_bins if b not in closed]
+                closed = set()
+            tries = rng.sample(range(len(open_bins)), min(cand, len(open_bins)))
+            for t in tries:
+                b = open_bins[t]
+                if b in closed or b in unusable:
+                    continue
+                if b not in bins:
+                    c = cell_cone(b, cap) if not b.startswith("__wc") else set()
+                    if c is None:
+                        unusable.add(b)
+                        closed.add(b)
+                        continue
+                    bins[b] = c
+                if cs.isdisjoint(bins[b]):
+                    pick = b
+                    break
+        if pick is None:
+            pick = f"__wc{new}"
+            new += 1
+            bins[pick] = set()
+            open_bins.append(pick)
+        out[s] = pick
+        members[pick] += 1
+        if cs is not None:
+            bins[pick] |= cs
+        else:
+            unusable.add(pick)  # an uncapped cone keeps its cell to itself
+        if members[pick] >= q or pick in unusable:
+            closed.add(pick)
+    used = len(set(out.values()))
+    return out, new, used
+
+
+def run_group(job):
+    gi, sub_path, free, faults = job
+    r = subprocess.run(["quaigh", "atpg", sub_path, "-o", sub_path + ".test"], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"quaigh failed on group {gi} ({r.returncode}): {r.stderr[-600:]}")
+    si, so, sg = parse_bench(sub_path)
+    pats = read_patterns(sub_path + ".test", len(si))
+    fs = FaultSim(si, so, sg)
+    fs.good(pats, [i for i in si if i in free])
+    det = set()
+    for f in faults:
+        if len(f) == 2:
+            if fs.detects(f[0], f[1]):
+                det.add(f)
+        elif fs.detects_branch(f[0], f[1], f[2]):
+            det.add(f)
+    return det, len(sg), len(pats)
+
+
+def cone_of_outputs(gates, outs):
+    seen, stack = set(), list(outs)
+    while stack:
+        n = stack.pop()
+        if n in seen or n not in gates:
+            continue
+        seen.add(n)
+        stack.extend(gates[n][1])
+    return seen
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("bench")
+    ap.add_argument("--part", required=True, help="file:PATH.die (with optional .iodie)")
+    ap.add_argument("--die", type=int, default=0)
+    ap.add_argument("--q", type=int, default=16)
+    ap.add_argument("--cand", type=int, default=16)
+    ap.add_argument("--cone-cap", type=int, default=5000)
+    ap.add_argument("--obs-frac", type=float, default=1.0, help="observe this fraction, largest cone first")
+    ap.add_argument("--groups", type=int, default=16)
+    ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--faults", type=int, default=100000)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--workdir", default="work_scale")
+    a = ap.parse_args()
+    os.makedirs(a.workdir, exist_ok=True)
+    T = {}
+    t0 = time.time()
+    inputs, outputs, gates = parse_bench(a.bench)
+    die = read_partition(a.part.split(":", 1)[1], gates, inputs)
+    T["parse"] = time.time() - t0
+    t0 = time.time()
+    D = SparseDie(inputs, outputs, gates, die, a.die)
+    del gates, die
+    T["die"] = time.time() - t0
+    t0 = time.time()
+    rng = random.Random(a.seed)
+    ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, D.pis, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
+    outs = D.cut_out
+    if a.obs_frac < 1.0:
+        sizes = {s: len(D.fanin_cone(s, a.cone_cap) or ()) for s in outs}
+        outs = sorted(outs, key=lambda s: -sizes[s])[: round(a.obs_frac * len(outs))]
+    obs, no, ou = assign_sparse(outs, D.fanin_cone, D.pos, D.fanin_cone, a.q, a.cand, a.cone_cap, rng)
+    T["assign"] = time.time() - t0
+    t0 = time.time()
+    text, _ = build_netlist(D, ctl, obs)
+    free = set(s for s in D.cut_in if s not in ctl)
+    full = os.path.join(a.workdir, "die_full.bench")
+    open(full, "w").write("".join(f"INPUT({s})\n" for s in sorted(free)) + text)
+    ii, oo, gg = parse_bench(full)
+    # fault universe: stems on original die gates and die inputs, branches on fanout pins of original gates
+    fanout = collections.Counter(i for _, ins in gg.values() for i in ins)
+    stems = [g for g in D.gates if D.gates[g][0] not in ("VDD", "GND")] + list(D.pis)
+    branch_pins = [(g, k) for g in D.gates for k, i in enumerate(gg[g][1]) if fanout[i] > 1]
+    total = 2 * len(stems) + 2 * len(branch_pins)
+    n = min(a.faults, total)
+    sample = []
+    for x in rng.sample(range(total), n):
+        if x < 2 * len(stems):
+            sample.append((stems[x // 2], x % 2))
+        else:
+            y = x - 2 * len(stems)
+            g, k = branch_pins[y // 2]
+            sample.append((g, k, y % 2))
+    # output groups and their sub-netlists
+    o = list(oo)
+    rng.shuffle(o)
+    jobs = []
+    for gi in range(a.groups):
+        grp = o[gi::a.groups]
+        cg = cone_of_outputs(gg, grp)
+        used = {i for g in cg for i in gg[g][1] if i not in gg} | {x for x in grp if x not in gg}
+        sub_in = [i for i in ii if i in used]
+        sp = os.path.join(a.workdir, f"g{gi}.bench")
+        with open(sp, "w") as f:
+            f.write("".join(f"INPUT({i})\n" for i in sub_in))
+            f.write("".join(f"OUTPUT({x})\n" for x in grp))
+            for g in cg:
+                t, ins = gg[g]
+                f.write(f"{g} = {t.lower()}\n" if t in ("VDD", "GND") else f"{g} = {t}({', '.join(ins)})\n")
+        inset = set(sub_in)
+        mine = [f for f in sample if f[0] in cg or f[0] in inset]
+        jobs.append((gi, sp, free & inset, mine))
+    del gg
+    T["split"] = time.time() - t0
+    t0 = time.time()
+    detected, sizes, npat = set(), [], 0
+    with multiprocessing.Pool(a.jobs) as pool:
+        for det, size, p in pool.imap_unordered(run_group, jobs):
+            detected |= det
+            sizes.append(size)
+            npat += p
+    T["atpg_grade"] = time.time() - t0
+    p = len(detected) / n
+    ci = 1.96 * math.sqrt(p * (1 - p) / n)
+    print(json.dumps(dict(bench=os.path.basename(a.bench), part=a.part, die=a.die, die_gates=len(D.gates),
+                          cut_in=len(D.cut_in), cut_out=len(D.cut_out), scan_in=len(D.pis), scan_out=len(D.pos),
+                          observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
+                          faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
+                          patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
+                          t={k: round(v, 1) for k, v in T.items()})), flush=True)
+
+
+if __name__ == "__main__":
+    main()

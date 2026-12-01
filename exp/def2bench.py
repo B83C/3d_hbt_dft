@@ -11,10 +11,13 @@ netlist plus a die assignment, for the pre-bond experiments.
   primary input, and each data or control input (D, RN, SN, ...) a pseudo primary output.
   Clock pins are dropped.
 - Tie cells (LOGIC0/LOGIC1) become constant gates.
+- SRAM macros (fakeram*) are cut like flip-flops: rd_out* pins become pseudo inputs, other
+  pins except clk pseudo outputs.
 - Nets connected to top-level PINs become primary inputs or outputs.
 
 Outputs: <out>.bench, <out>.die (one die id per gate line, in bench order: 0 bottom, 1 top) and
-<out>.iodie (die of each flip-flop pseudo input "I" and pseudo output "O").
+<out>.iodie (die of each flip-flop pseudo input "I" and pseudo output "O"), <out>.xy and <out>.ioxy
+(cell placement, for re-splitting with resplit.py).
 """
 import argparse, collections, re, sys
 
@@ -130,8 +133,11 @@ def main():
     text = open(a.def_file).read()
     comps = {}
     sec = text[text.index("\nCOMPONENTS"):text.index("\nEND COMPONENTS")]
-    for m in re.finditer(r"-\s+(\S+)\s+(\S+)", sec):
+    xy = {}
+    for m in re.finditer(r"-\s+(\S+)\s+(\S+)(?:\s+\+\s+(?:PLACED|FIXED)\s+\(\s*(-?\d+)\s+(-?\d+)\s*\))?", sec):
         inst, master = m.group(1), m.group(2)
+        if m.group(3) is not None:
+            xy[inst] = (int(m.group(3)), int(m.group(4)))
         die = 1 if master.endswith("_upper") else 0
         base = re.sub(r"_(upper|bottom)$", "", master)
         comps[inst] = (base, die)
@@ -166,6 +172,11 @@ def main():
     # find net drivers
     driver = {}
     for inst, (base, die) in comps.items():
+        if base.startswith("fakeram"):
+            for pin, net in pins_of[inst].items():
+                if pin.startswith("rd_out"):
+                    driver[net] = inst
+            continue
         c = lib.get(base)
         if c is None:
             continue
@@ -174,6 +185,7 @@ def main():
                 driver[net] = inst
     inputs, outputs, gates, gdie = [], [], collections.OrderedDict(), {}
     iodie = {}  # pseudo input/output net -> die of the flip-flop it belongs to
+    gxy, ioxy = {}, {}  # coordinates of the cell behind each gate / pseudo input-output
     counter = [0]
     for net in sorted(pi_nets):
         if net in driver:
@@ -182,22 +194,39 @@ def main():
             inputs.append(net)
     skipped = collections.Counter()
     for inst, (base, die) in comps.items():
+        pins = pins_of[inst]
+        if base.startswith("fakeram"):
+            # SRAM macro: cut like a flip-flop (assumes memory test/bypass access):
+            # read-data pins are pseudo inputs, every other pin except the clock a pseudo output
+            for pin, net in pins.items():
+                if pin.startswith("rd_out"):
+                    inputs.append(net)
+                    iodie[("I", net)] = die
+                    ioxy[("I", net)] = xy.get(inst, (0, 0))
+                elif pin != "clk":
+                    outputs.append(net)
+                    iodie[("O", net)] = die
+                    ioxy[("O", net)] = xy.get(inst, (0, 0))
+            continue
         c = lib.get(base)
         if c is None or not c["outputs"]:
-            skipped[base] += 1  # fillers, taps, macros without logic outputs
+            skipped[base] += 1  # fillers, taps, HBTs
             continue
-        pins = pins_of[inst]
         if c["seq"]:
             for pin, net in pins.items():
                 if pin in c["outputs"]:
                     inputs.append(net)          # Q / QN -> pseudo primary input
                     iodie[("I", net)] = die
+                    ioxy[("I", net)] = xy.get(inst, (0, 0))
                 elif pin not in c["clock_pins"]:
                     outputs.append(net)         # D, RN, SN, ... -> pseudo primary output
                     iodie[("O", net)] = die
+                    ioxy[("O", net)] = xy.get(inst, (0, 0))
             continue
 
-        def emit(typ, ins, _die=die):
+        cxy = xy.get(inst, (0, 0))
+
+        def emit(typ, ins, _die=die, _xy=cxy):
             counter[0] += 1
             name = f"_g{counter[0]}_"
             if typ.startswith("CONST"):
@@ -205,6 +234,7 @@ def main():
             else:
                 gates[name] = (typ, ins)
             gdie[name] = _die
+            gxy[name] = _xy
             return name
 
         for opin, func in c["outputs"].items():
@@ -218,6 +248,7 @@ def main():
             v = Expr(func, pinmap, emit).parse()
             gates[net] = ("BUFF", [v])
             gdie[net] = die
+            gxy[net] = cxy
     outputs = list(dict.fromkeys(outputs + sorted(po_nets)))
     # pseudo outputs that nothing drives (e.g. a flop D tied to an input) stay valid outputs
     seen_in = set(inputs)
@@ -238,6 +269,10 @@ def main():
         f.write("\n".join(str(gdie[g]) for g in gates) + "\n")
     with open(a.out + ".iodie", "w") as f:  # die of each flip-flop pseudo input/output
         f.write("".join(f"{k} {n} {d}\n" for (k, n), d in iodie.items()))
+    with open(a.out + ".xy", "w") as f:  # placement of the cell behind each gate, bench order
+        f.write("".join(f"{gxy[g][0]} {gxy[g][1]}\n" for g in gates))
+    with open(a.out + ".ioxy", "w") as f:  # placement of each flip-flop / macro pseudo input/output
+        f.write("".join(f"{k} {n} {x} {y}\n" for (k, n), (x, y) in ioxy.items()))
     cells_comb = sum(1 for i, (b, d) in comps.items() if b in lib and lib[b]["outputs"] and not lib[b]["seq"])
     cells_seq = sum(1 for i, (b, d) in comps.items() if b in lib and lib[b]["seq"])
     print(f"cells: {len(comps)} (comb {cells_comb}, seq {cells_seq}); bench gates {len(gates)}; "
