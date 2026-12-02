@@ -9,7 +9,7 @@ die() { n=$1; part=$2; d=$3; a="--groups ${NGROUPS:-192} --jobs ${NJOBS:-10} --f
   ./run_scale.sh ${TAG}_sh_$n o3d_data/bp_quad.bench $part $d --q 16 $a &&
   ./run_scale.sh ${TAG}_fw_$n o3d_data/bp_quad.bench $part $d --full-wrapper --faults-file w_scale/${TAG}_sh_$n/sample.json $a ||
   echo "$n failed" >> $R/$TAG.failed; }
-# One die at a time: user lawhy has a 16 GB memory limit on fs (cgroup memory.max), whatever the
+# One die at a time, NJOBS=6: user lawhy is throttled above 12 GB (cgroup memory.high; memory.max 16 GB), whatever the
 # server has free. Four dies at once went over it and spent hours stalled on memory.
 while pgrep -u "$(id -u)" -f "[r]un_scale.sh ${TAG}_" >/dev/null; do sleep 60; done
 die real_d1 o3d_data/bp_quad.die 1
