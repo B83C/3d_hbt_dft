@@ -263,7 +263,7 @@ def main():
         with open(sp, "w") as f:
             f.write("".join(f"INPUT({i})\n" for i in sub_in))
             f.write("".join(f"OUTPUT({x})\n" for x in grp))
-            for g in cg:
+            for g in sorted(cg):  # fixed order: set order changes with Python's per-run string hashing
                 t, ins = gg[g]
                 f.write(f"{g} = {t.lower()}\n" if t in ("VDD", "GND") else f"{g} = {t}({', '.join(ins)})\n")
         inset = set(sub_in)
@@ -274,7 +274,9 @@ def main():
     T["split"] = time.time() - t0
     t0 = time.time()
     detected, sizes, npat = set(), [], 0
-    with multiprocessing.Pool(a.jobs) as pool:
+    # Fresh worker processes: forked ones slowly copy the parent's whole die as Python's garbage
+    # collector touches it, which multiplies memory by the number of jobs.
+    with multiprocessing.get_context("spawn").Pool(a.jobs) as pool:
         for det, size, p in pool.imap_unordered(run_group, jobs):
             detected |= det
             sizes.append(size)
