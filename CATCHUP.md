@@ -81,7 +81,8 @@ storage takes b18 from 13 GB to 0.48 GB with identical patterns. It also adds `-
   depending on the seed, now 21,982 every time). Only the corrected ibex, aes and bp_quad runs use the fix so far.
 
 - Quaigh also skipped some testable faults (two bugs). On ibex and aes this cost at most 0.08 points. The fork now
-  fixes both. Chapter 12 has been rerun; other results have not. bp_quad and ITC99 are not measured (`exp/xor_results.md`).
+  fixes both. Chapter 12 and the bp_quad wrapper comparison have been rerun: sharing now misses
+  nothing the full wrapper detects. ITC99 chapters 3–10 have not been rerun (`exp/xor_results.md`).
 
 ## 11. Real 3D designs (`exp/o3d_results.md`, `exp/timing/README.md` last two sections)
 

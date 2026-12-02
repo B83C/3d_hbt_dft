@@ -35,8 +35,8 @@ Headline:
 - On the real ibex and aes placements it is 93.6-99.4 %, below 97 % on two of four dies. Without logic that is unused
   in the full design it is 99.0-99.98 %. Earlier ibex, aes and bp_quad coverage was invalid; see `exp/o3d_results.md`.
 - On bp_quad (1.17 M logic cells) it is 89.5-91.3 % on the four dies, and 96.9-98.3 % for used logic only. Without faults that
-  constants in the design also make untestable, it is 98.3-99.3 %. On the three dies compared, a full wrapper does no
-  better: sharing costs at most 0.02 % of used faults. Preliminary; see `exp/bpquad_results.md`.
+  constants in the design also make untestable, it is 98.3-99.3 %. A full wrapper does no better: with the fixed Quaigh,
+  sharing misses no fault that a full wrapper detects, on all four dies. Preliminary; see `exp/bpquad_results.md`.
 - The 5 M-gate target is not yet demonstrated.
 - The papers' series-MUX control costs 38–54 % of the clock period on real 3D placements after repair.
 - A test-only pass-gate injector plus XOR observation costs 2–5 %.

@@ -1,12 +1,14 @@
-# bp_quad, 1.17 M logic cells (preliminary, 2026-12-01)
+# bp_quad, 1.17 M logic cells (preliminary, 2026-12-01; wrapper comparison rerun 2026-12-02)
 
-> ATPG completeness: Quaigh skips some XOR faults, so faults missed here are not all proven untestable. See `xor_results.md`.
+> ATPG completeness: the tables before the wrapper comparison used a Quaigh that skipped some testable faults
+> (`xor_results.md`). The rerun moved whole-die coverage by at most 0.06 points. A fault missed here is still not shown to
+> be untestable.
 
 Open3DBench's bp_quad (tcad25 placement): 932 k combinational and 238 k sequential cells, plus 220 SRAM macros. This is
 not the 5 M-gate, 500 k-signal target. Corrected converter (QN = NOT(Q)), fixed Quaigh fork, `scale.py`, every inbound
 signal controlled and every outbound signal observed, up to 16 signals per cell. Stuck-at faults; 100,000 sampled
 faults per die, 95 % intervals. All four dies are done. The full-wrapper
-baseline is done for real die 0 and both re-split dies; real die 1 has not been run.
+baseline is done for all four dies.
 
 | Run | Inbound / outbound on the die | Fault coverage | Used logic only | Used logic, cell-pin faults only |
 |---|---|---|---|---|
@@ -30,20 +32,29 @@ says 0.0992 because `resplit.py` counted the converter's QN inverters as cells; 
 - **Open assumption:** SRAM read data and chip inputs are assumed controllable, and SRAM outputs can be chosen as
   control sources. That needs justification.
 
-## Shared cells against a full wrapper, fault by fault
+## Shared cells against a full wrapper, fault by fault (rerun 2026-12-02)
 
-Same fault samples, used logic only. The wrapper has a dedicated cell on every cross-die signal (`cmp_wrapper.py`).
+Rerun on fs with Quaigh `9d3a7bb` (fault-skipping fixes). Each die's shared-cell run and full-wrapper run use the same
+100,000 sampled faults; this section counts used logic only. The wrapper has a dedicated cell on every cross-die signal
+(`cmp_wrapper.py`). Rows: `scale_res/v9d_*.jsonl`, comparison `scale_res/v9d_cmp.jsonl`.
 
 | Die | Used faults sampled | Missed by both | Missed only with sharing | Missed only with the wrapper | Used-logic coverage, shared / wrapper |
 |---|---|---|---|---|---|
-| Real placement, die 0 | 92,389 | 2,855 | 7 | 6 | 96.90 % / 96.90 % |
-| Re-split, die 0 | 92,735 | 1,740 | 17 | 74 | 98.11 % / 98.04 % |
-| Re-split, die 1 | 92,824 | 1,561 | 13 | 60 | 98.30 % / 98.25 % |
+| Real placement, die 0 | 92,389 | 2,854 | 0 | 3 | 96.91 % / 96.91 % |
+| Real placement, die 1 | 93,031 | 2,159 | 0 | 9 | 97.68 % / 97.67 % |
+| Re-split, die 0 | 92,735 | 1,740 | 0 | 67 | 98.12 % / 98.05 % |
+| Re-split, die 1 | 92,824 | 1,561 | 0 | 53 | 98.32 % / 98.26 % |
 
-- **Sharing costs at most 0.02 % of used faults** (7, 17 and 13) at up to 16 signals per cell and 0.12 cross-die nets per cell.
-- **A full wrapper does not close the gap.** It misses about 99 % of the used faults that sharing misses.
-- **On the re-split dies, faults missed only by the wrapper** are mostly (67 of 74 and 53 of 60) on flip-flop or macro outputs. Their
-  likely cause is that sharing reuses such outputs as control sources, which makes them testable; not checked one by one.
+- **Sharing misses no fault that the full wrapper detects, on any of the four dies**, at up to 16 signals per cell and up
+  to 0.12 cross-die nets per cell. The 7 to 17 faults that only sharing missed in the first run disappeared with the
+  Quaigh fault-skipping fixes.
+- **A full wrapper does not close the gap.** Every fault missed with sharing is also missed with the wrapper.
+- **Every fault missed only with the wrapper is on a flip-flop output, macro output or chip input** (3, 9, 67 and 53).
+  The likely cause is that sharing reuses such outputs as control sources, which makes them testable; not checked one
+  by one.
+- Whole-die fault coverage, all faults, shared / wrapper: real die 0 89.54 / 89.54 %, real die 1 90.88 / 90.87 %,
+  re-split die 0 91.03 / 90.96 %, re-split die 1 91.29 / 91.23 %. These are within 0.06 points of the first run, so the
+  tables above this section still hold.
 
 ## Missed faults explained by constants in the design
 
