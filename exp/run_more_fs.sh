@@ -10,7 +10,9 @@ R=scale_res; mkdir -p $R; P=${PREFIX:-more}  # run names; a new PREFIX keeps res
 rm -f $R/$P.done
 st() { echo "$(date '+%F %T') $*" >> $R/${PREFIX:-more}.status; }
 for x in cadb1021/jpeg tcad25/bp_fe tcad25/bp_be cadb1021/swerv tcad25/swerv_wrapper tcad25/bp_multi tcad25/ariane133 \
-         tcad25/ariane136 tcad25/bp cadb0013/bp_quad cadb1038/bp_quad; do
+         tcad25/ariane136 tcad25/bp cadb0013/bp_quad; do
+  # cadb1038/bp_quad is left out: that placement puts all logic on one die and only memories on
+  # the other (memory-on-logic), which is not the gate-level split studied here.
   p=${x%%/*}; d=${x##*/}; n=${d}_$p; o=o3d_data/$n
   if [ ! -s $o.iodie ]; then
     /usr/bin/time -f "%M KB %e s" -o $R/conv_$n.time python3 -I def2bench.py o3d_def/$x.def o3d_data/NangateOpenCellLibrary_typical.lib $o \
