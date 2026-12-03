@@ -99,7 +99,11 @@ class Die:
         self.pos = [o for o in outputs if outdie.get(o, die.get(o)) == d
                     and (o in self.gates or o in self.pis)]
         cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
-        self.cut_out = sorted({n for n in off if n in self.gates and n not in po_set} | cross_po)
+        # Outbound nets: driven on this die (by a gate or by a die input such as a flip-flop Q or a
+        # chip input) and used on the other. Nets driven by die inputs were left out before 2026-12-03,
+        # which left their faults unobserved and undercounted the cross-die signals.
+        pis_set = set(self.pis)
+        self.cut_out = sorted({n for n in off if (n in self.gates or n in pis_set) and n not in po_set} | cross_po)
         # gate index for bitsets
         self.order = self._topo()
         self.bit = {g: 1 << k for k, g in enumerate(self.order)}

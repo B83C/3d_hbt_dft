@@ -1,5 +1,9 @@
 # Catching up: the whole project in order
 
+**Correction, 2026-12-03:** coverage on real layouts and on ITC99 splits left out outbound nets driven by die inputs
+(flip-flop outputs and chip inputs), so it is too low and signal counts too small. Reruns are in progress; see the note
+at the top of `exp/bpquad_results.md`.
+
 Read this top to bottom. Each chapter names the file to open, the result that matters, and any later correction.
 Allow about two hours for everything, or 20 minutes for chapters 1, 2 and 12.
 

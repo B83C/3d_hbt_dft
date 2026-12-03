@@ -1,5 +1,12 @@
 # bp_quad, 1.17 M logic cells (preliminary, 2026-12-01; wrapper comparison rerun 2026-12-02)
 
+> **Correction, 2026-12-03: outbound nets driven by die inputs were not counted.** A net driven on a die by a
+> flip-flop Q or a chip input and used on the other die crosses the bond, but `scale.py` and `reuse_exp.py` only
+> counted nets driven by gates. Those nets got no observation, so coverage here is too low and the cross-die signal and
+> cell counts too small (4–36 % more outbound nets on most dies; jpeg die 0 almost three times as many). On jpeg die 0
+> the fix raises used-logic coverage from 91.32 % to 100 %. Reruns are in progress; timing and the area model do not use
+> this code and are unaffected.
+
 > ATPG completeness: the tables before the wrapper comparison used a Quaigh that skipped some testable faults
 > (`xor_results.md`). The rerun moved whole-die coverage by at most 0.06 points. A fault missed here is still not shown to
 > be untestable.

@@ -5,15 +5,17 @@
 set -u
 cd "$(dirname "$0")"
 export PATH=~/research/dft/tools/quaigh/target/release:$PATH
-R=scale_res; mkdir -p $R; rm -f $R/bpx4.done $R/bpx4.failed
-log=$R/bpx4.log; step() { echo "[$(date '+%F %T')] $*" >> $log; }
+T=${TAG:-bpx4_rs10}  # run names; a new TAG keeps results apart from earlier runs
+R=scale_res; mkdir -p $R; rm -f $R/$T.done $R/$T.failed
+log=$R/$T.log; step() { echo "[$(date '+%F %T')] $*" >> $log; }
 if [ ! -s o3d_data/bpx4_rs10.iodie ]; then
-  step "replicate"; python3 -I replicate.py o3d_data/bp_quad o3d_data/bp_quad_rs10.die o3d_data/bpx4_rs10 4 >> $log 2>&1 || { step "replicate failed"; echo replicate > $R/bpx4.failed; exit 1; }
+  step "replicate"; python3 -I replicate.py o3d_data/bp_quad o3d_data/bp_quad_rs10.die o3d_data/bpx4_rs10 4 >> $log 2>&1 || { step "replicate failed"; echo replicate > $R/$T.failed; exit 1; }
 fi
 for d in 0 1; do
+  [ -e $R/${T}_d$d.done ] && { step "die $d already done"; continue; }  # finished groups of a stopped die are reused
   step "die $d start"
-  /run/current-system/sw/bin/time -v ./run_scale.sh bpx4_rs10_d$d o3d_data/bpx4_rs10.bench o3d_data/bpx4_rs10.die $d \
-    --q 16 --groups 768 --jobs ${NJOBS:-10} --faults 100000 2> $R/bpx4_d$d.time || echo "die $d" >> $R/bpx4.failed
-  step "die $d end: $(grep -E 'Maximum resident|Elapsed' $R/bpx4_d$d.time | tr -s ' ' | tr '\n' ';')"
+  /run/current-system/sw/bin/time -v ./run_scale.sh ${T}_d$d o3d_data/bpx4_rs10.bench o3d_data/bpx4_rs10.die $d \
+    --q 16 --groups 768 --jobs ${NJOBS:-10} --faults 100000 --conflict-limit 100000 2> $R/${T}_d$d.time || echo "die $d" >> $R/$T.failed
+  step "die $d end: $(grep -E 'Maximum resident|Elapsed' $R/${T}_d$d.time | tr -s ' ' | tr '\n' ';')"
 done
-[ -e $R/bpx4.failed ] || touch $R/bpx4.done
+[ -e $R/$T.failed ] || touch $R/$T.done

@@ -5,7 +5,7 @@
 set -u
 cd "$(dirname "$0")"
 TAG=${TAG:?set TAG}; R=scale_res; mkdir -p $R; rm -f $R/$TAG.done $R/$TAG.failed
-die() { n=$1; part=$2; d=$3; a="--groups ${NGROUPS:-192} --jobs ${NJOBS:-10} --faults 100000"
+die() { n=$1; part=$2; d=$3; a="--groups ${NGROUPS:-192} --jobs ${NJOBS:-10} --faults 100000 --conflict-limit 100000"
   ./run_scale.sh ${TAG}_sh_$n o3d_data/bp_quad.bench $part $d --q 16 $a &&
   ./run_scale.sh ${TAG}_fw_$n o3d_data/bp_quad.bench $part $d --full-wrapper --faults-file w_scale/${TAG}_sh_$n/sample.json $a ||
   echo "$n failed" >> $R/$TAG.failed; }

@@ -1,5 +1,12 @@
 # Real 3D placements: Open3DBench logic-on-logic (2026-11-30)
 
+> **Correction, 2026-12-03: outbound nets driven by die inputs were not counted.** A net driven on a die by a
+> flip-flop Q or a chip input and used on the other die crosses the bond, but `scale.py` and `reuse_exp.py` only
+> counted nets driven by gates. Those nets got no observation, so coverage here is too low and the cross-die signal and
+> cell counts too small (4–36 % more outbound nets on most dies; jpeg die 0 almost three times as many). On jpeg die 0
+> the fix raises used-logic coverage from 91.32 % to 100 %. Reruns are in progress; timing and the area model do not use
+> this code and are unaffected.
+
 > ATPG completeness: Quaigh skips some XOR faults, so faults missed here are not all proven untestable. See `xor_results.md`.
 
 > **Superseded, 2026-12-01: converter error.** `def2bench.py` modelled a flip-flop's Q and QN as two independent

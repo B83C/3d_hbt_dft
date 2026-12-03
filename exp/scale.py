@@ -14,7 +14,7 @@ Differences from partial_exp.py / reuse_exp.py, all needed past a few hundred th
   die inputs, branches on fanout pins) is fault-simulated by fsim.py in each group that contains
   it, with uncontrolled inputs at X. Coverage is reported with a 95 % confidence interval.
 """
-import argparse, collections, json, math, multiprocessing, os, random, subprocess, sys, time
+import argparse, collections, json, math, multiprocessing, os, random, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prebond_exp import parse_bench  # noqa: E402
@@ -36,7 +36,11 @@ class SparseDie:
         self.pos = [o for o in outputs if outdie.get(o, die.get(o)) == d
                     and (o in self.gates or o in self.pis)]
         cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
-        self.cut_out = sorted({n for n in off if n in self.gates and n not in po_set} | cross_po)
+        # Outbound nets: driven on this die (by a gate or by a die input such as a flip-flop Q or a
+        # chip input) and used on the other. Nets driven by die inputs were left out before 2026-12-03,
+        # which left their faults unobserved and undercounted the cross-die signals.
+        pis_set = set(self.pis)
+        self.cut_out = sorted({n for n in off if (n in self.gates or n in pis_set) and n not in po_set} | cross_po)
         self.order = self._topo()
         self.idx = {g: k for k, g in enumerate(self.order)}
         self.users = collections.defaultdict(list)
@@ -139,15 +143,21 @@ def assign_sparse(signals, sig_cone, cells, cell_cone, q, cand, cap, rng):
 
 
 def run_group(job):
-    gi, sub_path, free, faults = job
+    gi, sub_path, free, faults, limit = job
     res = sub_path + ".res.json"
     if os.path.exists(res):  # finished in an earlier, interrupted run with the same arguments
-        d = json.load(open(res))
-        return {tuple(f) for f in d["det"]}, d["gates"], d["patterns"]
+        try:
+            d = json.load(open(res))
+            return {tuple(f) for f in d["det"]}, d["gates"], d["patterns"], d.get("aborted", 0)
+        except (ValueError, KeyError):
+            os.remove(res)  # empty or cut short by a machine crash: run the group again
     t0 = time.time()
-    r = subprocess.run(["quaigh", "atpg", sub_path, "-o", sub_path + ".test"], capture_output=True, text=True)
+    cmd = ["quaigh", "atpg", sub_path, "-o", sub_path + ".test"] + (["--conflict-limit", str(limit)] if limit else [])
+    r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"quaigh failed on group {gi} ({r.returncode}): {r.stderr[-600:]}")
+    m = re.search(r"Aborted at the conflict limit[^:]*: (\d+)", r.stdout)
+    aborted = int(m.group(1)) if m else 0
     si, so, sg = parse_bench(sub_path)
     pats = read_patterns(sub_path + ".test", len(si))
     fs = FaultSim(si, so, sg)
@@ -160,10 +170,12 @@ def run_group(job):
         elif fs.detects_branch(f[0], f[1], f[2]):
             det.add(f)
     with open(res + ".tmp", "w") as f:
-        json.dump(dict(det=sorted(det, key=str), gates=len(sg), patterns=len(pats),
+        json.dump(dict(det=sorted(det, key=str), gates=len(sg), patterns=len(pats), aborted=aborted,
                        t=round(time.time() - t0, 1)), f)
+        f.flush()
+        os.fsync(f.fileno())  # the data must be on disk before the rename, or a crash can leave an empty file
     os.replace(res + ".tmp", res)
-    return det, len(sg), len(pats)
+    return det, len(sg), len(pats), aborted
 
 
 def cone_of_outputs(gates, outs):
@@ -192,6 +204,8 @@ def main():
     ap.add_argument("--full-wrapper", action="store_true",
                     help="dedicated control and observation cell on every cross-die signal (baseline)")
     ap.add_argument("--faults-file", help="grade this sample (a sample.json from another run of the same die)")
+    ap.add_argument("--conflict-limit", type=int, help="Quaigh gives up on a fault after this many SAT conflicts; "
+                    "such faults count as missed unless another pattern detects them")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workdir", default="work_scale")
     a = ap.parse_args()
@@ -269,15 +283,16 @@ def main():
         inset = set(sub_in)
         mine = [f for f in sample if f[0] in cg or f[0] in inset]
         in_group.update(mine)
-        jobs.append((gi, sp, free & inset, mine))
+        jobs.append((gi, sp, free & inset, mine, a.conflict_limit))
     del gg
     T["split"] = time.time() - t0
     t0 = time.time()
-    detected, sizes, npat = set(), [], 0
+    detected, sizes, npat, nab = set(), [], 0, 0
     # Fresh worker processes: forked ones slowly copy the parent's whole die as Python's garbage
     # collector touches it, which multiplies memory by the number of jobs.
     with multiprocessing.get_context("spawn").Pool(a.jobs) as pool:
-        for det, size, p in pool.imap_unordered(run_group, jobs):
+        for det, size, p, ab in pool.imap_unordered(run_group, jobs):
+            nab += ab
             detected |= det
             sizes.append(size)
             npat += p
@@ -299,7 +314,7 @@ def main():
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, conflict_limit=a.conflict_limit, atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 

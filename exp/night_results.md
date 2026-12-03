@@ -1,5 +1,12 @@
 # Guided observation and sharing (rerun 2026-12-02)
 
+> **Correction, 2026-12-03: outbound nets driven by die inputs were not counted.** A net driven on a die by a
+> flip-flop Q or a chip input and used on the other die crosses the bond, but `scale.py` and `reuse_exp.py` only
+> counted nets driven by gates. Those nets got no observation, so coverage here is too low and the cross-die signal and
+> cell counts too small (4–36 % more outbound nets on most dies; jpeg die 0 almost three times as many). On jpeg die 0
+> the fix raises used-logic coverage from 91.32 % to 100 %. Reruns are in progress; timing and the area model do not use
+> this code and are unaffected.
+
 > This replaces the original version, whose ibex and aes results were invalid (Q and QN as independent inputs). All runs
 > here use the corrected converter and Quaigh `9d3a7bb`, with the lost-pattern and fault-skipping fixes. The old text is
 > in git history. Rows: `night_res_9d3a7bb/`. `night_res_fixed/` is the same batch before the fault-skipping fixes, with
