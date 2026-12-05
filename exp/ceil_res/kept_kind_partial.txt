@@ -1,0 +1,5 @@
+jpeg_cadb1021 d0: outbound 6702 kept 5981 | kept driven by die input 3903 (no other on-die user 0) | gate-driven 2078
+jpeg_cadb1021 d1: outbound 6755 kept 6189 | kept driven by die input 0 (no other on-die user 0) | gate-driven 6189
+ariane133_tcad25 d0: outbound 2520 kept 1513 | kept driven by die input 364 (no other on-die user 358) | gate-driven 1149
+ariane133_tcad25 d1: outbound 1851 kept 1335 | kept driven by die input 375 (no other on-die user 294) | gate-driven 960
+
