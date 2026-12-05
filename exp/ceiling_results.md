@@ -80,3 +80,19 @@ found detectable, so the misses are redundant faults, not ATPG failures.
   only redundant faults plus a few hundred aborted ones.
 - **The claim to make:** pre-bond test reaches at least 99.99 % of what full-scan test of the bonded design reaches,
   on six Open3DBench designs up to 1.9 M gates per die.
+
+## Related methods
+
+None of the classification is new; it follows standard ATPG practice.
+
+- **Fault classes and test coverage.** Commercial ATPG reports untestable faults as unused (UU), tied (TI),
+  blocked (BL) and redundant (RE), and test coverage leaves them out of the denominator (Siemens Tessent Scan and
+  ATPG manual; Bushnell and Agrawal, *Essentials of Electronic Testing*, 2000). "Used logic", "tied" and "blocked"
+  here are UU, TI and BL computed structurally.
+- **Redundancy identification.** Finding redundant faults from constants and conflicts without search is FIRE
+  (Iyer and Abramovici, IEEE TVLSI 4(2), 1996); `diag_const.py` is a simple form of it.
+- **SAT-based proof.** Quaigh and the ABC check both prove a fault redundant by SAT on a miter of the good and
+  faulty circuit (Larrabee, IEEE TCAD 11(1), 1992; Brayton and Mishchenko, ABC, CAV 2010).
+- **Random simulation for candidate constants** (`diag_toggle.py`) is the filtering step of SAT sweeping
+  (Kuehlmann et al., IEEE TCAD 21(12), 2002).
+- **Fault sampling** with a binomial confidence interval follows Agrawal, J. Digital Systems 5(3), 1981.

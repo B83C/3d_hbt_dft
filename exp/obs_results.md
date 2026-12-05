@@ -64,3 +64,11 @@ Per cross-die signal, from `timing/area_study.md` (sky130 GE): the injector is 1
 
 At 500 k cross-die signals against 5 M GE of logic, 2.8 GE is about 28 % and 2.1 GE about 21 % of the logic,
 down from 36 % and 29 %.
+
+## Related methods
+
+- Choosing where to observe is observation-point selection, as in test point insertion (Touba and McCluskey,
+  VTS 1996); here the candidates are limited to the outbound bond nets. Wrapper-cell reduction for pre-bond test
+  (Agrawal and Chakrabarty, ITC 2013; Ho et al., SOCC 2019) shares cells but taps every outbound net.
+- That a stuck net on a scan flip-flop's output is caught by the scan chain (flush) test is standard
+  (Bushnell and Agrawal, *Essentials of Electronic Testing*, 2000); whether it applies depends on the scan cell.
