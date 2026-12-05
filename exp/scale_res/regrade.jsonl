@@ -1,0 +1,2 @@
+{"workdir": "w_scale/sampx_bp_quad_cadb0013_d1", "sampled": 100000, "undetected_before": 9501, "undetected_after": 9298, "cov_before": 90.5, "cov_after": 90.7}
+{"workdir": "w_scale/fix_bp_quad_cadb0013_d1", "sampled": 100000, "undetected_before": 9439, "undetected_after": 9298, "cov_before": 90.56, "cov_after": 90.7}

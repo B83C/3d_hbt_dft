@@ -210,7 +210,7 @@ def assign_sparse(signals, sig_cone, cells, cell_cone, q, cand, cap, rng):
 
 
 def run_group(job):
-    gi, sub_path, free, faults, limit = job
+    gi, sub_path, free, faults, limit, targeted = job
     res = sub_path + ".res.json"
     if os.path.exists(res):  # finished in an earlier, interrupted run with the same arguments
         try:
@@ -220,6 +220,17 @@ def run_group(job):
             os.remove(res)  # empty or cut short by a machine crash: run the group again
     t0 = time.time()
     cmd = ["quaigh", "atpg", sub_path, "-o", sub_path + ".test"] + (["--conflict-limit", str(limit)] if limit else [])
+    if targeted:  # ATPG on the sampled faults only; grading below is unchanged
+        with open(sub_path + ".faults", "w") as fl:
+            fl.write("".join(" ".join(map(str, f)) + "\n" for f in faults))
+        cmd += ["--faults-file", sub_path + ".faults"]
+        # Inputs with no injector float pre-bond: grading below treats them as X, so ATPG must too,
+        # or a fault's only targeted pattern may rely on a value they cannot be given
+        xin = sorted(free)
+        if xin:
+            with open(sub_path + ".xin", "w") as fl:
+                fl.write("".join(i + "\n" for i in xin))
+            cmd += ["--x-inputs", sub_path + ".xin"]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"quaigh failed on group {gi} ({r.returncode}): {r.stderr[-600:]}")
@@ -277,6 +288,9 @@ def main():
     ap.add_argument("--faults-file", help="grade this sample (a sample.json from another run of the same die)")
     ap.add_argument("--conflict-limit", type=int, help="Quaigh gives up on a fault after this many SAT conflicts; "
                     "such faults count as missed unless another pattern detects them")
+    ap.add_argument("--sample-atpg", action="store_true",
+                    help="Quaigh targets only the sampled faults (quaigh atpg --faults-file): same coverage "
+                         "estimate, much faster, but patterns_total no longer counts a complete test set")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workdir", default="work_scale")
     a = ap.parse_args()
@@ -356,8 +370,10 @@ def main():
         inset = set(sub_in)
         mine = [f for f in sample if f[0] in cg or f[0] in inset]
         in_group.update(mine)
-        jobs.append((gi, sp, free & inset, mine, a.conflict_limit))
+        jobs.append((len(cg), (gi, sp, free & inset, mine, a.conflict_limit, a.sample_atpg)))
     del gg
+    # largest groups first, so that no big group starts last and runs alone at the end
+    jobs = [j for _, j in sorted(jobs, key=lambda x: -x[0])]
     T["split"] = time.time() - t0
     t0 = time.time()
     detected, sizes, npat, nab = set(), [], 0, 0
@@ -387,7 +403,7 @@ def main():
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 

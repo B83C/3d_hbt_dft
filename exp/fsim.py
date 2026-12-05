@@ -213,7 +213,7 @@ class FaultSim:
         val, full = self.val, self.full
         t, ins = self.gates[gate]
         src = val[ins[idx]]
-        act = src[1] if stuck == 0 else src[0]
+        act = src[0] if stuck == 0 else src[1]  # (one, zero): stuck-at-0 needs the source at 1
         if not act:
             return 0
         fv = (full, 0) if stuck else (0, full)

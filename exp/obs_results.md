@@ -49,8 +49,9 @@ Coverage here is over all sampled faults, unused logic included, as in the `fix_
   from that Q pin, as in a mux-D scan cell, a stuck-at fault on the net is already caught by the chain test, and
   the tap could go too: jpeg d0 would keep 2,078 taps (31 %), ariane133 d0 about 1,150 (46 %). This depends on
   how the scan cell is built and is not counted in the table.
-- **Not yet checked:** how many kept taps are kept only because their fan-in exceeds the 50,000-node cap. The
-  check was stopped because fs was throttled; rerun `cap_chk.py`-style selection with a larger `--select-cap`.
+- **The 50,000-node cap keeps no extra taps.** Rerunning the selection with a cap of 10,000,000 on ariane133,
+  ariane136, jpeg, bp, bp_multi and swerv (12 dies) gives the same kept count on every die (`cap_chk.py`,
+  `ceil_res/cap_all.txt`). Every kept tap is needed by some node's last path to observation.
 
 ## Cost
 
