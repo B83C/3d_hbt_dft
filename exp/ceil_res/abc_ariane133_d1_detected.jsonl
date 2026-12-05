@@ -1,0 +1,31 @@
+{"fault": ["_g65697_", 0, 0], "ats": "detected", "abc": "SAT", "size": 57883}
+{"fault": ["csr_regfile_i/_04287_", 0], "ats": "detected", "abc": "SAT", "size": 39767}
+{"fault": ["_g68419_", 0, 0], "ats": "detected", "abc": "SAT", "size": 57426}
+{"fault": ["_g65570_", 0, 0], "ats": "detected", "abc": "SAT", "size": 57865}
+{"fault": ["_g77253_", 0, 1], "ats": "detected", "abc": "SAT", "size": 57030}
+{"fault": ["ex_stage_i/i_mult/i_multiplier/_06791_", 1], "ats": "detected", "abc": "SAT", "size": 57533}
+{"fault": ["_g220313_", 0, 1], "ats": "detected", "abc": "SAT", "size": 4230}
+{"fault": ["_g219121_", 0, 0], "ats": "detected", "abc": "SAT", "size": 3469}
+{"fault": ["_g7817_", 0], "ats": "detected", "abc": "SAT", "size": 36051}
+{"fault": ["_g70550_", 0], "ats": "detected", "abc": "SAT", "size": 57505}
+{"fault": ["i_frontend/_01528_", 1], "ats": "detected", "abc": "SAT", "size": 13801}
+{"fault": ["ex_stage_i/lsu_i/i_store_unit/store_buffer_i/_00261_", 1], "ats": "detected", "abc": "SAT", "size": 1706}
+{"fault": ["_g219490_", 1, 1], "ats": "detected", "abc": "SAT", "size": 4002}
+{"fault": ["_g184845_", 0], "ats": "detected", "abc": "SAT", "size": 13798}
+{"fault": ["_g64437_", 0, 1], "ats": "detected", "abc": "SAT", "size": 57565}
+{"fault": ["_g261684_", 0], "ats": "detected", "abc": "SAT", "size": 197078}
+{"fault": ["_g207313_", 1, 1], "ats": "detected", "abc": "SAT", "size": 62916}
+{"fault": ["_g181676_", 0], "ats": "detected", "abc": "SAT", "size": 157}
+{"fault": ["_g83717_", 0], "ats": "detected", "abc": "SAT", "size": 58308}
+{"fault": ["i_frontend/i_bht.bht_q\\[235\\]", 0], "ats": "detected", "abc": "SAT", "size": 116177}
+{"fault": ["_g140154_", 0], "ats": "detected", "abc": "SAT", "size": 118570}
+{"fault": ["ex_stage_i/i_mult/i_multiplier/_10737_", 0], "ats": "detected", "abc": "SAT", "size": 57645}
+{"fault": ["_g51466_", 1], "ats": "detected", "abc": "SAT", "size": 1642}
+{"fault": ["_g65832_", 0], "ats": "detected", "abc": "SAT", "size": 57383}
+{"fault": ["i_frontend/i_btb/btb_q\\[3738\\]", 0], "ats": "detected", "abc": "SAT", "size": 63790}
+{"fault": ["ex_stage_i/lsu_i/i_store_unit/store_buffer_i/_05445_", 0, 0], "ats": "detected", "abc": "SAT", "size": 4993}
+{"fault": ["i_frontend/i_btb/btb_q\\[1897\\]", 0], "ats": "detected", "abc": "SAT", "size": 65921}
+{"fault": ["_g21199_", 1], "ats": "detected", "abc": "SAT", "size": 9437}
+{"fault": ["i_cache_subsystem/i_nbdcache/_2155_", 1], "ats": "detected", "abc": "SAT", "size": 154}
+{"fault": ["_g123130_", 0], "ats": "detected", "abc": "SAT", "size": 6732}
+{"summary": {"detected:SAT": 30}}

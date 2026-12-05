@@ -1,0 +1,111 @@
+{"fault": ["_g188032_", 1, 0], "ats": "missed", "abc": "unknown", "size": 105901}
+{"fault": ["_g168533_", 1], "ats": "missed", "abc": "UNSAT", "size": 419}
+{"fault": ["_g258510_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 216187}
+{"fault": ["_g361180_", 1], "ats": "missed", "abc": "UNSAT", "size": 229658}
+{"fault": ["_g140248_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 118586}
+{"fault": ["_g166953_", 0], "ats": "missed", "abc": "UNSAT", "size": 414}
+{"fault": ["issue_stage_i/i_scoreboard/_21737_", 1], "ats": "missed", "abc": "UNSAT", "size": 230291}
+{"fault": ["_g359052_", 1], "ats": "missed", "abc": "UNSAT", "size": 229660}
+{"fault": ["_g167432_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 445}
+{"fault": ["_g256268_", 0], "ats": "missed", "abc": "UNSAT", "size": 214443}
+{"fault": ["_g359875_", 1], "ats": "missed", "abc": "UNSAT", "size": 229671}
+{"fault": ["_g148982_", 1], "ats": "missed", "abc": "UNSAT", "size": 6588}
+{"fault": ["_g358557_", 0], "ats": "missed", "abc": "UNSAT", "size": 229844}
+{"fault": ["_g171462_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 456}
+{"fault": ["_g13780_", 1], "ats": "missed", "abc": "UNSAT", "size": 37329}
+{"fault": ["_g167270_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 430}
+{"fault": ["_g261474_", 1], "ats": "missed", "abc": "UNSAT", "size": 197079}
+{"fault": ["_g259484_", 0], "ats": "missed", "abc": "UNSAT", "size": 216387}
+{"fault": ["_g166894_", 0], "ats": "missed", "abc": "UNSAT", "size": 438}
+{"fault": ["_g173707_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 454}
+{"fault": ["_g167371_", 0], "ats": "missed", "abc": "UNSAT", "size": 410}
+{"fault": ["_g359310_", 1], "ats": "missed", "abc": "UNSAT", "size": 229667}
+{"fault": ["_g260_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 332430}
+{"fault": ["_g149502_", 1], "ats": "missed", "abc": "UNSAT", "size": 5311}
+{"fault": ["issue_stage_i/i_scoreboard/_21920_", 1], "ats": "missed", "abc": "UNSAT", "size": 229860}
+{"fault": ["_g359580_", 0], "ats": "missed", "abc": "UNSAT", "size": 230210}
+{"fault": ["_g168013_", 0], "ats": "missed", "abc": "UNSAT", "size": 436}
+{"fault": ["_g172760_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 423}
+{"fault": ["_g360747_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 229644}
+{"fault": ["_g360701_", 0], "ats": "missed", "abc": "UNSAT", "size": 229870}
+{"fault": ["_g359878_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 229668}
+{"fault": ["_g152326_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 1261}
+{"fault": ["_g359772_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 229658}
+{"fault": ["_g359919_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 229651}
+{"fault": ["_g258555_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 216187}
+{"fault": ["_g140791_", 0], "ats": "missed", "abc": "UNSAT", "size": 118709}
+{"fault": ["_g172581_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 425}
+{"fault": ["_g139566_", 1], "ats": "missed", "abc": "UNSAT", "size": 118866}
+{"fault": ["_g359404_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 230283}
+{"fault": ["issue_stage_i/rd_clobber_gpr_sb_iro\\[144\\]", 1], "ats": "missed", "abc": "UNSAT", "size": 229848}
+{"fault": ["_g168171_", 1], "ats": "missed", "abc": "UNSAT", "size": 439}
+{"fault": ["_g176694_", 0], "ats": "missed", "abc": "UNSAT", "size": 444}
+{"fault": ["_g259502_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 216399}
+{"fault": ["_g168394_", 1], "ats": "missed", "abc": "UNSAT", "size": 405}
+{"fault": ["_g359126_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 230265}
+{"fault": ["_g167875_", 1], "ats": "missed", "abc": "UNSAT", "size": 442}
+{"fault": ["_g359685_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 230253}
+{"fault": ["_g186338_", 1], "ats": "missed", "abc": "UNSAT", "size": 105848}
+{"fault": ["_g359460_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 229663}
+{"fault": ["issue_stage_i/i_issue_read_operands/_1819_", 1], "ats": "missed", "abc": "UNSAT", "size": 197079}
+{"fault": ["_g361721_", 1], "ats": "missed", "abc": "UNSAT", "size": 229658}
+{"fault": ["_g170864_", 1, 1], "ats": "missed", "abc": "UNSAT", "size": 432}
+{"fault": ["_g167597_", 1], "ats": "missed", "abc": "UNSAT", "size": 436}
+{"fault": ["_g359864_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 229853}
+{"fault": ["_g359691_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 230285}
+{"fault": ["_g360930_", 0], "ats": "missed", "abc": "UNSAT", "size": 229849}
+{"fault": ["_g170990_", 1], "ats": "missed", "abc": "UNSAT", "size": 457}
+{"fault": ["_g256476_", 0], "ats": "missed", "abc": "UNSAT", "size": 214429}
+{"fault": ["_g167492_", 1], "ats": "missed", "abc": "UNSAT", "size": 447}
+{"fault": ["_g359266_", 0], "ats": "missed", "abc": "UNSAT", "size": 230239}
+{"fault": ["_g362239_", 1], "ats": "missed", "abc": "UNSAT", "size": 229671}
+{"fault": ["_g152686_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 5854}
+{"fault": ["_g359554_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 229868}
+{"fault": ["_g150601_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 666}
+{"fault": ["_g360566_", 1], "ats": "missed", "abc": "UNSAT", "size": 229854}
+{"fault": ["_g171314_", 0], "ats": "missed", "abc": "UNSAT", "size": 466}
+{"fault": ["_g358352_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 229661}
+{"fault": ["_g361704_", 0], "ats": "missed", "abc": "UNSAT", "size": 229672}
+{"fault": ["_g358972_", 1], "ats": "missed", "abc": "UNSAT", "size": 229872}
+{"fault": ["_g261114_", 0], "ats": "missed", "abc": "UNSAT", "size": 197081}
+{"fault": ["i_cache_subsystem/i_nbdcache/i_miss_handler/_02902_", 1], "ats": "missed", "abc": "UNSAT", "size": 435}
+{"fault": ["_g186865_", 0, 0], "ats": "missed", "abc": "unknown", "size": 105948}
+{"fault": ["_g350783_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 34557}
+{"fault": ["_g281_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 332433}
+{"fault": ["_g255995_", 1], "ats": "missed", "abc": "UNSAT", "size": 214433}
+{"fault": ["_g176912_", 1, 1], "ats": "missed", "abc": "UNSAT", "size": 419}
+{"fault": ["_g173855_", 0], "ats": "missed", "abc": "UNSAT", "size": 454}
+{"fault": ["i_cache_subsystem/i_nbdcache/i_miss_handler/_04651_", 1], "ats": "missed", "abc": "UNSAT", "size": 416}
+{"fault": ["_g170853_", 1], "ats": "missed", "abc": "UNSAT", "size": 422}
+{"fault": ["_g362024_", 0], "ats": "missed", "abc": "UNSAT", "size": 229655}
+{"fault": ["i_cache_subsystem/i_nbdcache/i_miss_handler/_02980_", 1], "ats": "missed", "abc": "UNSAT", "size": 460}
+{"fault": ["_g173782_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 470}
+{"fault": ["_g167195_", 1], "ats": "missed", "abc": "UNSAT", "size": 447}
+{"fault": ["_g359735_", 0], "ats": "missed", "abc": "UNSAT", "size": 229679}
+{"fault": ["_g176924_", 0], "ats": "missed", "abc": "UNSAT", "size": 411}
+{"fault": ["_g358874_", 0, 0], "ats": "missed", "abc": "UNSAT", "size": 229671}
+{"fault": ["_g358324_", 1], "ats": "missed", "abc": "UNSAT", "size": 230228}
+{"fault": ["net12664", 1], "ats": "missed", "abc": "UNSAT", "size": 3}
+{"fault": ["_g249677_", 0], "ats": "missed", "abc": "UNSAT", "size": 2017}
+{"fault": ["_g4617_", 1, 1], "ats": "missed", "abc": "UNSAT", "size": 31552}
+{"fault": ["_g261983_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 197078}
+{"fault": ["_g176647_", 1], "ats": "missed", "abc": "UNSAT", "size": 435}
+{"fault": ["_g360388_", 0], "ats": "missed", "abc": "UNSAT", "size": 229841}
+{"fault": ["_g166963_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 425}
+{"fault": ["_g167881_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 450}
+{"fault": ["_g358637_", 1, 0], "ats": "missed", "abc": "UNSAT", "size": 229667}
+{"fault": ["_g169824_", 1], "ats": "missed", "abc": "UNSAT", "size": 412}
+{"fault": ["i_cache_subsystem/i_nbdcache/_0114_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 19572}
+{"fault": ["_g249508_", 0], "ats": "missed", "abc": "UNSAT", "size": 1944}
+{"fault": ["_g168552_", 1], "ats": "missed", "abc": "UNSAT", "size": 404}
+{"fault": ["_g358216_", 1, 1], "ats": "missed", "abc": "UNSAT", "size": 229661}
+{"fault": ["_g259548_", 1], "ats": "missed", "abc": "UNSAT", "size": 216374}
+{"fault": ["_g137932_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 119973}
+{"fault": ["_g361493_", 0], "ats": "missed", "abc": "UNSAT", "size": 229866}
+{"fault": ["_g167111_", 0, 1], "ats": "missed", "abc": "UNSAT", "size": 447}
+{"fault": ["i_cache_subsystem/i_nbdcache/i_miss_handler/_01904_", 0], "ats": "missed", "abc": "UNSAT", "size": 443}
+{"fault": ["_g359431_", 1], "ats": "missed", "abc": "UNSAT", "size": 230222}
+{"fault": ["_g359719_", 1], "ats": "missed", "abc": "UNSAT", "size": 230201}
+{"fault": ["i_cache_subsystem/i_nbdcache/i_miss_handler/_03847_", 1], "ats": "missed", "abc": "UNSAT", "size": 426}
+{"fault": ["net12671", 1], "ats": "missed", "abc": "UNSAT", "size": 3}
+{"fault": ["issue_stage_i/i_issue_read_operands/_2097_", 0], "ats": "missed", "abc": "UNSAT", "size": 214433}

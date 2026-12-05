@@ -1,0 +1,12 @@
+{"die": "fix_ariane133_tcad25_d0", "sampled": 61453, "sample_match": false, "used": 55827, "cov_used": 95.11, "ceil_used": 94.35, "split_only": 0, "both": 2729, "ceil_only": 426, "rel": 100.0}
+{"die": "fix_ariane133_tcad25_d1", "sampled": 59977, "sample_match": false, "used": 58269, "cov_used": 95.65, "ceil_used": 92.52, "split_only": 1, "both": 2532, "ceil_only": 1825, "rel": 100.0}
+{"die": "fix_ariane136_tcad25_d0", "sampled": 61936, "sample_match": false, "used": 59030, "cov_used": 98.56, "ceil_used": 98.0, "split_only": 0, "both": 851, "ceil_only": 332, "rel": 100.0}
+{"die": "fix_ariane136_tcad25_d1", "sampled": 65308, "sample_match": false, "used": 59475, "cov_used": 94.36, "ceil_used": 93.96, "split_only": 0, "both": 3354, "ceil_only": 240, "rel": 100.0}
+{"die": "fix_bp_multi_tcad25_d0", "sampled": 72891, "sample_match": false, "used": 69125, "cov_used": 99.0, "ceil_used": 98.59, "split_only": 3, "both": 687, "ceil_only": 288, "rel": 100.0}
+{"die": "fix_bp_multi_tcad25_d1", "sampled": 71095, "sample_match": false, "used": 67058, "cov_used": 97.87, "ceil_used": 97.48, "split_only": 2, "both": 1428, "ceil_only": 262, "rel": 100.0}
+{"die": "fix_bp_quad_cadb0013_d0", "sampled": 34521, "sample_match": false, "used": 32319, "cov_used": 98.01, "ceil_used": 97.82, "split_only": 0, "both": 644, "ceil_only": 59, "rel": 100.0}
+{"die": "fix_bp_quad_cadb0013_d1", "sampled": 37202, "sample_match": false, "used": 34920, "cov_used": 98.31, "ceil_used": 98.14, "split_only": 0, "both": 589, "ceil_only": 61, "rel": 100.0}
+{"die": "fix_bp_tcad25_d0", "sampled": 62484, "sample_match": false, "used": 53048, "cov_used": 94.83, "ceil_used": 94.62, "split_only": 0, "both": 2740, "ceil_only": 112, "rel": 100.0}
+{"die": "fix_bp_tcad25_d1", "sampled": 66020, "sample_match": false, "used": 57043, "cov_used": 95.57, "ceil_used": 95.44, "split_only": 2, "both": 2523, "ceil_only": 81, "rel": 100.0}
+{"die": "fix_jpeg_cadb1021_d0", "sampled": 63230, "sample_match": false, "used": 51950, "cov_used": 100.0, "ceil_used": 99.58, "split_only": 0, "both": 0, "ceil_only": 217, "rel": 100.0}
+{"die": "fix_jpeg_cadb1021_d1", "sampled": 100000, "sample_match": true, "used": 99905, "cov_used": 99.71, "ceil_used": 99.66, "split_only": 0, "both": 290, "ceil_only": 52, "rel": 100.0}

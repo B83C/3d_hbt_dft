@@ -1,0 +1,24 @@
+## jpeg_cadb1021
+{"constant_nets": 2, "tie_cells": 1}
+{"run": "w_scale/ceil_jpeg_cadb1021_d0", "used": 51950, "missed": 217, "explained_in_full_design": 0, "of_those_detected": 0, "explained_in_both": 0, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 217}, "cov_used": 99.58, "cov_used_without_constant_faults": 99.58}
+{"run": "w_scale/ceil_jpeg_cadb1021_d1", "used": 99905, "missed": 342, "explained_in_full_design": 0, "of_those_detected": 0, "explained_in_both": 0, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 342}, "cov_used": 99.66, "cov_used_without_constant_faults": 99.66}
+## bp_multi_tcad25
+{"constant_nets": 7562, "tie_cells": 1586}
+{"run": "w_scale/ceil_bp_multi_tcad25_d0", "used": 94219, "missed": 2189, "explained_in_full_design": 939, "of_those_detected": 0, "explained_in_both": 939, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"tied": 623, "unexplained": 1250, "blocked": 316}, "cov_used": 97.68, "cov_used_without_constant_faults": 98.66}
+{"run": "w_scale/ceil_bp_multi_tcad25_d1", "used": 93454, "missed": 3830, "explained_in_full_design": 1947, "of_those_detected": 0, "explained_in_both": 1947, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 1883, "tied": 1280, "blocked": 667}, "cov_used": 95.9, "cov_used_without_constant_faults": 97.94}
+## bp_tcad25
+{"constant_nets": 110971, "tie_cells": 12936}
+{"run": "w_scale/ceil_bp_tcad25_d0", "used": 83739, "missed": 5514, "explained_in_full_design": 2740, "of_those_detected": 0, "explained_in_both": 2740, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"blocked": 807, "unexplained": 2774, "tied": 1933}, "cov_used": 93.42, "cov_used_without_constant_faults": 96.58}
+{"run": "w_scale/ceil_bp_tcad25_d1", "used": 85170, "missed": 4681, "explained_in_full_design": 2615, "of_those_detected": 0, "explained_in_both": 2615, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"tied": 1803, "blocked": 812, "unexplained": 2066}, "cov_used": 94.5, "cov_used_without_constant_faults": 97.5}
+## ariane133_tcad25
+{"constant_nets": 23892, "tie_cells": 6372}
+{"run": "w_scale/ceil_ariane133_tcad25_d0", "used": 90230, "missed": 5935, "explained_in_full_design": 2183, "of_those_detected": 0, "explained_in_both": 2183, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 3752, "tied": 1770, "blocked": 413}, "cov_used": 93.42, "cov_used_without_constant_faults": 95.74}
+{"run": "w_scale/ceil_ariane133_tcad25_d1", "used": 96745, "missed": 7416, "explained_in_full_design": 864, "of_those_detected": 0, "explained_in_both": 864, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 6552, "tied": 654, "blocked": 210}, "cov_used": 92.33, "cov_used_without_constant_faults": 93.17}
+## ariane136_tcad25
+{"constant_nets": 19938, "tie_cells": 6424}
+{"run": "w_scale/ceil_ariane136_tcad25_d0", "used": 94976, "missed": 2614, "explained_in_full_design": 1205, "of_those_detected": 0, "explained_in_both": 1205, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"tied": 993, "unexplained": 1409, "blocked": 212}, "cov_used": 97.25, "cov_used_without_constant_faults": 98.5}
+{"run": "w_scale/ceil_ariane136_tcad25_d1", "used": 90355, "missed": 6031, "explained_in_full_design": 1200, "of_those_detected": 0, "explained_in_both": 1200, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 4831, "blocked": 205, "tied": 995}, "cov_used": 93.33, "cov_used_without_constant_faults": 94.58}
+## bp_quad_cadb0013
+{"constant_nets": 88231, "tie_cells": 20758}
+{"run": "w_scale/ceil_bp_quad_cadb0013_d0", "used": 92455, "missed": 3036, "explained_in_full_design": 1064, "of_those_detected": 0, "explained_in_both": 1064, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 1972, "tied": 785, "blocked": 279}, "cov_used": 96.72, "cov_used_without_constant_faults": 97.84}
+{"run": "w_scale/ceil_bp_quad_cadb0013_d1", "used": 92760, "missed": 2680, "explained_in_full_design": 1093, "of_those_detected": 0, "explained_in_both": 1093, "SANITY_explained_in_both_but_detected": 0, "missed_by_cause": {"unexplained": 1587, "tied": 772, "blocked": 321}, "cov_used": 97.11, "cov_used_without_constant_faults": 98.27}

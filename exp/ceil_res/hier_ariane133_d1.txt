@@ -1,0 +1,16 @@
+missed 7416 of 96745 used
+  2738  36.9% of misses | module cov  60.81% of   6987 | i_cache_subsystem/i_nbdcache
+  2466  33.3% of misses | module cov  57.37% of   5785 | issue_stage_i/i_scoreboard
+   588   7.9% of misses | module cov  70.99% of   2027 | issue_stage_i/i_issue_read_operands
+   255   3.4% of misses | module cov  86.74% of   1923 | ?
+   117   1.6% of misses | module cov  96.50% of   3339 | i_cache_subsystem/i_icache
+    70   0.9% of misses | module cov  99.78% of  31840 | ex_stage_i/i_mult
+    66   0.9% of misses | module cov  32.65% of     98 | i_perf_counters/_01861_
+    41   0.6% of misses | module cov  98.45% of   2646 | ex_stage_i/lsu_i
+    34   0.5% of misses | module cov  20.93% of     43 | i_perf_counters/_02005_
+    22   0.3% of misses | module cov  88.54% of    192 | i_frontend/i_fetch_fifo
+    11   0.1% of misses | module cov  84.72% of     72 | i_perf_counters/_00360_
+    10   0.1% of misses | module cov   0.00% of     10 | i_cache_subsystem/_0441_
+     7   0.1% of misses | module cov   0.00% of      7 | issue_stage_i/rd_clobber_gpr_sb_iro\[206\]
+     7   0.1% of misses | module cov  58.82% of     17 | i_frontend/_01978_
+     7   0.1% of misses | module cov  46.15% of     13 | csr_regfile_i/_06859_

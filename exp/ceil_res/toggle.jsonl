@@ -1,0 +1,12 @@
+{"run": "ceil_bp_multi_tcad25_d0", "patterns": 4096, "used": 94219, "missed_used": 2189, "never_excited": 769, "excited_not_observed": 1420, "cov_used": 97.68, "cov_used_without_never_excited": 98.48}
+{"run": "ceil_bp_multi_tcad25_d1", "patterns": 4096, "used": 93454, "missed_used": 3830, "never_excited": 1361, "excited_not_observed": 2469, "cov_used": 95.9, "cov_used_without_never_excited": 97.32}
+{"run": "ceil_bp_tcad25_d0", "patterns": 4096, "used": 83739, "missed_used": 5514, "never_excited": 1947, "excited_not_observed": 3567, "cov_used": 93.42, "cov_used_without_never_excited": 95.64}
+{"run": "ceil_bp_tcad25_d1", "patterns": 4096, "used": 85170, "missed_used": 4681, "never_excited": 1851, "excited_not_observed": 2830, "cov_used": 94.5, "cov_used_without_never_excited": 96.6}
+{"run": "ceil_ariane133_tcad25_d0", "patterns": 4096, "used": 90230, "missed_used": 5935, "never_excited": 1839, "excited_not_observed": 4096, "cov_used": 93.42, "cov_used_without_never_excited": 95.37}
+{"run": "ceil_ariane133_tcad25_d1", "patterns": 4096, "used": 96745, "missed_used": 7416, "never_excited": 786, "excited_not_observed": 6630, "cov_used": 92.33, "cov_used_without_never_excited": 93.09}
+{"run": "ceil_ariane136_tcad25_d0", "patterns": 4096, "used": 94976, "missed_used": 2614, "never_excited": 1074, "excited_not_observed": 1540, "cov_used": 97.25, "cov_used_without_never_excited": 98.36}
+{"run": "ceil_ariane136_tcad25_d1", "patterns": 4096, "used": 90355, "missed_used": 6031, "never_excited": 1014, "excited_not_observed": 5017, "cov_used": 93.33, "cov_used_without_never_excited": 94.38}
+{"run": "ceil_bp_quad_cadb0013_d0", "patterns": 4096, "used": 92455, "missed_used": 3036, "never_excited": 855, "excited_not_observed": 2181, "cov_used": 96.72, "cov_used_without_never_excited": 97.62}
+{"run": "ceil_bp_quad_cadb0013_d1", "patterns": 4096, "used": 92760, "missed_used": 2680, "never_excited": 891, "excited_not_observed": 1789, "cov_used": 97.11, "cov_used_without_never_excited": 98.05}
+{"run": "ceil_jpeg_cadb1021_d0", "patterns": 4096, "used": 51950, "missed_used": 217, "never_excited": 25, "excited_not_observed": 192, "cov_used": 99.58, "cov_used_without_never_excited": 99.63}
+{"run": "ceil_jpeg_cadb1021_d1", "patterns": 4096, "used": 99905, "missed_used": 342, "never_excited": 44, "excited_not_observed": 298, "cov_used": 99.66, "cov_used_without_never_excited": 99.7}
