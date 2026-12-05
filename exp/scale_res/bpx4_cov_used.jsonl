@@ -1,0 +1,4 @@
+{"run": "bpx4_rs10_d0", "sampled": 100000, "cov": 91.06, "used": 92713, "cov_used": 98.18, "ci95_used": 0.09}
+{"run": "v9d_sh_rs10_d0", "sampled": 100000, "cov": 91.03, "used": 92735, "cov_used": 98.12, "ci95_used": 0.09}
+{"run": "bpx4fix_d0", "sampled": 100000, "cov": 90.93, "used": 92602, "cov_used": 98.17, "ci95_used": 0.09}
+{"run": "bpx4fix_d1", "sampled": 100000, "cov": 91.33, "used": 92811, "cov_used": 98.37, "ci95_used": 0.08}
