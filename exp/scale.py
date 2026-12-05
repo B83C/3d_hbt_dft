@@ -80,6 +80,73 @@ class SparseDie:
             stack.extend(self.users.get(g, ()))
         return seen
 
+    def select_observed(self, cap):
+        """Drop outbound taps that no fault needs structurally. A tap is dropped only if every gate and
+        die input in its fan-in still reaches another observation point (a scan output or a kept tap),
+        so every fault keeps a path to some observation point; whether ATPG can still use it is checked
+        by grading. Each node keeps up to two reachable observation points as witnesses. Taps are tried
+        smallest fan-in first; a tap whose fan-in exceeds cap nodes is kept."""
+        kept = set(self.pos) | set(self.cut_out)
+        pis = set(self.pis)
+        pusers = collections.defaultdict(list)  # users of die inputs (self.users covers gate outputs too)
+        for g in self.order:
+            for i in self.gates[g][1]:
+                if i in pis:
+                    pusers[i].append(g)
+        users = lambda n: self.users.get(n, ()) if n in self.gates else pusers.get(n, ())
+        rank = lambda n: self.idx[n] if n in self.gates else -1  # die inputs come before every gate
+
+        def witness(n, W):
+            w = [n] if n in kept else []
+            for u in users(n):
+                for x in W[u]:
+                    if x not in w:
+                        w.append(x)
+                        if len(w) == 2:
+                            return tuple(w)
+            return tuple(w)
+
+        W = {}
+        for g in reversed(self.order):
+            W[g] = witness(g, W)
+        for i in self.pis:
+            W[i] = witness(i, W)
+
+        def cone(s):
+            seen, st = set(), [s]
+            while st:
+                n = st.pop()
+                if n in seen:
+                    continue
+                seen.add(n)
+                if len(seen) > cap:
+                    return None
+                if n in self.gates:
+                    st.extend(i for i in self.gates[n][1] if i in self.gates or i in pis)
+            return seen
+
+        cones = {s: cone(s) for s in self.cut_out}
+        order = sorted((s for s in self.cut_out if cones[s] is not None and s not in self.pos), key=lambda s: len(cones[s]))
+        dropped = 0
+        for s in order:
+            c = sorted(cones[s], key=rank, reverse=True)
+            if not all(len(W[n]) == 2 or (len(W[n]) == 1 and W[n][0] != s) for n in c):
+                continue  # some node reaches s and nothing else
+            kept.discard(s)
+            old = {n: W[n] for n in c}
+            ok = True
+            for n in c:
+                W[n] = witness(n, W)
+                if not W[n]:
+                    ok = False
+                    break
+            if not ok:
+                kept.add(s)
+                W.update(old)
+            else:
+                dropped += 1
+        return [s for s in self.cut_out if s in kept]
+
     def fanin_cone(self, sink, cap):
         seen, stack = set(), [sink] if sink in self.gates else []
         while stack:
@@ -198,6 +265,10 @@ def main():
     ap.add_argument("--cand", type=int, default=16)
     ap.add_argument("--cone-cap", type=int, default=5000)
     ap.add_argument("--obs-frac", type=float, default=1.0, help="observe this fraction, largest cone first")
+    ap.add_argument("--obs-select", choices=["all", "structural"], default="all",
+                    help="structural: observe only the outbound signals some fault needs as its last path "
+                         "to an observation point (SparseDie.select_observed); overrides --obs-frac")
+    ap.add_argument("--select-cap", type=int, default=50000, help="structural: keep taps with a larger fan-in")
     ap.add_argument("--groups", type=int, default=16)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--faults", type=int, default=100000)
@@ -227,7 +298,9 @@ def main():
     else:
         ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, D.pis, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
     outs = D.cut_out
-    if a.obs_frac < 1.0:
+    if a.obs_select == "structural":
+        outs = D.select_observed(a.select_cap)
+    elif a.obs_frac < 1.0:
         sizes = {s: len(D.fanin_cone(s, a.cone_cap) or ()) for s in outs}
         outs = sorted(outs, key=lambda s: -sizes[s])[: round(a.obs_frac * len(outs))]
     if a.full_wrapper:
@@ -314,7 +387,7 @@ def main():
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, conflict_limit=a.conflict_limit, atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 
