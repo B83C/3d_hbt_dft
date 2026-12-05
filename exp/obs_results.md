@@ -34,7 +34,7 @@ aes), so the two coverages compare fault for fault. Shared cells, q=16, conflict
 | bp d0 | 3,936 | 2,624 | 66.7 | 79.18 | 79.15 | 0.03 | 3,547 → 2,466 |
 | bp d1 | 3,603 | 2,315 | 64.3 | 81.36 | 81.33 | 0.03 | 3,373 → 2,223 |
 | bp_quad cadb0013 d0 | 26,139 | 18,186 | 69.6 | 89.80 | 89.76 | 0.04 | 23,604 → 16,963 |
-| bp_quad cadb0013 d1 | running | | | | | | |
+| bp_quad cadb0013 d1 | 25,558 | 17,616 | 68.9 | 90.56 | 90.55 | 0.01 | 23,112 → 16,413 |
 
 Coverage here is over all sampled faults, unused logic included, as in the `fix_*` rows; only the difference matters.
 
