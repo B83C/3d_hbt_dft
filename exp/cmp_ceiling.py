@@ -14,7 +14,9 @@ i, o, g = parse_bench(bench); live = live_nets(o, g)
 ld = lambda w, f: {tuple(x) for x in json.load(open(os.path.join(w, f)))}
 sd, sc = ld(dw, "sample.json"), ld(cw, "sample.json")
 s = sd & sc
-ud, uc = ld(dw, "undetected.json") & s, ld(cw, "undetected.json") & s
+# the regraded list (regrade.py, after the detects_branch fix) when there is one
+und = lambda w: "undetected_regraded.json" if os.path.exists(os.path.join(w, "undetected_regraded.json")) else "undetected.json"
+ud, uc = ld(dw, und(dw)) & s, ld(cw, und(cw)) & s
 used = {f for f in s if f[0] in live}
 pct = lambda a, b: round(100 * a / b, 2) if b else None
 r = dict(die=os.path.basename(dw), sampled=len(s), sample_match=len(sd) == len(sc) == len(s), used=len(used),

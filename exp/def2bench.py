@@ -16,7 +16,7 @@ netlist plus a die assignment, for the pre-bond experiments.
 - Nets connected to top-level PINs become primary inputs or outputs.
 
 Outputs: <out>.bench, <out>.die (one die id per gate line, in bench order: 0 bottom, 1 top) and
-<out>.iodie (die of each flip-flop pseudo input "I" and pseudo output "O"), <out>.xy and <out>.ioxy
+<out>.iodie (die of each flip-flop pseudo input "I" and pseudo output "O"), <out>.macroin (pseudo inputs that are SRAM read data), <out>.xy and <out>.ioxy
 (cell placement, for re-splitting with resplit.py).
 """
 import argparse, collections, re, sys
@@ -184,6 +184,7 @@ def main():
             if pin in c["outputs"]:
                 driver[net] = inst
     inputs, outputs, gates, gdie = [], [], collections.OrderedDict(), {}
+    macro_in = []  # pseudo inputs from SRAM read data: not scan flip-flops, so no scan chain observes them
     iodie = {}  # pseudo input/output net -> die of the flip-flop it belongs to
     gxy, ioxy = {}, {}  # coordinates of the cell behind each gate / pseudo input-output
     counter = [0]
@@ -201,6 +202,7 @@ def main():
             for pin, net in pins.items():
                 if pin.startswith("rd_out"):
                     inputs.append(net)
+                    macro_in.append(net)
                     iodie[("I", net)] = die
                     ioxy[("I", net)] = xy.get(inst, (0, 0))
                 elif pin != "clk":
@@ -278,6 +280,8 @@ def main():
         f.write("\n".join(str(gdie[g]) for g in gates) + "\n")
     with open(a.out + ".iodie", "w") as f:  # die of each flip-flop pseudo input/output
         f.write("".join(f"{k} {n} {d}\n" for (k, n), d in iodie.items()))
+    with open(a.out + ".macroin", "w") as f:  # pseudo inputs that are SRAM read data, not flip-flop Qs
+        f.write("".join(f"{n}\n" for n in dict.fromkeys(macro_in)))
     with open(a.out + ".xy", "w") as f:  # placement of the cell behind each gate, bench order
         f.write("".join(f"{gxy[g][0]} {gxy[g][1]}\n" for g in gates))
     with open(a.out + ".ioxy", "w") as f:  # placement of each flip-flop / macro pseudo input/output

@@ -1,0 +1,12 @@
+{"die": "fix_jpeg_cadb1021_d0", "sampled": 63230, "sample_match": false, "used": 51950, "cov_used": 100.0, "ceil_used": 99.59, "split_only": 0, "both": 0, "ceil_only": 212, "rel": 100.0}
+{"die": "fix_jpeg_cadb1021_d1", "sampled": 100000, "sample_match": true, "used": 99905, "cov_used": 99.71, "ceil_used": 99.66, "split_only": 0, "both": 285, "ceil_only": 53, "rel": 100.0}
+{"die": "fix_bp_multi_tcad25_d0", "sampled": 72891, "sample_match": false, "used": 69125, "cov_used": 99.01, "ceil_used": 98.62, "split_only": 3, "both": 684, "ceil_only": 271, "rel": 100.0}
+{"die": "fix_bp_multi_tcad25_d1", "sampled": 71095, "sample_match": false, "used": 67058, "cov_used": 98.12, "ceil_used": 97.73, "split_only": 2, "both": 1262, "ceil_only": 260, "rel": 100.0}
+{"die": "fix_ariane133_tcad25_d0", "sampled": 61453, "sample_match": false, "used": 55827, "cov_used": 95.17, "ceil_used": 94.41, "split_only": 0, "both": 2695, "ceil_only": 428, "rel": 100.0}
+{"die": "fix_ariane133_tcad25_d1", "sampled": 59977, "sample_match": false, "used": 58269, "cov_used": 95.66, "ceil_used": 92.54, "split_only": 1, "both": 2525, "ceil_only": 1820, "rel": 100.0}
+{"die": "fix_ariane136_tcad25_d0", "sampled": 61936, "sample_match": false, "used": 59030, "cov_used": 98.57, "ceil_used": 98.03, "split_only": 0, "both": 847, "ceil_only": 315, "rel": 100.0}
+{"die": "fix_ariane136_tcad25_d1", "sampled": 65308, "sample_match": false, "used": 59475, "cov_used": 94.38, "ceil_used": 93.98, "split_only": 0, "both": 3345, "ceil_only": 237, "rel": 100.0}
+{"die": "fix_bp_tcad25_d0", "sampled": 62484, "sample_match": false, "used": 53048, "cov_used": 94.87, "ceil_used": 94.66, "split_only": 0, "both": 2723, "ceil_only": 109, "rel": 100.0}
+{"die": "fix_bp_tcad25_d1", "sampled": 66020, "sample_match": false, "used": 57043, "cov_used": 95.59, "ceil_used": 95.46, "split_only": 2, "both": 2513, "ceil_only": 79, "rel": 100.0}
+{"die": "fix_bp_quad_cadb0013_d0", "sampled": 34521, "sample_match": false, "used": 32319, "cov_used": 98.01, "ceil_used": 97.83, "split_only": 0, "both": 642, "ceil_only": 59, "rel": 100.0}
+{"die": "fix_bp_quad_cadb0013_d1", "sampled": 37202, "sample_match": false, "used": 34920, "cov_used": 98.31, "ceil_used": 98.14, "split_only": 0, "both": 589, "ceil_only": 60, "rel": 100.0}

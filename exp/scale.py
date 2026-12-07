@@ -80,12 +80,13 @@ class SparseDie:
             stack.extend(self.users.get(g, ()))
         return seen
 
-    def select_observed(self, cap):
+    def select_observed(self, cap, chain=frozenset()):
         """Drop outbound taps that no fault needs structurally. A tap is dropped only if every gate and
         die input in its fan-in still reaches another observation point (a scan output or a kept tap),
         so every fault keeps a path to some observation point; whether ATPG can still use it is checked
         by grading. Each node keeps up to two reachable observation points as witnesses. Taps are tried
-        smallest fan-in first; a tap whose fan-in exceeds cap nodes is kept."""
+        smallest fan-in first; a tap whose fan-in exceeds cap nodes is kept. Outbound nets in `chain` (scan
+        flip-flop outputs, observed by the chain test) count as observation points and are never returned."""
         kept = set(self.pos) | set(self.cut_out)
         pis = set(self.pis)
         pusers = collections.defaultdict(list)  # users of die inputs (self.users covers gate outputs too)
@@ -126,7 +127,8 @@ class SparseDie:
             return seen
 
         cones = {s: cone(s) for s in self.cut_out}
-        order = sorted((s for s in self.cut_out if cones[s] is not None and s not in self.pos), key=lambda s: len(cones[s]))
+        order = sorted((s for s in self.cut_out if cones[s] is not None and s not in self.pos and s not in chain),
+                       key=lambda s: len(cones[s]))
         dropped = 0
         for s in order:
             c = sorted(cones[s], key=rank, reverse=True)
@@ -145,7 +147,7 @@ class SparseDie:
                 W.update(old)
             else:
                 dropped += 1
-        return [s for s in self.cut_out if s in kept]
+        return [s for s in self.cut_out if s in kept and s not in chain]
 
     def fanin_cone(self, sink, cap):
         seen, stack = set(), [sink] if sink in self.gates else []
@@ -288,6 +290,9 @@ def main():
     ap.add_argument("--faults-file", help="grade this sample (a sample.json from another run of the same die)")
     ap.add_argument("--conflict-limit", type=int, help="Quaigh gives up on a fault after this many SAT conflicts; "
                     "such faults count as missed unless another pattern detects them")
+    ap.add_argument("--ff-chain", action="store_true",
+                    help="no tap on outbound nets driven directly by a scan flip-flop Q: the chain test observes "
+                         "them (mux-D scan cell assumed). Needs <part>.iodie and <part>.macroin")
     ap.add_argument("--sample-atpg", action="store_true",
                     help="Quaigh targets only the sampled faults (quaigh atpg --faults-file): same coverage "
                          "estimate, much faster, but patterns_total no longer counts a complete test set")
@@ -312,8 +317,15 @@ def main():
     else:
         ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, D.pis, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
     outs = D.cut_out
+    chain = frozenset()
+    if a.ff_chain:
+        base = a.part.split(":", 1)[1].rsplit(".die", 1)[0]
+        ffq = {l.split()[1] for l in open(base + ".iodie") if l.startswith("I ")}
+        ffq -= {l.strip() for l in open(base + ".macroin")}  # SRAM read data is not a scan cell
+        chain = frozenset(x for x in D.cut_out if x in ffq)
+        outs = [x for x in outs if x not in chain]
     if a.obs_select == "structural":
-        outs = D.select_observed(a.select_cap)
+        outs = D.select_observed(a.select_cap, chain)
     elif a.obs_frac < 1.0:
         sizes = {s: len(D.fanin_cone(s, a.cone_cap) or ()) for s in outs}
         outs = sorted(outs, key=lambda s: -sizes[s])[: round(a.obs_frac * len(outs))]
@@ -386,6 +398,10 @@ def main():
             sizes.append(size)
             npat += p
     T["atpg_grade"] = time.time() - t0
+    # --ff-chain: a stuck-at on a scan flip-flop's Q net is caught by the chain test (mux-D scan cell,
+    # scan path leaving from the functional Q pin), so these stem faults need no tap
+    credited = {f for f in sample if len(f) == 2 and f[0] in chain and f not in detected}
+    detected |= credited
     # where the undetected sample sits
     und = [f for f in sample if f not in detected]
     with open(os.path.join(a.workdir, "undetected.json"), "w") as f:
@@ -403,7 +419,7 @@ def main():
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, chain_nets=len(chain), chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 

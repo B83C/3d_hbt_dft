@@ -5,7 +5,7 @@ usage: regrade.py <workdir> [jobs]
 Each group's patterns (g*.bench.test) are graded on the sampled faults of that group with the current
 fsim.py, and the result is compared with the run's undetected.json. Written to check the fix of the
 branch-fault activation test in FaultSim.detects_branch (which only ever hid detections).
-Prints one JSON line: sampled, undetected before and after, coverage before and after.
+Writes undetected_regraded.json; prints one JSON line: sampled, undetected before and after, coverage before and after.
 """
 import glob, json, multiprocessing, os, re, sys
 
@@ -23,7 +23,7 @@ def grade(job):
         return set()
     pats = read_patterns(path + ".test", len(si))
     fs = FaultSim(si, so, sg)
-    fs.good(pats, [])  # no group here has floating inputs; scale.py passes `free & inputs` otherwise
+    fs.good(pats, [])  # scale.py leaves no input floating: assign_sparse gives every inbound net a cell
     return {f for f in mine if (fs.detects(f[0], f[1]) if len(f) == 2 else fs.detects_branch(*f))}
 
 
@@ -41,6 +41,8 @@ def main():
             det |= d
     n = len(sample)
     after = len(und - det)
+    with open(os.path.join(w, "undetected_regraded.json"), "w") as f:
+        json.dump(sorted(und - det, key=str), f)
     print(json.dumps(dict(workdir=w, sampled=n, undetected_before=len(und), undetected_after=after,
                           cov_before=round(100 * (n - len(und)) / n, 2), cov_after=round(100 * (n - after) / n, 2))))
 

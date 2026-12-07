@@ -37,4 +37,4 @@ pair: a pin stuck-at-0 returned "not detected" unless some pattern drove its sou
 was right, so the bug could only hide detections. With thousands of patterns per group it rarely mattered;
 with one pattern per fault it hid 62 on bp_quad die 1. Fixed; `regrade.py` regrades a finished run from its
 saved patterns. bp_quad die 1, full ATPG: 90.56 -> 90.70. All earlier coverages are slightly conservative;
-regrading of the other runs: see `scale_res/regrade.jsonl`.
+all 91 saved runs regraded in `scale_res/regrade.jsonl` (bp_quad die 1 first in `regrade_bpquad_d1.jsonl`): coverage rises by 0 to 0.63 points (largest: bp_multi die 1, 90.30 -> 90.93). Used-logic coverage against the undivided design rises by at most 0.25 points, and the split still costs at most 3 faults per die (`ceil_res/die_vs_ceiling_regraded.jsonl`).
