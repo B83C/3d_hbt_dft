@@ -53,6 +53,59 @@ Coverage here is over all sampled faults, unused logic included, as in the `fix_
   ariane136, jpeg, bp, bp_multi and swerv (12 dies) gives the same kept count on every die (`cap_chk.py`,
   `ceil_res/cap_all.txt`). Every kept tap is needed by some node's last path to observation.
 
+## Flip-flop rule: no tap where the scan chain already observes the net (2026-12-07)
+
+`scale.py --ff-chain` drops the tap on every outbound net driven directly by a scan flip-flop Q, and credits its
+stem faults to the chain (flush) test. Assumption: a mux-D scan cell whose scan path leaves from the functional Q
+pin. SRAM read data (`<design>.macroin`, written by `def2bench.py`) and chip inputs do not count. Prior work reuses
+scan flip-flops as wrapper cells the same way (Agrawal, Chakrabarty and Widialaksono, TCAD 2015; Ho et al., SoCC
+2019). Targeted ATPG, same samples as the structural runs; structural coverage is regraded. Script `run_ffc_fs.sh`,
+rows `scale_res/ffc_*.jsonl`, table `ffc_table.py`.
+
+| Die | Outbound | Driven by scan FF Q | Kept, structural | Kept, + FF rule | Kept % | Coverage, structural | Coverage, + FF rule | Change | Observation cells |
+|---|---|---|---|---|---|---|---|---|---|
+| aes d0 | 2,101 | 155 | 884 | 868 | 41.3 | 93.58 | 93.58 | +0.00 | 437 → 436 |
+| aes d1 | 759 | 29 | 380 | 379 | 49.9 | 99.35 | 99.35 | +0.00 | 110 → 110 |
+| ariane133_tcad25 d0 | 2,520 | 180 | 1,513 | 1,507 | 59.8 | 85.54 | 85.54 | +0.00 | 1,419 → 1,414 |
+| ariane133_tcad25 d1 | 1,851 | 149 | 1,335 | 1,254 | 67.7 | 92.12 | 92.11 | -0.01 | 1,247 → 1,174 |
+| ariane136_tcad25 d0 | 2,182 | 176 | 1,626 | 1,599 | 73.3 | 93.32 | 93.32 | +0.00 | 1,516 → 1,492 |
+| ariane136_tcad25 d1 | 2,102 | 260 | 1,318 | 1,174 | 55.9 | 84.95 | 84.95 | +0.00 | 1,243 → 1,118 |
+| bp_be_tcad25 d0 | 1,298 | 84 | 938 | 925 | 71.3 | 89.29 | 89.29 | +0.00 | 837 → 828 |
+| bp_be_tcad25 d1 | 1,073 | 35 | 487 | 485 | 45.2 | 94.45 | 94.45 | +0.00 | 476 → 474 |
+| bp_fe_tcad25 d0 | 1,445 | 62 | 654 | 645 | 44.6 | 93.21 | 93.21 | +0.00 | 584 → 577 |
+| bp_fe_tcad25 d1 | 1,329 | 74 | 540 | 536 | 40.3 | 93.95 | 93.95 | +0.00 | 493 → 489 |
+| bp_multi_tcad25 d0 | 3,643 | 222 | 1,878 | 1,854 | 50.9 | 93.23 | 93.23 | +0.00 | 1,753 → 1,731 |
+| bp_multi_tcad25 d1 | 3,295 | 443 | 2,236 | 2,068 | 62.8 | 90.90 | 90.90 | +0.00 | 1,930 → 1,803 |
+| bp_quad_cadb0013 d0 | 26,139 | 1,972 | 18,186 | 17,899 | 68.5 | 89.95 | 89.95 | +0.00 | 16,963 → 16,716 |
+| bp_quad_cadb0013 d1 | 25,558 | 1,998 | 17,616 | 17,285 | 67.6 | 90.70 | 90.70 | +0.00 | 16,413 → 16,137 |
+| bp_tcad25 d0 | 3,936 | 405 | 2,624 | 2,579 | 65.5 | 79.30 | 79.30 | +0.00 | 2,466 → 2,430 |
+| bp_tcad25 d1 | 3,603 | 109 | 2,315 | 2,308 | 64.1 | 81.44 | 81.44 | +0.00 | 2,223 → 2,216 |
+| ibex d0 | 805 | 64 | 268 | 268 | 33.3 | 96.94 | 96.94 | +0.00 | 246 → 246 |
+| ibex d1 | 785 | 69 | 320 | 320 | 40.8 | 98.11 | 98.11 | +0.00 | 289 → 289 |
+| jpeg_cadb1021 d0 | 6,702 | 4,369 | 5,981 | 2,078 | 31.0 | 76.86 | 76.86 | +0.00 | 374 → 130 |
+| jpeg_cadb1021 d1 | 6,755 | 0 | 6,189 | 6,189 | 91.6 | 99.62 | 99.62 | +0.00 | 387 → 387 |
+| swerv_cadb1021 d0 | 5,327 | 1,124 | 1,576 | 1,509 | 28.3 | 95.58 | 95.58 | +0.00 | 1,405 → 1,350 |
+| swerv_cadb1021 d1 | 5,217 | 951 | 1,870 | 1,831 | 35.1 | 95.64 | 95.64 | +0.00 | 1,624 → 1,593 |
+| swerv_wrapper_tcad25 d0 | 2,601 | 503 | 1,779 | 1,524 | 58.6 | 94.33 | 94.33 | +0.00 | 1,538 → 1,344 |
+| swerv_wrapper_tcad25 d1 | 2,478 | 309 | 1,439 | 1,292 | 52.1 | 95.39 | 95.39 | +0.00 | 1,318 → 1,209 |
+
+All dies: 113,504 outbound; kept 73,952 (65.2 %) -> 68,376 (60.2 %)
+Mean of per-die kept fractions with the FF rule: 54.1 %
+einvn_0: 2.80 GE -> 2.69 GE per signal (26.9 % of 5 M GE at 500 k signals)
+4-bit TG cell: 2.10 GE -> 1.99 GE per signal (19.9 % of 5 M GE at 500 k signals)
+
+- **No coverage lost** (at most 0.01 points), as expected: only faults the chain test catches lose their tap.
+- **The gain is small except on jpeg die 0** (89 % -> 31 % of taps kept). Over all dies the kept share falls from
+  65 % to 60 %: most flip-flop outputs that cross the bond also feed logic on their own die, and the structural
+  rule had already dropped them.
+- **What the remaining taps carry** (`kept_kind2.py`, `ceil_res/kept_kind2.txt`): about 8 % are SRAM read data
+  (droppable only if memory BIST compares the read outputs), about 90 % are gate outputs whose fan-in has logic
+  with no other path to observation.
+- **Most of those taps protect very little** (`private_dist.py`, `ceil_res/private_dist.txt`): on ariane, bp,
+  bp_multi and bp_quad, dropping the half of kept taps that protect the fewest private nodes gives up 0.3-1.9 % of
+  the observed nodes. Small designs (jpeg, aes) are 3-15 %. That is the next lever: spend the coverage slack
+  (test coverage is 99.7-100 % against a 97 % target), see the tap-budget sweep.
+
 ## Cost
 
 Per cross-die signal, from `timing/area_study.md` (sky130 GE): the injector is 1.3 GE (einvn_0) or about 0.6 GE

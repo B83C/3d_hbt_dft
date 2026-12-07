@@ -149,6 +149,50 @@ class SparseDie:
                 dropped += 1
         return [s for s in self.cut_out if s in kept and s not in chain]
 
+    def private_counts(self, kept, chain=frozenset()):
+        """For each kept tap, the number of nodes (gates and die inputs) for which it is the only reachable
+        observation point (scan outputs, kept taps and chain-observed outputs count). Also returns the number
+        of nodes that reach any observation point. Two witnesses per node, as in select_observed."""
+        obs = set(self.pos) | set(kept) | set(chain)
+        pis = set(self.pis)
+        pusers = collections.defaultdict(list)
+        for g in self.order:
+            for i in self.gates[g][1]:
+                if i in pis:
+                    pusers[i].append(g)
+        users = lambda n: self.users.get(n, ()) if n in self.gates else pusers.get(n, ())
+        W = {}
+
+        def witness(n):
+            w = [n] if n in obs else []
+            for u in users(n):
+                for x in W[u]:
+                    if x not in w:
+                        w.append(x)
+                        if len(w) == 2:
+                            return tuple(w)
+            return tuple(w)
+
+        for g in reversed(self.order):
+            W[g] = witness(g)
+        for i in self.pis:
+            W[i] = witness(i)
+        kept = set(kept)
+        priv = collections.Counter(w[0] for w in W.values() if len(w) == 1 and w[0] in kept)
+        return {t: priv.get(t, 0) for t in kept}, sum(1 for w in W.values() if w)
+
+    def budget_drop(self, kept, chain, frac):
+        """Spend coverage slack: drop the kept taps that protect the fewest private nodes, while the private
+        nodes given up stay within frac of all observed nodes. A structural estimate; grading measures it."""
+        pc, nobs = self.private_counts(kept, chain)
+        lost, drop = 0, set()
+        for t in sorted(kept, key=lambda t: (pc[t], t)):
+            if lost + pc[t] > frac * nobs:
+                break
+            lost += pc[t]
+            drop.add(t)
+        return [t for t in kept if t not in drop], len(drop), lost, nobs
+
     def fanin_cone(self, sink, cap):
         seen, stack = set(), [sink] if sink in self.gates else []
         while stack:
@@ -293,6 +337,9 @@ def main():
     ap.add_argument("--ff-chain", action="store_true",
                     help="no tap on outbound nets driven directly by a scan flip-flop Q: the chain test observes "
                          "them (mux-D scan cell assumed). Needs <part>.iodie and <part>.macroin")
+    ap.add_argument("--tap-budget", type=float, default=0.0,
+                    help="structural: also drop the taps protecting the fewest private nodes, up to this fraction "
+                         "of observed nodes (spends coverage slack; grading measures the real loss)")
     ap.add_argument("--sample-atpg", action="store_true",
                     help="Quaigh targets only the sampled faults (quaigh atpg --faults-file): same coverage "
                          "estimate, much faster, but patterns_total no longer counts a complete test set")
@@ -324,8 +371,12 @@ def main():
         ffq -= {l.strip() for l in open(base + ".macroin")}  # SRAM read data is not a scan cell
         chain = frozenset(x for x in D.cut_out if x in ffq)
         outs = [x for x in outs if x not in chain]
+    budget = None
     if a.obs_select == "structural":
         outs = D.select_observed(a.select_cap, chain)
+        if a.tap_budget:
+            outs, nd, lost, nobs = D.budget_drop(outs, chain, a.tap_budget)
+            budget = dict(frac=a.tap_budget, taps_dropped=nd, private_nodes_lost=lost, observed_nodes=nobs)
     elif a.obs_frac < 1.0:
         sizes = {s: len(D.fanin_cone(s, a.cone_cap) or ()) for s in outs}
         outs = sorted(outs, key=lambda s: -sizes[s])[: round(a.obs_frac * len(outs))]
@@ -419,7 +470,7 @@ def main():
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, chain_nets=len(chain), chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, tap_budget=budget, chain_nets=len(chain), chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 

@@ -1,0 +1,12 @@
+ariane133_tcad25 d0: outbound 2520 kept 1507 | SRAM read data 358 | chip input 0 | gate 1149
+ariane133_tcad25 d1: outbound 1851 kept 1254 | SRAM read data 294 | chip input 0 | gate 960
+ariane136_tcad25 d0: outbound 2182 kept 1599 | SRAM read data 330 | chip input 0 | gate 1269
+ariane136_tcad25 d1: outbound 2102 kept 1174 | SRAM read data 89 | chip input 0 | gate 1085
+bp_tcad25 d0: outbound 3936 kept 2579 | SRAM read data 422 | chip input 0 | gate 2157
+bp_tcad25 d1: outbound 3603 kept 2308 | SRAM read data 96 | chip input 0 | gate 2212
+bp_multi_tcad25 d0: outbound 3643 kept 1854 | SRAM read data 100 | chip input 0 | gate 1754
+bp_multi_tcad25 d1: outbound 3295 kept 2068 | SRAM read data 200 | chip input 0 | gate 1868
+swerv_wrapper_tcad25 d0: outbound 2601 kept 1524 | SRAM read data 82 | chip input 0 | gate 1442
+swerv_wrapper_tcad25 d1: outbound 2478 kept 1292 | SRAM read data 102 | chip input 0 | gate 1190
+bp_quad_cadb0013 d0: outbound 26139 kept 17899 | SRAM read data 1509 | chip input 0 | gate 16390
+bp_quad_cadb0013 d1: outbound 25558 kept 17285 | SRAM read data 1409 | chip input 0 | gate 15876
