@@ -106,18 +106,44 @@ einvn_0: 2.80 GE -> 2.69 GE per signal (26.9 % of 5 M GE at 500 k signals)
   the observed nodes. Small designs (jpeg, aes) are 3-15 %. That is the next lever: spend the coverage slack
   (test coverage is 99.7-100 % against a 97 % target), see the tap-budget sweep.
 
+## Tap budget: spend the coverage slack (2026-12-08)
+
+`scale.py --tap-budget F` drops, after the flip-flop rule, the kept taps that protect the fewest private nodes
+(nodes with no other path to observation) until the dropped private nodes reach F of the observed nodes.
+Sweep on all 24 dies at F = 0.5, 1, 2 % (`tb_table.py`, `scale_res/tb005_* tb01_* tb02_*`); test coverage
+against the undivided design on the 12 dies with ceiling runs (`ceil_res/tb_vs_ceiling.jsonl`).
+
+| Budget | Taps kept, pooled | Lowest test coverage, 12 ceiling dies | GE per signal, TG / einvn_0 |
+|---|---|---|---|
+| none | 60.2 % | 99.88 % | 1.99 / 2.69 |
+| 0.5 % | 43.0 % | 99.34 % | 1.59 / 2.29 |
+| 1 % | 36.2 % | 97.45 % (ariane136 d0) | 1.43 / 2.13 |
+| 2 % | 26.9 % | 96.30 % (ariane136 d0) | 1.22 / 1.92 |
+
+- Coverage lost is about equal to F (0.4-0.6 points at 0.5 %), but varies more at 2 % (1.8-4.4 points):
+  a few dies (ariane136, ibex, swerv) have more private nodes per tap at the low end.
+- **Per-die budget** (`adaptive_budget.py`): the largest swept budget with test coverage >= 97.5 %
+  (0.5 point margin for sampling). Where no ceiling run exists, test coverage is estimated as 100 minus the
+  loss against the flip-flop-rule run (ceiling dies show 99.88-100 % for that run). Result: 28.1 % of
+  outbound nets tapped, **1.25 GE per signal with the TG injector (12.5 % of logic), 1.95 GE with einvn_0
+  (19.5 %)**. With a 98 % floor: 35.8 %, 1.42 GE. Ariane136 d0 takes 0.5 %, ariane133 d1, ariane136 d1, ibex
+  and swerv take 1 %, the rest 2 %.
+- Caveats: 12 of the 24 per-die choices use the estimate; 2 % is the top of the sweep, so dies picking it may
+  allow more; jpeg d1 still keeps 69 % of taps at 2 %.
+
 ## Cost
 
 Per cross-die signal, from `timing/area_study.md` (sky130 GE): the injector is 1.3 GE (einvn_0) or about 0.6 GE
 (custom transmission gate in a 4-bit cell), and each observed signal adds an XOR leaf of 2.3 GE.
 
-| Injector | All taps | 65 % of taps kept | 40 % of taps kept |
-|---|---|---|---|
-| einvn_0 | 3.6 GE | 2.8 GE | 2.2 GE |
-| Transmission gate, 4-bit cell | 2.9 GE | 2.1 GE | 1.5 GE |
+| Injector | All taps | Flip-flop rule (60 %) | 1 % budget (36 %) | Per-die budget (28 %) |
+|---|---|---|---|---|
+| einvn_0 | 3.6 GE | 2.7 GE | 2.1 GE | 1.95 GE |
+| Transmission gate, 4-bit cell | 2.9 GE | 2.0 GE | 1.4 GE | 1.25 GE |
 
-At 500 k cross-die signals against 5 M GE of logic, 2.8 GE is about 28 % and 2.1 GE about 21 % of the logic,
-down from 36 % and 29 %.
+At 500 k cross-die signals against 5 M GE of logic, 1 GE per signal is 10 % of the logic: the per-die budget
+lands at 12.5 % (TG) or 19.5 % (einvn_0), down from 29 % and 36 % with every net tapped. Against the break-even
+target (overhead below 1 - die yield, about 10-15 % at 85-90 % yield) only the TG injector fits.
 
 ## Related methods
 
