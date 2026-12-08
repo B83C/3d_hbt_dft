@@ -22,13 +22,17 @@ Tying a floating input to a constant is optimistic: a real floating input is X.
 """
 import argparse, collections, json, os, random, re, subprocess, sys
 
+from nltypes import Bench, DieId, Gates, Net, Partition
+
 GATE_RE = re.compile(r"^\s*(\S+)\s*=\s*(\w+)\s*\((.*)\)\s*$")
 
 
-def parse_bench(path):
+def parse_bench(path: str) -> Bench:
     """Read an ISCAS .bench netlist. Returns (inputs, outputs, gates) where gates maps each gate's
     output net to (TYPE, [input nets]); constants are ("VDD", []) or ("GND", [])."""
-    inputs, outputs, gates = [], [], {}
+    inputs: list[Net] = []
+    outputs: list[Net] = []
+    gates: Gates = {}
     for line in open(path):
         line = line.split("#", 1)[0].strip()
         if not line:
@@ -50,9 +54,9 @@ def parse_bench(path):
     return inputs, outputs, gates
 
 
-def cluster_partition(inputs, gates, size, rng):
+def cluster_partition(inputs: list[Net], gates: Gates, size: int, rng: random.Random) -> Partition:
     """BFS region growing over the undirected gate graph."""
-    adj = collections.defaultdict(set)
+    adj: dict[Net, set[Net]] = collections.defaultdict(set)
     for g, (_, ins) in gates.items():
         for i in ins:
             if i in gates:
@@ -60,7 +64,8 @@ def cluster_partition(inputs, gates, size, rng):
                 adj[i].add(g)
     order = list(gates)
     rng.shuffle(order)
-    die, seen = {}, set()
+    die: Partition = {}
+    seen: set[Net] = set()
     for seed in order:
         if seed in seen:
             continue
@@ -78,7 +83,7 @@ def cluster_partition(inputs, gates, size, rng):
         for g in q:  # return unassigned frontier to the pool
             seen.discard(g)
     # Pseudo-PIs (scan cells / pins) live on the die of their first consumer.
-    first = {}
+    first: dict[Net, DieId] = {}
     for g in order:
         for i in gates[g][1]:
             if i not in gates and i not in first:
@@ -88,12 +93,15 @@ def cluster_partition(inputs, gates, size, rng):
     return die
 
 
-def build_die(inputs, outputs, gates, die, d, mode, k, rng):
+def build_die(inputs: list[Net], outputs: list[Net], gates: Gates, die: Partition, d: DieId, mode: str, k: int,
+              rng: random.Random) -> tuple[str, int, int, int]:
+    """Pre-bond netlist of die d under DFT `mode` (see the module docstring) with sharing factor k.
+    Returns (netlist text, die gates, inbound nets, outbound nets)."""
     mine = [g for g in gates if die[g] == d]
     mine_set = set(mine)
     my_pis = [i for i in inputs if die[i] == d]
     cut_in = sorted({i for g in mine for i in gates[g][1] if die.get(i) != d})
-    consumers_off = collections.defaultdict(bool)
+    consumers_off: dict[Net, bool] = collections.defaultdict(bool)
     for g, (_, ins) in gates.items():
         if die[g] != d:
             for i in ins:
@@ -103,8 +111,9 @@ def build_die(inputs, outputs, gates, die, d, mode, k, rng):
     cut_out = sorted(n for n in consumers_off if n in mine_set)
     my_pos = [o for o in outputs if die.get(o) == d]
 
-    lines, new_in, new_out = [], list(my_pis), list(my_pos)
-    rename = {}
+    lines: list[str] = []
+    new_in, new_out = list(my_pis), list(my_pos)
+    rename: dict[Net, Net] = {}
     ctl = mode in ("full", "ctl") or mode.startswith(("xor", "share", "both"))
     share = mode.startswith(("share", "both"))
     if ctl and not share:
@@ -146,7 +155,8 @@ def build_die(inputs, outputs, gates, die, d, mode, k, rng):
     return text, len(mine), len(cut_in), len(cut_out)
 
 
-def run_quaigh(path, timeout):
+def run_quaigh(path: str, timeout: int) -> tuple[int, int, int]:
+    """Full Quaigh ATPG on a bench file. Returns (detected faults, total faults, patterns kept)."""
     r = subprocess.run(["quaigh", "atpg", path, "-o", path + ".test", "--with-redundant-faults"],
                        capture_output=True, text=True, timeout=timeout)
     txt = r.stdout + r.stderr
@@ -173,7 +183,7 @@ def main():
         rng = random.Random(a.seed)
         die = cluster_partition(inputs, gates, s, rng)
         cut = {i for g, (_, ins) in gates.items() for i in ins if die.get(i) != die[g]}
-        base = None
+        base: int | None = None
         for mode in a.modes.split(","):
             k = int(re.sub(r"\D", "", mode) or 1)
             text, ng, ci, co = build_die(inputs, outputs, gates, die, 0, mode, k, random.Random(a.seed))

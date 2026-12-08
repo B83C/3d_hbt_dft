@@ -1,0 +1,5 @@
+{
+  "include": ["nltypes.py", "scale.py", "fsim.py", "prebond_exp.py", "reuse_exp.py", "diag_live.py"],
+  "typeCheckingMode": "standard",
+  "pythonVersion": "3.12"
+}

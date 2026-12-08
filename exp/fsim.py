@@ -12,9 +12,12 @@ Used to grade pre-bond patterns honestly:
 """
 import collections
 import heapq
+from collections.abc import Iterable, Sequence
+
+from nltypes import Fault, Gates, GateType, Mask, Net, StuckAt, Val
 
 
-def _eval(typ, ins):
+def _eval(typ: GateType, ins: Sequence[Val]) -> Val:
     """Evaluate one gate on bit-parallel three-valued inputs: ins is a list of (one, zero) masks.
     Returns the output's (one, zero). Inverting gates swap the two masks."""
     if typ in ("AND", "NAND"):
@@ -48,19 +51,19 @@ class FaultSim:
     detects() and detects_branch() return, per fault, the mask of patterns that detect it. Each fault
     is simulated event-driven: only gates whose value changes are re-evaluated, in topological order."""
 
-    def __init__(self, inputs, outputs, gates):
+    def __init__(self, inputs: list[Net], outputs: list[Net], gates: Gates):
         # topological order and fan-out lists, used by the event-driven fault propagation
         self.inputs, self.outputs, self.gates = inputs, outputs, gates
         self.consts = {g for g, (t, _) in gates.items() if t in ("VDD", "GND")}
-        users = collections.defaultdict(list)
-        indeg = {}
+        users: dict[Net, list[Net]] = collections.defaultdict(list)  # net -> gates reading it
+        indeg: dict[Net, int] = {}
         for g, (t, ins) in gates.items():
             deps = [i for i in ins if i in gates]
             indeg[g] = len(deps)
             for i in ins:
                 users[i].append(g)
         q = collections.deque(g for g, n in indeg.items() if n == 0)
-        order = []
+        order: list[Net] = []
         while q:
             g = q.popleft()
             order.append(g)
@@ -71,16 +74,20 @@ class FaultSim:
                         q.append(u)
         assert len(order) == len(gates), "combinational loop"
         self.order = order
-        self.topo = {g: k for k, g in enumerate(order)}
+        self.topo: dict[Net, int] = {g: k for k, g in enumerate(order)}  # gate -> topological position
         self.users = users
         self.outset = set(outputs)
+        # set by good() / good_vals(): good value of every net, all-patterns mask, pattern count
+        self.val: dict[Net, Val] = {}
+        self.full: Mask = 0
+        self.P = 0
 
-    def good(self, patterns, x_inputs):
+    def good(self, patterns: Sequence[str], x_inputs: Iterable[Net]) -> dict[Net, Val]:
         """Fault-free simulation. patterns: list of dicts or list of bit-strings in `self.inputs` order.
         Inputs in x_inputs are X in every pattern. Stores and returns net -> (one, zero)."""
         P = len(patterns)
         full = (1 << P) - 1
-        val = {}
+        val: dict[Net, Val] = {}
         xs = set(x_inputs)
         for k, name in enumerate(self.inputs):
             if name in xs:
@@ -104,7 +111,7 @@ class FaultSim:
         self.val, self.full, self.P = val, full, P
         return val
 
-    def good_vals(self, inval, P):
+    def good_vals(self, inval: dict[Net, Val], P: int) -> dict[Net, Val]:
         """Good simulation from explicit input value pairs {name: (one, zero)}; missing = X."""
         full = (1 << P) - 1
         val = {name: inval.get(name, (0, 0)) for name in self.inputs}
@@ -119,7 +126,8 @@ class FaultSim:
         self.val, self.full, self.P = val, full, P
         return val
 
-    def tf_coverage(self, patterns, x_inputs, loc_map, sites, branch_gates=()):
+    def tf_coverage(self, patterns: Sequence[str], x_inputs: Iterable[Net], loc_map: dict[Net, Net | None],
+                    sites: Iterable[Net], branch_gates: Iterable[Net] = ()) -> tuple[int, int]:
         """Launch-on-capture transition-fault coverage.
 
         V1 = `patterns` (scan-loaded). V2 inputs: each input in `loc_map` takes the V1 response
@@ -131,7 +139,7 @@ class FaultSim:
         P = self.P
         init = {n: v for n, v in v1.items()}
         xs = set(x_inputs)
-        inval = {}
+        inval: dict[Net, Val] = {}
         for name in self.inputs:
             if name in xs:
                 continue
@@ -158,7 +166,7 @@ class FaultSim:
                             det += 1
         return det, tot
 
-    def detects(self, site, stuck):
+    def detects(self, site: Net, stuck: StuckAt) -> Mask:
         """Return bitmask of patterns that detect `site` stuck-at `stuck`."""
         val, full = self.val, self.full
         fv = (full, 0) if stuck else (0, full)
@@ -167,7 +175,7 @@ class FaultSim:
         act = g0 if stuck else g1
         if not act:
             return 0
-        faulty = {site: fv}
+        faulty: dict[Net, Val] = {site: fv}  # nets whose value differs from the good one
         det = 0
         if site in self.outset:
             det |= act
@@ -190,7 +198,7 @@ class FaultSim:
                     heapq.heappush(heap, (self.topo[u], u))
         return det
 
-    def _propagate(self, start, faulty):
+    def _propagate(self, start: Net, faulty: dict[Net, Val]) -> Mask:
         """Propagate faulty values from gate `start` (already in `faulty`); return detect mask."""
         val = self.val
         det = 0
@@ -217,7 +225,7 @@ class FaultSim:
                     heapq.heappush(heap, (self.topo[u], u))
         return det
 
-    def detects_branch(self, gate, idx, stuck):
+    def detects_branch(self, gate: Net, idx: int, stuck: StuckAt) -> Mask:
         """Detect mask for input pin `idx` of `gate` stuck-at `stuck` (fanout branch fault)."""
         val, full = self.val, self.full
         t, ins = self.gates[gate]
@@ -231,9 +239,9 @@ class FaultSim:
             return 0
         return self._propagate(gate, {gate: nv})
 
-    def undetected(self, sites, branch_gates=()):
+    def undetected(self, sites: Iterable[Net], branch_gates: Iterable[Net] = ()) -> list[Fault]:
         """Fault ids not detected: (site, v) stems and (gate, pin, v) branches, same set as coverage()."""
-        und = []
+        und: list[Fault] = []
         for s in sites:
             for v in (0, 1):
                 if not self.detects(s, v):
@@ -246,7 +254,7 @@ class FaultSim:
                             und.append((g, k, v))
         return und
 
-    def coverage(self, sites, branch_gates=()):
+    def coverage(self, sites: Iterable[Net], branch_gates: Iterable[Net] = ()) -> tuple[int, int]:
         """Stem faults on `sites`, plus branch faults on input pins of `branch_gates` whose
         source net fans out to more than one gate (single-fanout branches equal the stem)."""
         det = tot = 0
@@ -265,7 +273,7 @@ class FaultSim:
         return det, tot
 
 
-def read_patterns(path, n_inputs):
+def read_patterns(path: str, n_inputs: int) -> list[str]:
     """Read a Quaigh test file: one pattern per line as '<index>: <bits>', '*' lines are comments.
     Returns bit-strings in the netlist's input order."""
     pats = []

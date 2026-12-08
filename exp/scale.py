@@ -34,11 +34,45 @@ Pipeline of main():
   6. print one JSON line with the cell counts, coverage and where the missed faults sit.
 """
 import argparse, collections, json, math, multiprocessing, os, random, re, subprocess, sys, time
+from collections.abc import Callable, Iterable
+from typing import NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prebond_exp import parse_bench  # noqa: E402
 from reuse_exp import build_netlist, read_partition  # noqa: E402
 from fsim import FaultSim, read_patterns  # noqa: E402
+from nltypes import Cone, DieId, Fault, Gates, Net, Partition, Witness  # noqa: E402
+
+Cell = str
+"""A scan cell (existing die input or output) or a new wrapper cell, named __wc<k>."""
+ConeFn = Callable[[Net, int], "Cone | None"]
+"""(net, cap) -> cone positions, or None if the cone has more than cap gates."""
+
+
+class GroupJob(NamedTuple):
+    """Work for one output group, sent to a worker process (run_group)."""
+    gi: int                  # group index
+    sub_path: str            # sub-netlist file (g<gi>.bench)
+    free: set[Net]           # inputs with no injector: X in ATPG and grading
+    faults: list[Fault]      # sampled faults inside this group's cone
+    limit: int | None        # Quaigh SAT conflict limit per fault
+    targeted: bool           # --sample-atpg: ATPG on the sampled faults only
+
+
+class GroupResult(NamedTuple):
+    """What run_group returns."""
+    det: set[Fault]          # sampled faults the group's patterns detect
+    gates: int               # gates in the sub-netlist
+    patterns: int            # patterns Quaigh kept
+    aborted: int             # faults Quaigh gave up on at the conflict limit
+
+
+class Budget(NamedTuple):
+    """What SparseDie.budget_drop returns."""
+    kept: list[Net]          # taps still kept
+    dropped: int             # taps dropped
+    lost: int                # private nodes given up (no observation point left)
+    observed: int            # nodes that reach some observation point, before the drop
 
 
 class SparseDie:
@@ -54,42 +88,43 @@ class SparseDie:
       users    net -> gates on this die that read it
     """
 
-    def __init__(self, inputs, outputs, gates, die, d):
+    def __init__(self, inputs: list[Net], outputs: list[Net], gates: Gates, die: Partition, d: DieId):
         # die: net or gate -> die id (reuse_exp.read_partition), plus "__outdie__" for pseudo outputs
-        self.gates = {g: v for g, v in gates.items() if die[g] == d}
-        self.pis = [i for i in inputs if die.get(i) == d]
+        self.gates: Gates = {g: v for g, v in gates.items() if die[g] == d}
+        self.pis: list[Net] = [i for i in inputs if die.get(i) == d]
         self.cut_in = sorted({i for g in self.gates for i in self.gates[g][1] if die.get(i) != d})
-        off = set()
+        off: set[Net] = set()  # this die's nets read on the other die
         for g, (_, ins) in gates.items():
             if die[g] != d:
                 off.update(i for i in ins if die.get(i) == d)
         po_set = set(outputs)
-        outdie = die.get("__outdie__", {})
-        self.pos = [o for o in outputs if outdie.get(o, die.get(o)) == d
+        outdie: dict[Net, DieId] = die.get("__outdie__", {})
+        self.pos: list[Net] = [o for o in outputs if outdie.get(o, die.get(o)) == d
                     and (o in self.gates or o in self.pis)]
         cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
         # Outbound nets: driven on this die (by a gate or by a die input such as a flip-flop Q or a
         # chip input) and used on the other. Nets driven by die inputs were left out before 2026-12-03,
         # which left their faults unobserved and undercounted the cross-die signals.
         pis_set = set(self.pis)
-        self.cut_out = sorted({n for n in off if (n in self.gates or n in pis_set) and n not in po_set} | cross_po)
-        self.order = self._topo()
-        self.idx = {g: k for k, g in enumerate(self.order)}
-        self.users = collections.defaultdict(list)
+        self.cut_out: list[Net] = sorted({n for n in off if (n in self.gates or n in pis_set) and n not in po_set} | cross_po)
+        self.order: list[Net] = self._topo()
+        self.idx: dict[Net, int] = {g: k for k, g in enumerate(self.order)}
+        self.users: dict[Net, list[Net]] = collections.defaultdict(list)
         for g in self.order:
             for i in self.gates[g][1]:
                 self.users[i].append(g)
 
-    def _topo(self):
+    def _topo(self) -> list[Net]:
         """Kahn's algorithm over this die's gates; nets from the other die or die inputs count as sources."""
-        indeg, users = {}, collections.defaultdict(list)
+        indeg: dict[Net, int] = {}
+        users: dict[Net, list[Net]] = collections.defaultdict(list)
         for g, (_, ins) in self.gates.items():
             deps = [i for i in ins if i in self.gates]
             indeg[g] = len(deps)
             for i in deps:
                 users[i].append(g)
         q = collections.deque(g for g, n in indeg.items() if n == 0)
-        out = []
+        out: list[Net] = []
         while q:
             g = q.popleft()
             out.append(g)
@@ -100,10 +135,11 @@ class SparseDie:
         assert len(out) == len(self.gates), "combinational loop"
         return out
 
-    def fanout_cone(self, src, cap):
+    def fanout_cone(self, src: Net, cap: int) -> Cone | None:
         """Positions of the die gates reachable forward from net src, or None if more than cap gates.
         Used for control sharing: two inbound nets may share an injector only if these cones are disjoint."""
-        seen, stack = set(), list(self.users.get(src, ()))
+        seen: Cone = set()
+        stack = list(self.users.get(src, ()))
         while stack:
             g = stack.pop()
             k = self.idx[g]
@@ -115,7 +151,7 @@ class SparseDie:
             stack.extend(self.users.get(g, ()))
         return seen
 
-    def select_observed(self, cap, chain=frozenset()):
+    def select_observed(self, cap: int, chain: frozenset[Net] = frozenset()) -> list[Net]:
         """Drop outbound taps that no fault needs structurally. A tap is dropped only if every gate and
         die input in its fan-in still reaches another observation point (a scan output or a kept tap),
         so every fault keeps a path to some observation point; whether ATPG can still use it is checked
@@ -125,15 +161,15 @@ class SparseDie:
         # every outbound net starts as a tap; scan outputs are fixed observation points
         kept = set(self.pos) | set(self.cut_out)
         pis = set(self.pis)
-        pusers = collections.defaultdict(list)  # users of die inputs (self.users covers gate outputs too)
+        pusers: dict[Net, list[Net]] = collections.defaultdict(list)  # users of die inputs (self.users covers gate outputs too)
         for g in self.order:
             for i in self.gates[g][1]:
                 if i in pis:
                     pusers[i].append(g)
-        users = lambda n: self.users.get(n, ()) if n in self.gates else pusers.get(n, ())
-        rank = lambda n: self.idx[n] if n in self.gates else -1  # die inputs come before every gate
+        users: Callable[[Net], Iterable[Net]] = lambda n: self.users.get(n, ()) if n in self.gates else pusers.get(n, ())
+        rank: Callable[[Net], int] = lambda n: self.idx[n] if n in self.gates else -1  # die inputs come before every gate
 
-        def witness(n, W):
+        def witness(n: Net, W: dict[Net, Witness]) -> Witness:
             """Up to two distinct observation points that node n reaches (itself, if observed, first).
             Two are enough: a node with two witnesses survives dropping either one."""
             w = [n] if n in kept else []
@@ -146,15 +182,16 @@ class SparseDie:
             return tuple(w)
 
         # witnesses, outputs back to inputs (reverse topological order), then die inputs
-        W = {}
+        W: dict[Net, Witness] = {}
         for g in reversed(self.order):
             W[g] = witness(g, W)
         for i in self.pis:
             W[i] = witness(i, W)
 
-        def cone(s):
+        def cone(s: Net) -> set[Net] | None:
             """Gates and die inputs in the fan-in of net s, or None if more than cap nodes."""
-            seen, st = set(), [s]
+            seen: set[Net] = set()
+            st = [s]
             while st:
                 n = st.pop()
                 if n in seen:
@@ -167,9 +204,12 @@ class SparseDie:
             return seen
 
         # try to drop taps smallest fan-in first; uncapped cones, scan outputs and chain nets stay as they are
-        cones = {s: cone(s) for s in self.cut_out}
-        order = sorted((s for s in self.cut_out if cones[s] is not None and s not in self.pos and s not in chain),
-                       key=lambda s: len(cones[s]))
+        cones: dict[Net, set[Net]] = {}  # droppable taps -> their fan-in, in cut_out order
+        for s in self.cut_out:
+            c = cone(s)
+            if c is not None and s not in self.pos and s not in chain:
+                cones[s] = c
+        order = sorted(cones, key=lambda s: len(cones[s]))
         dropped = 0
         for s in order:
             c = sorted(cones[s], key=rank, reverse=True)
@@ -191,21 +231,21 @@ class SparseDie:
                 dropped += 1
         return [s for s in self.cut_out if s in kept and s not in chain]
 
-    def private_counts(self, kept, chain=frozenset()):
+    def private_counts(self, kept: Iterable[Net], chain: frozenset[Net] = frozenset()) -> tuple[dict[Net, int], int]:
         """For each kept tap, the number of nodes (gates and die inputs) for which it is the only reachable
         observation point (scan outputs, kept taps and chain-observed outputs count). Also returns the number
         of nodes that reach any observation point. Two witnesses per node, as in select_observed."""
         obs = set(self.pos) | set(kept) | set(chain)
         pis = set(self.pis)
-        pusers = collections.defaultdict(list)
+        pusers: dict[Net, list[Net]] = collections.defaultdict(list)
         for g in self.order:
             for i in self.gates[g][1]:
                 if i in pis:
                     pusers[i].append(g)
-        users = lambda n: self.users.get(n, ()) if n in self.gates else pusers.get(n, ())
-        W = {}
+        users: Callable[[Net], Iterable[Net]] = lambda n: self.users.get(n, ()) if n in self.gates else pusers.get(n, ())
+        W: dict[Net, Witness] = {}
 
-        def witness(n):
+        def witness(n: Net) -> Witness:
             w = [n] if n in obs else []
             for u in users(n):
                 for x in W[u]:
@@ -219,27 +259,29 @@ class SparseDie:
             W[g] = witness(g)
         for i in self.pis:
             W[i] = witness(i)
-        kept = set(kept)
-        priv = collections.Counter(w[0] for w in W.values() if len(w) == 1 and w[0] in kept)
-        return {t: priv.get(t, 0) for t in kept}, sum(1 for w in W.values() if w)
+        kept_set = set(kept)
+        priv = collections.Counter(w[0] for w in W.values() if len(w) == 1 and w[0] in kept_set)
+        return {t: priv.get(t, 0) for t in kept_set}, sum(1 for w in W.values() if w)
 
-    def budget_drop(self, kept, chain, frac):
+    def budget_drop(self, kept: list[Net], chain: frozenset[Net], frac: float) -> Budget:
         """Spend coverage slack: drop the kept taps that protect the fewest private nodes, while the private
         nodes given up stay within frac of all observed nodes. A structural estimate; grading measures it.
         Returns (taps still kept, taps dropped, private nodes given up, observed nodes)."""
         pc, nobs = self.private_counts(kept, chain)
-        lost, drop = 0, set()
+        lost = 0
+        drop: set[Net] = set()
         for t in sorted(kept, key=lambda t: (pc[t], t)):
             if lost + pc[t] > frac * nobs:
                 break
             lost += pc[t]
             drop.add(t)
-        return [t for t in kept if t not in drop], len(drop), lost, nobs
+        return Budget([t for t in kept if t not in drop], len(drop), lost, nobs)
 
-    def fanin_cone(self, sink, cap):
+    def fanin_cone(self, sink: Net, cap: int) -> Cone | None:
         """Positions of the die gates in the fan-in of net sink, or None if more than cap gates.
         Used for observation sharing: two outbound nets may share an XOR tap only if these cones are disjoint."""
-        seen, stack = set(), [sink] if sink in self.gates else []
+        seen: Cone = set()
+        stack = [sink] if sink in self.gates else []
         while stack:
             g = stack.pop()
             k = self.idx[g]
@@ -252,7 +294,8 @@ class SparseDie:
         return seen
 
 
-def assign_sparse(signals, sig_cone, cells, cell_cone, q, cand, cap, rng):
+def assign_sparse(signals: list[Net], sig_cone: ConeFn, cells: list[Cell], cell_cone: ConeFn, q: int, cand: int,
+                  cap: int, rng: random.Random) -> tuple[dict[Net, Cell], int, int]:
     """Disjoint-cone sharing with sampled candidates. Returns (assignment, new cells, cells used).
 
     signals    nets to assign (inbound for control, outbound for observation)
@@ -265,15 +308,22 @@ def assign_sparse(signals, sig_cone, cells, cell_cone, q, cand, cap, rng):
     Signals go largest cone first. Each cell's cone grows as signals join it, so every pair of signals
     on one cell has disjoint cones (the rule of Agrawal and Chakrabarty). New cells are named __wc<k>."""
     cones = {s: sig_cone(s, cap) for s in signals}
-    order = sorted(signals, key=lambda s: -(len(cones[s]) if cones[s] is not None else 10 ** 9))
-    bins, members = {}, collections.Counter()
+    def size(s: Net) -> int:
+        c = cones[s]
+        return len(c) if c is not None else 10 ** 9  # uncapped cones count as largest
+
+    order = sorted(signals, key=lambda s: -size(s))
+    bins: dict[Cell, Cone] = {}  # cell -> union of the cones of its signals (and its own)
+    members: collections.Counter[Cell] = collections.Counter()
     open_bins = list(cells)
     rng.shuffle(open_bins)
-    closed, unusable = set(), set()
-    out, new = {}, 0
+    closed: set[Cell] = set()    # full or unusable; removed from open_bins lazily
+    unusable: set[Cell] = set()  # cone over cap: shares with nothing
+    out: dict[Net, Cell] = {}
+    new = 0
     for s in order:
         cs = cones[s]
-        pick = None
+        pick: Cell | None = None
         if cs is not None and open_bins:
             if len(closed) > len(open_bins) // 2:  # compact lazily removed bins
                 open_bins = [b for b in open_bins if b not in closed]
@@ -310,7 +360,7 @@ def assign_sparse(signals, sig_cone, cells, cell_cone, q, cand, cap, rng):
     return out, new, used
 
 
-def run_group(job):
+def run_group(job: GroupJob) -> GroupResult:
     """ATPG and grading for one output group (runs in a worker process).
     job = (group index, sub-netlist path, floating inputs, sampled faults in this group, Quaigh conflict
     limit, targeted). Runs Quaigh on the sub-netlist, grades the faults with fsim on its patterns, and
@@ -321,7 +371,7 @@ def run_group(job):
     if os.path.exists(res):  # finished in an earlier, interrupted run with the same arguments
         try:
             d = json.load(open(res))
-            return {tuple(f) for f in d["det"]}, d["gates"], d["patterns"], d.get("aborted", 0)
+            return GroupResult({tuple(f) for f in d["det"]}, d["gates"], d["patterns"], d.get("aborted", 0))
         except (ValueError, KeyError):
             os.remove(res)  # empty or cut short by a machine crash: run the group again
     t0 = time.time()
@@ -347,7 +397,7 @@ def run_group(job):
     pats = read_patterns(sub_path + ".test", len(si))
     fs = FaultSim(si, so, sg)
     fs.good(pats, [i for i in si if i in free])
-    det = set()
+    det: set[Fault] = set()
     for f in faults:
         if len(f) == 2:
             if fs.detects(f[0], f[1]):
@@ -360,12 +410,13 @@ def run_group(job):
         f.flush()
         os.fsync(f.fileno())  # the data must be on disk before the rename, or a crash can leave an empty file
     os.replace(res + ".tmp", res)
-    return det, len(sg), len(pats), aborted
+    return GroupResult(det, len(sg), len(pats), aborted)
 
 
-def cone_of_outputs(gates, outs):
+def cone_of_outputs(gates: Gates, outs: Iterable[Net]) -> set[Net]:
     """Gate names in the transitive fan-in of the nets outs (the logic an output group needs)."""
-    seen, stack = set(), list(outs)
+    seen: set[Net] = set()
+    stack = list(outs)
     while stack:
         n = stack.pop()
         if n in seen or n not in gates:
@@ -375,7 +426,7 @@ def cone_of_outputs(gates, outs):
     return seen
 
 
-def main():
+def main() -> None:
     """Run one die; see the module docstring for the steps. Prints one JSON line."""
     ap = argparse.ArgumentParser()
     ap.add_argument("bench")
@@ -410,7 +461,7 @@ def main():
     ap.add_argument("--workdir", default="work_scale")
     a = ap.parse_args()
     os.makedirs(a.workdir, exist_ok=True)
-    T = {}  # wall time per step
+    T: dict[str, float] = {}  # wall time per step
     # 1. netlist, partition and die
     t0 = time.time()
     inputs, outputs, gates = parse_bench(a.bench)
@@ -429,23 +480,23 @@ def main():
     else:
         ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, D.pis, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
     # 2b. which outbound nets to observe (rules 2, 1, 3 below; or the older --obs-frac)
-    outs = D.cut_out
-    chain = frozenset()
+    outs: list[Net] = D.cut_out
+    chain: frozenset[Net] = frozenset()
     if a.ff_chain:
         base = a.part.split(":", 1)[1].rsplit(".die", 1)[0]
         ffq = {l.split()[1] for l in open(base + ".iodie") if l.startswith("I ")}
         ffq -= {l.strip() for l in open(base + ".macroin")}  # SRAM read data is not a scan cell
         chain = frozenset(x for x in D.cut_out if x in ffq)
         outs = [x for x in outs if x not in chain]
-    budget = None
+    budget: dict[str, float] | None = None
     if a.obs_select == "structural":
         outs = D.select_observed(a.select_cap, chain)
         if a.tap_budget:
             outs, nd, lost, nobs = D.budget_drop(outs, chain, a.tap_budget)
             budget = dict(frac=a.tap_budget, taps_dropped=nd, private_nodes_lost=lost, observed_nodes=nobs)
     elif a.obs_frac < 1.0:
-        sizes = {s: len(D.fanin_cone(s, a.cone_cap) or ()) for s in outs}
-        outs = sorted(outs, key=lambda s: -sizes[s])[: round(a.obs_frac * len(outs))]
+        fanin_size = {s: len(D.fanin_cone(s, a.cone_cap) or ()) for s in outs}
+        outs = sorted(outs, key=lambda s: -fanin_size[s])[: round(a.obs_frac * len(outs))]
     # 2c. observation: each observed net is XORed into an existing scan output or a new tap cell
     if a.full_wrapper:
         obs = {s: f"__wc{k}" for k, s in enumerate(outs)}
@@ -466,7 +517,7 @@ def main():
     branch_pins = [(g, k) for g in D.gates for k, i in enumerate(gg[g][1]) if fanout[i] > 1]
     total = 2 * len(stems) + 2 * len(branch_pins)
     n = min(a.faults, total)
-    sample = []
+    sample: list[Fault] = []
     for x in rng.sample(range(total), n):
         if x < 2 * len(stems):
             sample.append((stems[x // 2], x % 2))
@@ -480,10 +531,11 @@ def main():
     with open(os.path.join(a.workdir, "sample.json"), "w") as f:
         json.dump(sample, f)
     # 4. output groups and their sub-netlists
-    in_group = set()  # sampled faults that sit in at least one group (others reach no output)
+    in_group: set[Fault] = set()  # sampled faults that sit in at least one group (others reach no output)
     # neighbouring outputs share logic: contiguous groups overlap far less than shuffled ones
     o = list(oo)
-    jobs, size = [], math.ceil(len(o) / a.groups)
+    sized_jobs: list[tuple[int, GroupJob]] = []  # (gates in the group's cone, job)
+    size = math.ceil(len(o) / a.groups)
     for gi in range(a.groups):
         grp = o[gi * size:(gi + 1) * size]
         if not grp:
@@ -501,14 +553,16 @@ def main():
         inset = set(sub_in)
         mine = [f for f in sample if f[0] in cg or f[0] in inset]
         in_group.update(mine)
-        jobs.append((len(cg), (gi, sp, free & inset, mine, a.conflict_limit, a.sample_atpg)))
+        sized_jobs.append((len(cg), GroupJob(gi, sp, free & inset, mine, a.conflict_limit, a.sample_atpg)))
     del gg
     # largest groups first, so that no big group starts last and runs alone at the end
-    jobs = [j for _, j in sorted(jobs, key=lambda x: -x[0])]
+    jobs = [j for _, j in sorted(sized_jobs, key=lambda x: -x[0])]
     T["split"] = time.time() - t0
     # 5. ATPG and grading per group; a fault counts as detected if any group's patterns detect it
     t0 = time.time()
-    detected, sizes, npat, nab = set(), [], 0, 0
+    detected: set[Fault] = set()
+    sizes: list[int] = []
+    npat = nab = 0
     # Fresh worker processes: forked ones slowly copy the parent's whole die as Python's garbage
     # collector touches it, which multiplies memory by the number of jobs.
     with multiprocessing.get_context("spawn").Pool(a.jobs) as pool:

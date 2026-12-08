@@ -33,17 +33,27 @@ import argparse, collections, json, math, os, random, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prebond_exp import parse_bench, cluster_partition, run_quaigh  # noqa: E402
+from nltypes import DieId, Gates, Net, Partition  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
+
+if TYPE_CHECKING:
+    from scale import SparseDie
+
+BitCone = int
+"""Die gates as a bitset: bit k set for the gate at topological position k (Die.bit)."""
+Cell = str
+"""A scan cell (existing die input or output) or a new wrapper cell, named __wc<k>."""
 
 
-def read_partition(path, gates, inputs):
+def read_partition(path: str, gates: Gates, inputs: list[Net]) -> Partition:
     """KaHyPar/hMetis style: one die id per line, in the order of `gates`. Returns net -> die id.
     Chip inputs take the die of their first user. If <path>.iodie exists (written by def2bench.py),
     its "I <net> <die>" lines place pseudo inputs (flip-flop Q, SRAM read data) on their cell's die, and
     its output lines go to die["__outdie__"], the die of each pseudo output's flip-flop."""
     ids = [int(x) for x in open(path).read().split()]
     order = list(gates)
-    die = dict(zip(order, ids))
-    first = {}
+    die: Partition = dict(zip(order, ids))
+    first: dict[Net, DieId] = {}
     for g in order:
         for i in gates[g][1]:
             if i not in gates and i not in first:
@@ -53,7 +63,7 @@ def read_partition(path, gates, inputs):
     iod = re.sub(r"\.die$", ".iodie", path)
     if iod != path and os.path.exists(iod):
         # flip-flop pseudo inputs and outputs live on the die of their flip-flop
-        outdie = {}
+        outdie: dict[Net, DieId] = {}
         for line in open(iod):
             k, n, d = line.split()
             if k == "I":
@@ -64,14 +74,14 @@ def read_partition(path, gates, inputs):
     return die
 
 
-def write_hgr(path, inputs, gates):
+def write_hgr(path: str, inputs: list[Net], gates: Gates) -> None:
     """Hypergraph: one hyperedge per net (driver + sinks), vertices = gates."""
     idx = {g: k + 1 for k, g in enumerate(gates)}
-    sinks = collections.defaultdict(list)
+    sinks: dict[Net, list[int]] = collections.defaultdict(list)
     for g, (_, ins) in gates.items():
         for i in ins:
             sinks[i].append(idx[g])
-    edges = []
+    edges: list[list[int]] = []
     for net, s in sinks.items():
         pins = set(s)
         if net in idx:
@@ -88,17 +98,17 @@ class Die:
     """One die with per-gate bitset cones (small netlists only; scale.SparseDie is the large-scale
     version and shares the meaning of pis, pos, cut_in and cut_out)."""
 
-    def __init__(self, inputs, outputs, gates, die, d):
-        self.gates = {g: v for g, v in gates.items() if die[g] == d}
+    def __init__(self, inputs: list[Net], outputs: list[Net], gates: Gates, die: Partition, d: DieId):
+        self.gates: Gates = {g: v for g, v in gates.items() if die[g] == d}
         self.pis = [i for i in inputs if die[i] == d]
         self.pos = [o for o in outputs if die.get(o) == d]
         self.cut_in = sorted({i for g in self.gates for i in self.gates[g][1] if die.get(i) != d})
-        off = set()
+        off: set[Net] = set()  # this die's nets read on the other die
         for g, (_, ins) in gates.items():
             if die[g] != d:
                 off.update(i for i in ins if die.get(i) == d)
         po_set = set(outputs)
-        outdie = die.get("__outdie__", {})
+        outdie: dict[Net, DieId] = die.get("__outdie__", {})
         # a pseudo output belongs to the die of its flip-flop, not of its driver
         # (a flip-flop whose D is driven from the other die is skipped: pre-bond it would only
         # capture its own injector's value)
@@ -112,21 +122,23 @@ class Die:
         self.cut_out = sorted({n for n in off if (n in self.gates or n in pis_set) and n not in po_set} | cross_po)
         # gate index for bitsets
         self.order = self._topo()
-        self.bit = {g: 1 << k for k, g in enumerate(self.order)}
-        self.fanout = collections.defaultdict(list)
+        self.bit: dict[Net, BitCone] = {g: 1 << k for k, g in enumerate(self.order)}
+        self.fanout: dict[Net, list[Net]] = collections.defaultdict(list)  # net -> die gates reading it
         for g in self.order:
             for i in self.gates[g][1]:
                 self.fanout[i].append(g)
 
-    def _topo(self):
-        indeg, users = {}, collections.defaultdict(list)
+    def _topo(self) -> list[Net]:
+        """Kahn's algorithm over this die's gates."""
+        indeg: dict[Net, int] = {}
+        users: dict[Net, list[Net]] = collections.defaultdict(list)
         for g, (_, ins) in self.gates.items():
             deps = [i for i in ins if i in self.gates]
             indeg[g] = len(deps)
             for i in deps:
                 users[i].append(g)
         q = collections.deque(g for g, n in indeg.items() if n == 0)
-        out = []
+        out: list[Net] = []
         while q:
             g = q.popleft()
             out.append(g)
@@ -137,15 +149,15 @@ class Die:
         assert len(out) == len(self.gates), "combinational loop"
         return out
 
-    def fanout_cones(self, sources):
+    def fanout_cones(self, sources: list[Net]) -> dict[Net, BitCone]:
         """Bitset of die gates reachable from each source net."""
-        memo = {}
+        memo: dict[Net, BitCone] = {}
         for g in reversed(self.order):
             c = self.bit[g]
             for u in self.fanout[g]:
                 c |= memo[u]
             memo[g] = c
-        res = {}
+        res: dict[Net, BitCone] = {}
         for s in sources:
             c = 0
             for u in self.fanout[s]:
@@ -153,9 +165,9 @@ class Die:
             res[s] = c
         return res
 
-    def fanin_cones(self, sinks):
+    def fanin_cones(self, sinks: list[Net]) -> dict[Net, BitCone]:
         """Bitset of die gates in the transitive fan-in of each sink net."""
-        memo = {}
+        memo: dict[Net, BitCone] = {}
         for g in self.order:
             c = self.bit[g]
             for i in self.gates[g][1]:
@@ -165,19 +177,20 @@ class Die:
         return {s: memo.get(s, 0) for s in sinks}
 
 
-def assign(signals, cones, cells, cell_cones, method, q, p, rng):
+def assign(signals: list[Net], cones: dict[Net, BitCone], cells: list[Cell], cell_cones: dict[Cell, BitCone],
+           method: str, q: int, p: float, rng: random.Random) -> tuple[dict[Net, Cell], int, int]:
     """Return (assignment signal->cell, number of new cells, reused existing cells)."""
     cells = list(cells)
     rng.shuffle(cells)
     eligible = cells[: int(round(p * len(cells)))] if method in ("wcm", "ovl") else cells
     bins = {c: cell_cones[c] for c in eligible}
-    members = collections.defaultdict(list)
+    members: dict[Cell, list[Net]] = collections.defaultdict(list)
     # conflict weight: number of existing cells incompatible with the signal
     weight = {s: sum(1 for c in eligible if cones[s] & cell_cones[c]) for s in signals}
     conflicts = {c: sum(1 for s in signals if cones[s] & cell_cones[c]) for c in eligible}
-    used_once = set()
+    used_once: set[Cell] = set()
     new = 0
-    out = {}
+    out: dict[Net, Cell] = {}
     for s in sorted(signals, key=lambda s: -weight[s]):
         cs = cones[s]
         cand = []
@@ -207,15 +220,16 @@ def assign(signals, cones, cells, cell_cones, method, q, p, rng):
     return out, new, reused
 
 
-def build_netlist(D, ctl, obs):
+def build_netlist(D: "Die | SparseDie", ctl: dict[Net, Cell], obs: dict[Net, Cell]) -> tuple[str, int]:
     """Pre-bond netlist text of die D, and the number of faults the added XOR/BUFF gates carry.
     ctl: inbound signal -> PPI name or new cell; obs: outbound signal -> PPO name or new cell.
     Control: an inbound net is renamed to its cell (existing scan input, or new input __ci<k>).
     Observation: nets on a new cell are XORed (or buffered, if alone) into a new output __co<k>; nets
     on an existing scan output o are XORed with o into __x_<o>, which replaces o as the output.
     Inbound nets missing from ctl keep their name; the caller declares them as free inputs."""
-    lines, ins, outs = [], list(D.pis), list(D.pos)
-    rename = {}
+    lines: list[str] = []
+    ins, outs = list(D.pis), list(D.pos)
+    rename: dict[Net, Net] = {}
     for s, c in ctl.items():
         if c.startswith("__wc"):
             name = "__ci" + c[4:]
@@ -230,10 +244,10 @@ def build_netlist(D, ctl, obs):
             lines.append(f"{g} = {typ.lower()}")
         else:
             lines.append(f"{g} = {typ}({', '.join(rename.get(i, i) for i in a)})")
-    groups = collections.defaultdict(list)
+    groups: dict[Cell, list[Net]] = collections.defaultdict(list)  # cell -> nets it observes
     for s, c in obs.items():
         groups[c].append(s)
-    po_replace = {}
+    po_replace: dict[Net, Net] = {}
     xor_faults = 0
     for c, sig in groups.items():
         if c.startswith("__wc"):
@@ -285,7 +299,7 @@ def main():
     tcone = time.time() - t0
     name = os.path.basename(a.bench).split(".")[0]
     os.makedirs(a.workdir, exist_ok=True)
-    base = None
+    base: int | None = None
     for m in a.methods.split(","):
         t0 = time.time()
         if re.fullmatch(r"wcm\d+", m):
