@@ -15,6 +15,8 @@ import heapq
 
 
 def _eval(typ, ins):
+    """Evaluate one gate on bit-parallel three-valued inputs: ins is a list of (one, zero) masks.
+    Returns the output's (one, zero). Inverting gates swap the two masks."""
     if typ in ("AND", "NAND"):
         o, z = -1, 0
         for a1, a0 in ins:
@@ -41,7 +43,13 @@ def _eval(typ, ins):
 
 
 class FaultSim:
+    """Fault simulator for one netlist (inputs, outputs, gates as returned by parse_bench).
+    Call good() (or good_vals()) first to simulate the fault-free circuit on a pattern set; then
+    detects() and detects_branch() return, per fault, the mask of patterns that detect it. Each fault
+    is simulated event-driven: only gates whose value changes are re-evaluated, in topological order."""
+
     def __init__(self, inputs, outputs, gates):
+        # topological order and fan-out lists, used by the event-driven fault propagation
         self.inputs, self.outputs, self.gates = inputs, outputs, gates
         self.consts = {g for g, (t, _) in gates.items() if t in ("VDD", "GND")}
         users = collections.defaultdict(list)
@@ -68,7 +76,8 @@ class FaultSim:
         self.outset = set(outputs)
 
     def good(self, patterns, x_inputs):
-        """patterns: list of dicts or list of bit-strings in `self.inputs` order."""
+        """Fault-free simulation. patterns: list of dicts or list of bit-strings in `self.inputs` order.
+        Inputs in x_inputs are X in every pattern. Stores and returns net -> (one, zero)."""
         P = len(patterns)
         full = (1 << P) - 1
         val = {}
@@ -257,6 +266,8 @@ class FaultSim:
 
 
 def read_patterns(path, n_inputs):
+    """Read a Quaigh test file: one pattern per line as '<index>: <bits>', '*' lines are comments.
+    Returns bit-strings in the netlist's input order."""
     pats = []
     for line in open(path):
         line = line.strip()

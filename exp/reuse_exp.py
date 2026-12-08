@@ -36,7 +36,10 @@ from prebond_exp import parse_bench, cluster_partition, run_quaigh  # noqa: E402
 
 
 def read_partition(path, gates, inputs):
-    """KaHyPar/hMetis style: one die id per line, in the order of `gates`."""
+    """KaHyPar/hMetis style: one die id per line, in the order of `gates`. Returns net -> die id.
+    Chip inputs take the die of their first user. If <path>.iodie exists (written by def2bench.py),
+    its "I <net> <die>" lines place pseudo inputs (flip-flop Q, SRAM read data) on their cell's die, and
+    its output lines go to die["__outdie__"], the die of each pseudo output's flip-flop."""
     ids = [int(x) for x in open(path).read().split()]
     order = list(gates)
     die = dict(zip(order, ids))
@@ -82,6 +85,9 @@ def write_hgr(path, inputs, gates):
 
 
 class Die:
+    """One die with per-gate bitset cones (small netlists only; scale.SparseDie is the large-scale
+    version and shares the meaning of pis, pos, cut_in and cut_out)."""
+
     def __init__(self, inputs, outputs, gates, die, d):
         self.gates = {g: v for g, v in gates.items() if die[g] == d}
         self.pis = [i for i in inputs if die[i] == d]
@@ -202,7 +208,12 @@ def assign(signals, cones, cells, cell_cones, method, q, p, rng):
 
 
 def build_netlist(D, ctl, obs):
-    """ctl: inbound signal -> PPI name or new cell; obs: outbound signal -> PPO name or new cell."""
+    """Pre-bond netlist text of die D, and the number of faults the added XOR/BUFF gates carry.
+    ctl: inbound signal -> PPI name or new cell; obs: outbound signal -> PPO name or new cell.
+    Control: an inbound net is renamed to its cell (existing scan input, or new input __ci<k>).
+    Observation: nets on a new cell are XORed (or buffered, if alone) into a new output __co<k>; nets
+    on an existing scan output o are XORed with o into __x_<o>, which replaces o as the output.
+    Inbound nets missing from ctl keep their name; the caller declares them as free inputs."""
     lines, ins, outs = [], list(D.pis), list(D.pos)
     rename = {}
     for s, c in ctl.items():

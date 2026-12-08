@@ -26,6 +26,8 @@ GATE_RE = re.compile(r"^\s*(\S+)\s*=\s*(\w+)\s*\((.*)\)\s*$")
 
 
 def parse_bench(path):
+    """Read an ISCAS .bench netlist. Returns (inputs, outputs, gates) where gates maps each gate's
+    output net to (TYPE, [input nets]); constants are ("VDD", []) or ("GND", [])."""
     inputs, outputs, gates = [], [], {}
     for line in open(path):
         line = line.split("#", 1)[0].strip()
