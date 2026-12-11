@@ -2,6 +2,9 @@
 """Convert an Open3DBench logic-on-logic placement (DEF, NanGate45) into a full-scan .bench
 netlist plus a die assignment, for the pre-bond experiments.
 
+The DEF, its LEFs and the Liberty file are read by OpenROAD (odb's LEF/DEF reader, OpenSTA's Liberty
+reader) through def_dump.tcl, which writes a plain tab-separated dump; this script reads only that dump.
+
 - Top-die cell masters carry the suffix `_upper`, bottom-die ones `_bottom`.
 - Cross-die nets are split into `<n>_BOT` and `<n>_TOP` halves joined by a hybrid-bond
   terminal cell (HBT_BOTIN_k / HBT_TOPIN_k, pins BOT and TOP); the halves are merged back.
@@ -13,51 +16,124 @@ netlist plus a die assignment, for the pre-bond experiments.
 - Tie cells (LOGIC0/LOGIC1) become constant gates.
 - SRAM macros (fakeram*) are cut like flip-flops: rd_out* pins become pseudo inputs, other
   pins except clk pseudo outputs.
-- Nets connected to top-level PINs become primary inputs or outputs.
+- Nets connected to top-level PINs become primary inputs or outputs, by the DEF pin direction.
+- Repair: where a pin's `+ NET` in the PINS section names a different net than the NETS section connects
+  the pin to (`( PIN x )`), odb keeps the PINS net and drops the NETS connection. This script follows
+  NETS instead, as a cell drives that net (19 pins over the 12 Open3DBench designs), and warns.
 
 Outputs: <out>.bench, <out>.die (one die id per gate line, in bench order: 0 bottom, 1 top) and
 <out>.iodie (die of each flip-flop pseudo input "I" and pseudo output "O"), <out>.macroin (pseudo inputs that are SRAM read data), <out>.xy and <out>.ioxy
 (cell placement, for re-splitting with resplit.py).
+
+usage: def2bench.py <def> <liberty> <out> [--plat DIR] [--openroad BIN] [--dump FILE]
+  --plat      nangate45_3D platform dir with the LEFs (default $PLAT, else ~/Open3DBench/.../nangate45_3D)
+  --dump      reuse an existing dump instead of running OpenROAD
 """
-import argparse, collections, re, sys
+import argparse, collections, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def parse_liberty(path):
-    """{cell: {"outputs": {pin: function}, "seq": bool, "clock_pins": set}}"""
-    text = open(path).read()
+def run_dump(def_file, liberty, plat, openroad, out):
+    """Run def_dump.tcl in OpenROAD to write the dump file `out`; its log goes to <out>.log.
+    The inputs reach the Tcl script through environment variables (PLAT, DEF, LIB, OUT)."""
+    env = dict(os.environ, PLAT=plat, DEF=os.path.abspath(def_file), LIB=os.path.abspath(liberty), OUT=out)
+    with open(out + ".log", "w") as log:
+        r = subprocess.run([openroad, "-no_init", "-no_splash", "-exit", os.path.join(HERE, "def_dump.tcl")],
+                           env=env, stdout=log, stderr=subprocess.STDOUT)
+    if r.returncode:
+        sys.exit(f"openroad failed ({r.returncode}), see {out}.log")
+
+
+def read_dump(path):
+    """Parse the tab-separated dump written by def_dump.tcl (record format in its header).
+    Liberty ports are folded into one entry per cell: which outputs it has and their functions,
+    whether it holds state (flip-flop or latch) and which pins are clocks. Exits if the end marker is missing.
+    -> lib {cell: {"outputs": {pin: function or None}, "seq": bool, "clock_pins": set}},
+    comps [(inst, master, (x, y) or None)], nets [(net, [(inst, pin)], [(pin, direction)])]"""
+    lib, comps, nets = {}, [], []
+    ports = None
+    done = False
+    for line in open(path):
+        f = line.rstrip("\n").split("\t")
+        k = f[0]
+        if k == "T":
+            nets[-1][1].append((f[1], f[2]))
+        elif k == "C":
+            comps.append((f[1], f[2], (int(f[3]), int(f[4])) if f[3] else None))
+        elif k == "N":
+            nets.append((f[1], [], []))
+        elif k == "B":
+            nets[-1][2].append((f[1], f[2]))
+        elif k == "L":
+            ports = lib[f[1]] = []
+        elif k == "P":
+            ports.append((f[1], f[2], f[3] == "1", f[4]))
+        elif k == "E":
+            done = True
+    if not done:
+        sys.exit(f"{path}: truncated dump (no end marker)")
     cells = {}
-    for m in re.finditer(r'\n\s*cell\s*\(\s*"?([\w]+)"?\s*\)\s*\{', text):
-        name, start = m.group(1), m.end()
-        depth, i = 1, start
-        while depth:
-            c = text[i]
-            depth += (c == "{") - (c == "}")
-            i += 1
-        body = text[start:i]
-        seq = bool(re.search(r"\n\s*(ff|latch)\s*\(", body))
-        outs, clocks = {}, set()
-        for pm in re.finditer(r'\n\s*pin\s*\(\s*"?(\w+)"?\s*\)\s*\{', body):
-            pname, ps = pm.group(1), pm.end()
-            d, j = 1, ps
-            while d:
-                d += (body[j] == "{") - (body[j] == "}")
-                j += 1
-            pbody = body[ps:j]
-            direction = re.search(r"direction\s*:\s*(\w+)", pbody)
-            func = re.search(r'\bfunction\s*:\s*"([^"]*)"', pbody)
-            if re.search(r"clock\s*:\s*true", pbody):
-                clocks.add(pname)
-            if direction and direction.group(1) == "output":
-                outs[pname] = func.group(1) if func else None
-        cells[name] = {"outputs": outs, "seq": seq, "clock_pins": clocks}
-    return cells
+    for name, ps in lib.items():
+        internal = {p for p, d, _, _ in ps if d == "internal"}
+        outs = {p: (fn or None) for p, d, _, fn in ps if d in ("output", "tristate")}
+        # state: an output is a function of the ff/latch state (IQ, IQN). Clock gates (statetable, output
+        # GCK with no function) are not state.
+        seq = any(set(re.findall(r"[A-Za-z_]\w*", fn or "")) & internal for fn in outs.values())
+        cells[name] = {"outputs": outs, "seq": seq, "clock_pins": {p for p, _, c, _ in ps if c}}
+    return cells, comps, nets
+
+
+PIN_REF = re.compile(r"\(\s*PIN\s+(\S+)\s*\)")
+
+
+def def_pin_nets(def_file):
+    """Top-level pin -> net, from the `( PIN x )` references in the NETS section of the DEF (not
+    SPECIALNETS). Only this narrow piece of the DEF is read here; everything else comes from odb."""
+    pin_net, net, in_nets = {}, None, False
+    for line in open(def_file):
+        t = line.lstrip()
+        if not in_nets:
+            in_nets = t.startswith("NETS ")
+            continue
+        if t.startswith("END NETS"):
+            break
+        if t.startswith("- "):
+            net = t.split()[1]
+        for pin in PIN_REF.findall(t):
+            pin_net[pin] = net
+    return pin_net
+
+
+def repair_pins(nets, pin_net):
+    """Move each top-level pin that odb put on a different net than the NETS section to the NETS net
+    (see the module docstring). `nets` is read_dump's list, changed in place; returns the moved pins."""
+    where = {}  # pin -> (index in nets, direction)
+    for k, (_, _, bterms) in enumerate(nets):
+        for pin, d in bterms:
+            where[pin] = (k, d)
+    index = {name: k for k, (name, _, _) in enumerate(nets)}
+    moved = []
+    for pin, (k, d) in where.items():
+        want = pin_net.get(pin)
+        if want is None or want == nets[k][0] or want not in index:
+            continue
+        nets[k][2].remove((pin, d))
+        nets[index[want]][2].append((pin, d))
+        moved.append((pin, nets[k][0], want))
+    return moved
 
 
 TOK = re.compile(r"\s*([A-Za-z_]\w*|[!&|^()*+']|\d)")
 
 
 class Expr:
-    """Recursive-descent parser for liberty functions -> bench gates."""
+    """Recursive-descent parser for one Liberty `function` string; builds bench gates as it parses.
+
+    Grammar, lowest precedence first:  or := xor ('|' | '+') xor ...;  xor := and '^' and ...;
+    and := not ('&' | '*' | juxtaposition) not ...;  not := '!' not | atom "'"*;  atom := '(' or ')' | 0 | 1 | pin.
+    `pins` maps each cell pin name to the bench net connected to it; `emit(type, inputs)` creates a
+    gate and returns its net name. Each rule returns the net carrying its value."""
 
     def __init__(self, s, pins, emit):
         self.toks = [t for t in TOK.findall(s)]
@@ -65,19 +141,23 @@ class Expr:
         self.pins, self.emit = pins, emit
 
     def peek(self):
+        """Next token without consuming it; None at the end."""
         return self.toks[self.k] if self.k < len(self.toks) else None
 
     def take(self):
+        """Consume and return the next token."""
         t = self.toks[self.k]
         self.k += 1
         return t
 
     def parse(self):
+        """Parse the whole function; returns the net of its value."""
         v = self.or_()
         assert self.peek() is None, f"trailing tokens {self.toks[self.k:]}"
         return v
 
     def or_(self):
+        """OR of xor terms: one n-input OR gate."""
         terms = [self.xor_()]
         while self.peek() in ("|", "+"):
             self.take()
@@ -85,6 +165,7 @@ class Expr:
         return terms[0] if len(terms) == 1 else self.emit("OR", terms)
 
     def xor_(self):
+        """XOR of and terms: a chain of 2-input XOR gates."""
         terms = [self.and_()]
         while self.peek() == "^":
             self.take()
@@ -95,6 +176,7 @@ class Expr:
         return v
 
     def and_(self):
+        """AND of not terms: one n-input AND gate. Liberty also allows AND by juxtaposition ("A B")."""
         terms = [self.not_()]
         while self.peek() in ("&", "*") or (self.peek() not in (None, ")", "|", "+", "^")):
             if self.peek() in ("&", "*"):
@@ -103,6 +185,7 @@ class Expr:
         return terms[0] if len(terms) == 1 else self.emit("AND", terms)
 
     def not_(self):
+        """Prefix NOT (!A) or postfix NOT (A'), possibly repeated."""
         if self.peek() == "!":
             self.take()
             return self.emit("NOT", [self.not_()])
@@ -113,6 +196,7 @@ class Expr:
         return v
 
     def atom(self):
+        """Parenthesised expression, constant 0/1 (a tie gate) or a pin (its net)."""
         t = self.take()
         if t == "(":
             v = self.or_()
@@ -124,33 +208,45 @@ class Expr:
 
 
 def main():
+    """Convert one DEF. Steps: dump through OpenROAD, merge the halves of each cross-die net, find the
+    driver of every net, classify top-level pins, turn each cell into bench gates or scan cuts, then
+    write the bench and its side files."""
     ap = argparse.ArgumentParser()
     ap.add_argument("def_file")
     ap.add_argument("liberty")
     ap.add_argument("out")
+    ap.add_argument("--plat", default=os.environ.get(
+        "PLAT", os.path.expanduser("~/Open3DBench/OpenROAD-3D/flow/platforms/nangate45_3D")))
+    ap.add_argument("--openroad", default="openroad")
+    ap.add_argument("--dump", help="read this dump instead of running OpenROAD")
     a = ap.parse_args()
-    lib = parse_liberty(a.liberty)
-    text = open(a.def_file).read()
-    comps = {}
-    sec = text[text.index("\nCOMPONENTS"):text.index("\nEND COMPONENTS")]
-    xy = {}
-    for m in re.finditer(r"-\s+(\S+)\s+(\S+)(?:\s+\+\s+(?:PLACED|FIXED)\s+\(\s*(-?\d+)\s+(-?\d+)\s*\))?", sec):
-        inst, master = m.group(1), m.group(2)
-        if m.group(3) is not None:
-            xy[inst] = (int(m.group(3)), int(m.group(4)))
+    dump = a.dump
+    if dump is None:
+        dump = a.out + ".dump"
+        run_dump(a.def_file, a.liberty, a.plat, a.openroad, dump)
+    lib, comp_list, nets = read_dump(dump)
+    moved = repair_pins(nets, def_pin_nets(a.def_file))
+    if moved:
+        print(f"warning: {len(moved)} pin(s) on a different net in PINS than in NETS, NETS followed: "
+              + " ".join(f"{p} ({old}->{new})" for p, old, new in moved[:10]), file=sys.stderr)
+    # components: library cell without its die suffix, die (0 bottom, 1 top), placement; note the HBT cells
+    comps, xy, hbt_inst = {}, {}, set()
+    for inst, master, at in comp_list:
+        if at is not None:
+            xy[inst] = at
         die = 1 if master.endswith("_upper") else 0
         base = re.sub(r"_(upper|bottom)$", "", master)
         comps[inst] = (base, die)
+        if base.startswith("HBT_"):
+            hbt_inst.add(inst)
     pins_of = collections.defaultdict(dict)  # inst -> {pin: net}
-    pi_nets, po_nets = set(), set()
+    pin_dir = {}  # net on a top-level pin -> set of DEF pin directions
+    po_nets = set()
     hbt = collections.defaultdict(dict)  # HBT instance -> {"BOT": net, "TOP": net}
-    raw = []
-    nsec = text[text.index("\nNETS"):text.index("\nEND NETS")]
-    for m in re.finditer(r"\n-\s+(\S+)(.*?);", nsec, re.S):
-        net, body = m.group(1), m.group(2)
-        raw.append((net, body))
-        for inst, pin in re.findall(r"\(\s*(\S+)\s+(\S+)\s*\)", body):
-            if inst.startswith("HBT_"):
+    # merge cross-die nets: each HBT cell joins a <n>_BOT and a <n>_TOP net; both become <n>
+    for net, terms, bterms in nets:
+        for inst, pin in terms:
+            if inst in hbt_inst:
                 hbt[inst][pin] = net
     alias = {}  # TOP half -> merged name (the BOT half's name without suffix)
     for inst, ends in hbt.items():
@@ -160,15 +256,15 @@ def main():
             if n:
                 alias[n] = merged
     n_cross = len(hbt)
-    for net, body in raw:
+    # connectivity on the merged nets (HBT pins dropped) and the DEF direction of top-level pins
+    for net, terms, bterms in nets:
         net = alias.get(net, net)
-        for inst, pin in re.findall(r"\(\s*(\S+)\s+(\S+)\s*\)", body):
-            if inst == "PIN" or inst.startswith("HBT_"):
+        for inst, pin in terms:
+            if inst in hbt_inst:
                 continue
             pins_of[inst][pin] = net
-        if "( PIN " in body:
-            # direction decided below: driven by a cell -> output, else input
-            pi_nets.add(net)
+        if bterms:
+            pin_dir.setdefault(net, set()).update(d for _, d in bterms)
     # find net drivers
     driver = {}
     for inst, (base, die) in comps.items():
@@ -187,13 +283,21 @@ def main():
     macro_in = []  # pseudo inputs from SRAM read data: not scan flip-flops, so no scan chain observes them
     iodie = {}  # pseudo input/output net -> die of the flip-flop it belongs to
     gxy, ioxy = {}, {}  # coordinates of the cell behind each gate / pseudo input-output
-    counter = [0]
-    for net in sorted(pi_nets):
-        if net in driver:
-            po_nets.add(net)
-        else:
+    counter = [0]  # running number for generated gate names (_g<k>_) and unnamed state bits (_q<k>_)
+    # top-level pins -> primary inputs / outputs
+    for net in sorted(pin_dir):
+        d = pin_dir[net]
+        if "INPUT" in d:
             inputs.append(net)
+        if "OUTPUT" in d:
+            po_nets.add(net)
+        if not d & {"INPUT", "OUTPUT"}:  # INOUT or FEEDTHRU: by whether a cell drives it
+            (po_nets.add(net) if net in driver else inputs.append(net))
+    floating = sorted(n for n in po_nets if n not in driver)
+    if floating:  # e.g. a DEF whose PINS section puts the pin on a net that NETS does not connect to it
+        print(f"warning: {len(floating)} output pin net(s) with no driver: {' '.join(floating[:10])}", file=sys.stderr)
     skipped = collections.Counter()
+    # one pass over the cells: SRAM macros and flip-flops become scan cuts, combinational cells bench gates
     for inst, (base, die) in comps.items():
         pins = pins_of[inst]
         if base.startswith("fakeram"):
@@ -235,9 +339,11 @@ def main():
                     ioxy[("I", net)] = at
             continue
 
+        # combinational cell: one gate tree per output pin, ending in a BUFF named after the output net
         cxy = xy.get(inst, (0, 0))
 
         def emit(typ, ins, _die=die, _xy=cxy):
+            """Create one internal gate of this cell (named _g<k>_) on its die and placement; return its name."""
             counter[0] += 1
             name = f"_g{counter[0]}_"
             if typ.startswith("CONST"):
@@ -260,6 +366,7 @@ def main():
             gates[net] = ("BUFF", [v])
             gdie[net] = die
             gxy[net] = cxy
+    # final input/output lists, de-duplicated in first-seen order
     outputs = list(dict.fromkeys(outputs + sorted(po_nets)))
     # pseudo outputs that nothing drives (e.g. a flop D tied to an input) stay valid outputs
     seen_in = set(inputs)
@@ -267,6 +374,7 @@ def main():
     used = {i for _, ins in gates.values() for i in ins} | set(outputs)
     undriven = sorted(n for n in used if n not in gates and n not in seen_in)
     inputs += undriven  # nets with no driver (should be rare): treat as primary inputs
+    # write the bench and the side files; .die and .xy follow the bench gate order
     with open(a.out + ".bench", "w") as f:
         f.write(f"# from {a.def_file}\n")
         f.write("".join(f"INPUT({i})\n" for i in inputs))
