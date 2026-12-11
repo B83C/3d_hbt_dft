@@ -50,4 +50,4 @@ Cone = set[int]
 """Topological positions (SparseDie.idx) of the die gates in a fan-in or fan-out cone."""
 
 Witness = tuple[Net, ...]
-"""Up to two observation points a node reaches (SparseDie.select_observed)."""
+"""Up to two observation points a node reaches (SparseDie.private_counts)."""

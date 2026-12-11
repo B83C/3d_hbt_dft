@@ -10,7 +10,7 @@ from reuse_exp import read_partition
 for n in sys.argv[1:]:
     i, o, g = parse_bench(f"o3d_data/{n}.bench"); die = read_partition(f"o3d_data/{n}.die", g, i)
     for d in (0, 1):
-        D = SparseDie(i, o, g, die, d); kept = D.select_observed(50000); pis = set(D.pis)
+        D = SparseDie(i, o, g, die, d); kept = D.select_observed(); pis = set(D.pis)
         onlyff = [s for s in kept if s in pis and not any(s in D.gates[u][1] for u in D.users.get(s, ()))]
         ff = sum(s in pis for s in kept)
         print(f"{n} d{d}: outbound {len(D.cut_out)} kept {len(kept)} | kept driven by die input {ff} (no other on-die user {len(onlyff)}) | gate-driven {len(kept)-ff}", flush=True)

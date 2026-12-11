@@ -2,8 +2,16 @@
 
 `scale.py --obs-select structural` drops an outbound tap only if every gate and die input in its fan-in still
 reaches another observation point (a scan output or a kept tap). Every fault keeps a path to some observation
-point; ATPG decides whether it can use it. Selection takes under a second on ibex and aes, and a few minutes
-on the largest dies. Taps with a fan-in over 50,000 nodes are always kept (`--select-cap`).
+point; ATPG decides whether it can use it. Selection took under a second on ibex and aes, and a few minutes
+on the largest dies. Taps with a fan-in over 50,000 nodes were always kept (`--select-cap`, removed 2026-12-11).
+
+**Update 2026-12-11: one pass, same taps.** The kept set is exactly the sink-most outbound nets, those with no
+observation point (scan output or other outbound net) downstream on the die. Every node upstream of a dropped
+tap still reaches a kept tap or scan output by following outbound nets down; a sink-most tap is the only
+observation point its own net reaches, so the set is minimal and unique. `select_observed` now computes it in
+one reverse-topological pass. On all 24 dies, with and without `--ff-chain`, it returns the same list as the
+greedy (48 of 48 identical, `ceil_res/select_onepass.txt`), 1.5 s instead of 29 s on bp_quad. No fan-in cones, so
+no cap.
 
 Each die is graded on the same fault sample as its full-observation run (`fix_*`, or `obsall_*` for ibex and
 aes), so the two coverages compare fault for fault. Shared cells, q=16, conflict limit 100,000. Script
@@ -49,7 +57,7 @@ Coverage here is over all sampled faults, unused logic included, as in the `fix_
   from that Q pin, as in a mux-D scan cell, a stuck-at fault on the net is already caught by the chain test, and
   the tap could go too: jpeg d0 would keep 2,078 taps (31 %), ariane133 d0 about 1,150 (46 %). This depends on
   how the scan cell is built and is not counted in the table.
-- **The 50,000-node cap keeps no extra taps.** Rerunning the selection with a cap of 10,000,000 on ariane133,
+- **The 50,000-node cap keeps no extra taps** (cap since removed, see the update above). Rerunning the selection with a cap of 10,000,000 on ariane133,
   ariane136, jpeg, bp, bp_multi and swerv (12 dies) gives the same kept count on every die (`cap_chk.py`,
   `ceil_res/cap_all.txt`). Every kept tap is needed by some node's last path to observation.
 

@@ -151,90 +151,37 @@ class SparseDie:
             stack.extend(self.users.get(g, ()))
         return seen
 
-    def select_observed(self, cap: int, chain: frozenset[Net] = frozenset()) -> list[Net]:
-        """Drop outbound taps that no fault needs structurally. A tap is dropped only if every gate and
-        die input in its fan-in still reaches another observation point (a scan output or a kept tap),
-        so every fault keeps a path to some observation point; whether ATPG can still use it is checked
-        by grading. Each node keeps up to two reachable observation points as witnesses. Taps are tried
-        smallest fan-in first; a tap whose fan-in exceeds cap nodes is kept. Outbound nets in `chain` (scan
-        flip-flop outputs, observed by the chain test) count as observation points and are never returned."""
-        # every outbound net starts as a tap; scan outputs are fixed observation points
-        kept = set(self.pos) | set(self.cut_out)
-        pis = set(self.pis)
-        pusers: dict[Net, list[Net]] = collections.defaultdict(list)  # users of die inputs (self.users covers gate outputs too)
-        for g in self.order:
-            for i in self.gates[g][1]:
-                if i in pis:
-                    pusers[i].append(g)
-        users: Callable[[Net], Iterable[Net]] = lambda n: self.users.get(n, ()) if n in self.gates else pusers.get(n, ())
-        rank: Callable[[Net], int] = lambda n: self.idx[n] if n in self.gates else -1  # die inputs come before every gate
+    def select_observed(self, chain: frozenset[Net] = frozenset()) -> list[Net]:
+        """Rule 1: keep a tap only on the sink-most outbound nets, those with no observation point
+        downstream on this die. Observation points are scan outputs and every outbound net (a dropped
+        tap's net still reaches a kept one further down). Outbound nets in `chain` (scan flip-flop
+        outputs, observed by the chain test) count as observation points and are never returned.
 
-        def witness(n: Net, W: dict[Net, Witness]) -> Witness:
-            """Up to two distinct observation points that node n reaches (itself, if observed, first).
-            Two are enough: a node with two witnesses survives dropping either one."""
-            w = [n] if n in kept else []
-            for u in users(n):
-                for x in W[u]:
-                    if x not in w:
-                        w.append(x)
-                        if len(w) == 2:
-                            return tuple(w)
-            return tuple(w)
+        Why this is enough: every node upstream of a dropped tap s reaches s, s reaches some outbound net
+        or scan output below it, and following that chain down ends at a kept tap or a scan output. So
+        every fault keeps a path to an observation point. Why it is minimal: a sink-most tap is the only
+        observation point its own net reaches, so it cannot go. The kept set is therefore unique, and
+        one pass in reverse topological order finds it (O(gates + pins)). Whether ATPG can still use
+        the remaining paths is checked by grading.
 
-        # witnesses, outputs back to inputs (reverse topological order), then die inputs
-        W: dict[Net, Witness] = {}
+        Gives the same set as the earlier greedy with two witnesses per node (git b3824f6), which
+        dropped a tap only when every node in its fan-in reached another observation point."""
+        obs = set(self.pos) | set(self.cut_out)  # chain nets are outbound nets, so included
+        below: set[Net] = set()  # gates with an observation point strictly downstream
+
+        def reaches(n: Net) -> bool:
+            return any(u in obs or u in below for u in self.users.get(n, ()))
+
         for g in reversed(self.order):
-            W[g] = witness(g, W)
-        for i in self.pis:
-            W[i] = witness(i, W)
-
-        def cone(s: Net) -> set[Net] | None:
-            """Gates and die inputs in the fan-in of net s, or None if more than cap nodes."""
-            seen: set[Net] = set()
-            st = [s]
-            while st:
-                n = st.pop()
-                if n in seen:
-                    continue
-                seen.add(n)
-                if len(seen) > cap:
-                    return None
-                if n in self.gates:
-                    st.extend(i for i in self.gates[n][1] if i in self.gates or i in pis)
-            return seen
-
-        # try to drop taps smallest fan-in first; uncapped cones, scan outputs and chain nets stay as they are
-        cones: dict[Net, set[Net]] = {}  # droppable taps -> their fan-in, in cut_out order
-        for s in self.cut_out:
-            c = cone(s)
-            if c is not None and s not in self.pos and s not in chain:
-                cones[s] = c
-        order = sorted(cones, key=lambda s: len(cones[s]))
-        dropped = 0
-        for s in order:
-            c = sorted(cones[s], key=rank, reverse=True)
-            if not all(len(W[n]) == 2 or (len(W[n]) == 1 and W[n][0] != s) for n in c):
-                continue  # some node reaches s and nothing else
-            # tentatively drop s, recompute witnesses in its fan-in (outputs first so users are up to date)
-            kept.discard(s)
-            old = {n: W[n] for n in c}
-            ok = True
-            for n in c:
-                W[n] = witness(n, W)
-                if not W[n]:
-                    ok = False
-                    break
-            if not ok:  # some node lost its last observation point: undo
-                kept.add(s)
-                W.update(old)
-            else:
-                dropped += 1
-        return [s for s in self.cut_out if s in kept and s not in chain]
+            if reaches(g):
+                below.add(g)
+        pos = set(self.pos)
+        return [s for s in self.cut_out if s not in chain and (s in pos or not reaches(s))]
 
     def private_counts(self, kept: Iterable[Net], chain: frozenset[Net] = frozenset()) -> tuple[dict[Net, int], int]:
         """For each kept tap, the number of nodes (gates and die inputs) for which it is the only reachable
         observation point (scan outputs, kept taps and chain-observed outputs count). Also returns the number
-        of nodes that reach any observation point. Two witnesses per node, as in select_observed."""
+        of nodes that reach any observation point. Two witnesses per node: a node with two survives losing either."""
         obs = set(self.pos) | set(kept) | set(chain)
         pis = set(self.pis)
         pusers: dict[Net, list[Net]] = collections.defaultdict(list)
@@ -439,7 +386,6 @@ def main() -> None:
     ap.add_argument("--obs-select", choices=["all", "structural"], default="all",
                     help="structural: observe only the outbound signals some fault needs as its last path "
                          "to an observation point (SparseDie.select_observed); overrides --obs-frac")
-    ap.add_argument("--select-cap", type=int, default=50000, help="structural: keep taps with a larger fan-in")
     ap.add_argument("--groups", type=int, default=16)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--faults", type=int, default=100000)
@@ -490,7 +436,7 @@ def main() -> None:
         outs = [x for x in outs if x not in chain]
     budget: dict[str, float] | None = None
     if a.obs_select == "structural":
-        outs = D.select_observed(a.select_cap, chain)
+        outs = D.select_observed(chain)
         if a.tap_budget:
             outs, nd, lost, nobs = D.budget_drop(outs, chain, a.tap_budget)
             budget = dict(frac=a.tap_budget, taps_dropped=nd, private_nodes_lost=lost, observed_nodes=nobs)

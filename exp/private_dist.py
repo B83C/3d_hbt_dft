@@ -53,7 +53,7 @@ for n in sys.argv[1:]:
     for d in (0, 1):
         D = SparseDie(i, o, g, die, d)
         chain = frozenset(x for x in D.cut_out if x in ffq)
-        kept = D.select_observed(50000, chain)
+        kept = D.select_observed(chain)
         pc, nobs = private_counts(D, set(kept), chain)
         v = sorted(pc.values())
         tot = sum(v)

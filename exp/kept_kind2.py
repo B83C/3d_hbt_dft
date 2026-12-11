@@ -18,7 +18,7 @@ for n in sys.argv[1:]:
     for d in (0, 1):
         D = SparseDie(i, o, g, die, d)
         chain = frozenset(x for x in D.cut_out if x in ffq)
-        kept = D.select_observed(50000, chain)
+        kept = D.select_observed(chain)
         pis = set(D.pis)
         sram = sum(s in mac for s in kept)
         chip = sum(s in pis and s not in mac for s in kept)
