@@ -224,6 +224,71 @@ class SparseDie:
             drop.add(t)
         return Budget([t for t in kept if t not in drop], len(drop), lost, nobs)
 
+    def noderank(self, kept: list[Net], chain: frozenset[Net]) -> dict[Net, float]:
+        """NodeRank score of each kept tap (Chaudhuri, Banerjee, Chakrabarty, ATS 2020), as a baseline
+        ranking for rule 3. Every gate and die input injects one unit of error; error flows forward,
+        split over the fan-out branches in proportion to the probability that the branch's gate
+        propagates it (side inputs non-controlling, signal probabilities from a topological pass with
+        die inputs at 0.5, inputs independent). An observation point (scan output, chain net, kept tap)
+        absorbs all error reaching it; a net with no fan-out and no observation point loses it.
+        Returns the error absorbed at each kept tap."""
+        obs = set(self.pos) | set(chain) | set(kept)
+        p1: dict[Net, float] = {}  # probability that a net is 1
+
+        def prob(n: Net) -> float:
+            return p1.get(n, 0.5)  # die inputs and nets from the other die
+
+        for g in self.order:
+            t, ins = self.gates[g]
+            v = [prob(i) for i in ins]
+            if t in ("AND", "NAND"):
+                q = math.prod(v)
+            elif t in ("OR", "NOR"):
+                q = 1 - math.prod(1 - x for x in v)
+            elif t in ("XOR", "XNOR"):
+                q = 0.0
+                for x in v:
+                    q = q * (1 - x) + (1 - q) * x
+            elif t in ("NOT", "BUFF"):
+                q = v[0]
+            else:  # VDD / GND
+                q = 1.0 if t == "VDD" else 0.0
+            p1[g] = 1 - q if t in ("NAND", "NOR", "XNOR", "NOT") else q
+
+        def sens(g: Net, k: int) -> float:
+            """Probability that gate g passes a change on its input pin k."""
+            t, ins = self.gates[g]
+            others = [prob(i) for j, i in enumerate(ins) if j != k]
+            if t in ("AND", "NAND"):
+                return math.prod(others)
+            if t in ("OR", "NOR"):
+                return math.prod(1 - x for x in others)
+            return 1.0
+
+        err: dict[Net, float] = collections.defaultdict(float)
+        score: dict[Net, float] = collections.defaultdict(float)
+
+        def push(n: Net) -> None:
+            e = err[n] + 1.0
+            if n in obs:
+                score[n] += e
+                return
+            branches = [(u, k) for u in self.users.get(n, ()) for k, i in enumerate(self.gates[u][1]) if i == n]
+            w = [sens(u, k) for u, k in branches]
+            tot = sum(w)
+            if not branches:
+                return
+            if tot == 0:
+                w, tot = [1.0] * len(branches), float(len(branches))
+            for (u, _), x in zip(branches, w):
+                err[u] += e * x / tot
+
+        for i in self.pis:  # die inputs come before every gate
+            push(i)
+        for g in self.order:
+            push(g)
+        return {t: score.get(t, 0.0) for t in kept}
+
     def fanin_cone(self, sink: Net, cap: int) -> Cone | None:
         """Positions of the die gates in the fan-in of net sink, or None if more than cap gates.
         Used for observation sharing: two outbound nets may share an XOR tap only if these cones are disjoint."""
@@ -400,6 +465,10 @@ def main() -> None:
     ap.add_argument("--tap-budget", type=float, default=0.0,
                     help="structural: also drop the taps protecting the fewest private nodes, up to this fraction "
                          "of observed nodes (spends coverage slack; grading measures the real loss)")
+    ap.add_argument("--tap-drop", type=int, help="baseline: instead of --tap-budget, drop this many kept taps, "
+                    "lowest score first by --tap-rank")
+    ap.add_argument("--tap-rank", choices=["private", "noderank"], default="noderank",
+                    help="score for --tap-drop: private node count (as rule 3) or NodeRank error flow")
     ap.add_argument("--sample-atpg", action="store_true",
                     help="Quaigh targets only the sampled faults (quaigh atpg --faults-file): same coverage "
                          "estimate, much faster, but patterns_total no longer counts a complete test set")
@@ -434,10 +503,15 @@ def main() -> None:
         ffq -= {l.strip() for l in open(base + ".macroin")}  # SRAM read data is not a scan cell
         chain = frozenset(x for x in D.cut_out if x in ffq)
         outs = [x for x in outs if x not in chain]
-    budget: dict[str, float] | None = None
+    budget: dict[str, float | str] | None = None
     if a.obs_select == "structural":
         outs = D.select_observed(chain)
-        if a.tap_budget:
+        if a.tap_drop is not None:  # baseline: drop a fixed number of taps by the chosen ranking
+            sc = D.noderank(outs, chain) if a.tap_rank == "noderank" else {t: float(c) for t, c in D.private_counts(outs, chain)[0].items()}
+            drop = set(sorted(outs, key=lambda t: (sc[t], t))[: a.tap_drop])
+            outs = [t for t in outs if t not in drop]
+            budget = dict(rank=a.tap_rank, taps_dropped=len(drop))
+        elif a.tap_budget:
             outs, nd, lost, nobs = D.budget_drop(outs, chain, a.tap_budget)
             budget = dict(frac=a.tap_budget, taps_dropped=nd, private_nodes_lost=lost, observed_nodes=nobs)
     elif a.obs_frac < 1.0:
