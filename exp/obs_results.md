@@ -144,6 +144,43 @@ against the undivided design on all 24 dies (`ceil_res/tb_vs_ceiling.jsonl`; the
   of taps, same 1.25 GE.
 - Caveats: 2 % is the top of the sweep, so dies picking it may allow more; jpeg d1 still keeps 69 % of taps at 2 %.
 
+## Baselines: NodeRank ranking and full wrapper (2026-12-14)
+
+Same 24 dies, same fault samples, test coverage against the undivided design (`run_base_fs.sh`,
+`ceil_res/base_vs_ceiling.jsonl`, status `scale_res/base.status`, 96 runs, none failed).
+
+- **NodeRank** (Chaudhuri, Banerjee, Chakrabarty, ATS 2020; `scale.py --tap-drop N --tap-rank noderank`): drops
+  exactly as many kept taps as rule 3 did at F = 0.5, 1, 2 %, chosen by lowest error-flow score instead of
+  fewest private nodes. Equal tap count, so equal area.
+- **Full wrapper** (`--full-wrapper`): a dedicated control and observation cell on every cross-die signal.
+
+| Budget | Rule 3, mean / lowest | NodeRank, mean / lowest | Rule 3 minus NodeRank, range | Rule 3 better / NodeRank better / tie (±0.05) |
+|---|---|---|---|---|
+| 0.5 % | 99.46 / 99.32 | 99.42 / 99.15 | -0.21 .. +0.25 | 10 / 3 / 11 |
+| 1 % | 98.76 / 97.45 | 98.76 / 98.23 | -0.78 .. +0.36 | 10 / 4 / 10 |
+| 2 % | 97.45 / 95.50 | 97.50 / 96.34 | -1.14 .. +0.66 | 6 / 9 / 9 |
+
+| Per-die budget | Rule 3 | NodeRank |
+|---|---|---|
+| floor 97.5 %: taps kept, TG GE per signal | 28.4 %, 1.40 GE | 28.1 %, 1.40 GE |
+| floor 98 % | 35.9 %, 1.58 GE | 35.7 %, 1.57 GE |
+
+| Scheme | Mean test coverage | Lowest | Area per signal (TG) |
+|---|---|---|---|
+| Full wrapper (every signal, dedicated cells) | 99.97 % | 99.35 % (bp_be d0) | 5.3 GE with the papers' MUX, 3.05 GE with TG + XOR |
+| Rules 1 + 2 (60 % of taps, shared cells) | 99.98 % | 99.88 % | 2.14 GE |
+| Per-die budget (28 % of taps) | – | 97.56 % | 1.40 GE |
+
+- **Rule 3's ranking is no better than NodeRank's.** Mean difference 0.00-0.05 points; each wins on some dies.
+  At 2 % NodeRank has the better worst case (96.34 against 95.50, ibex d1) and 7 dies below 97.5 % against 9.
+  The per-die budget comes out the same (28.1 % against 28.4 % of taps). The private-node count is a cheap
+  structural score, not a better one; the per-die choice of F does the work, whichever ranking feeds it.
+- **Rules 1 + 2 lose nothing against a full wrapper**: 99.98 % against 99.97 % mean, at 60 % of the taps and with
+  shared cells. On 23 dies the two are within 0.1 points.
+- Caveat: on bp_be d0 the full-wrapper run misses 673 sampled stem faults on die inputs (flip-flop outputs and
+  chip inputs feeding same-die logic, not cross-die nets) that the structural runs detect. Cause not found; it
+  looks like a grading artefact of the wrapper run, and it is the only die where the wrapper scores below 99.9 %.
+
 ## Cost
 
 Per cross-die signal, from `timing/area_study.md` (sky130 GE): the injector is 1.3 GE (einvn_0) or 0.75 GE
