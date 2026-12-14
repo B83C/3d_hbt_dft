@@ -1,0 +1,27 @@
+die                        undiv 10k   100k abort  recipe +launch   (recipe columns: relative %)
+aes_d0                          88.7   88.7     0    99.0    99.0
+aes_d1                          97.7   97.7     0    98.2    98.2
+ariane133_tcad25_d0             79.2   79.8     0    98.2    98.4
+ariane133_tcad25_d1             82.5   85.4     1    66.3    96.8
+ariane136_tcad25_d0             86.8   87.5     2    98.2    99.8
+ariane136_tcad25_d1             73.7   75.4     1    95.8    98.0
+bp_be_tcad25_d0                 83.7   83.7     0    98.8    98.8
+bp_be_tcad25_d1                 88.8   88.8     0    96.2    97.5
+bp_fe_tcad25_d0                 75.3   75.3     0    98.5    98.5
+bp_fe_tcad25_d1                 72.1   72.1     0    97.8    97.8
+bp_multi_tcad25_d0              84.7   84.7     0    96.2    97.7
+bp_multi_tcad25_d1              78.0   78.0     0    96.5    96.7
+bp_quad_cadb0013_d0             83.8   84.9     0    96.1    98.1
+bp_quad_cadb0013_d1             84.4   85.3     0    95.8    97.5
+bp_tcad25_d0                    66.3   66.3     0    94.0    96.5
+bp_tcad25_d1                    65.2   65.4     0    96.6    97.9
+ibex_d0                         93.8   94.0     0    97.6    98.7
+ibex_d1                         94.5   95.3     0    97.6    98.4
+jpeg_cadb1021_d0                77.7   77.7     0    98.6    98.6
+jpeg_cadb1021_d1                93.6   93.6     0     0.0    96.4
+swerv_cadb1021_d0               88.2   88.2     0    98.6    98.6
+swerv_cadb1021_d1               88.5   88.5     0    99.1    99.1
+swerv_wrapper_tcad25_d0         92.5   92.5     0    97.7    98.2
+swerv_wrapper_tcad25_d1         82.3   82.3     0    98.9    99.5
+recipe        : median 97.7, min 0.0, >= 97: 14/24, >= 95: 21/24
+recipe_launch : median 98.2, min 96.4, >= 97: 20/24, >= 95: 24/24

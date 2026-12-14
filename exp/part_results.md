@@ -40,3 +40,29 @@ seeds. DFT area = 0.75 GE per cross-die net (TG injector) + 2.3 GE per tap (rule
 - Caveat: KaHyPar ignores placement and timing. The placer's own splits need 37-61 % taps, more than any
   KaHyPar split here, but they optimise wire length and timing, which these do not. No wire-length or timing
   proxy yet.
+
+## Stage B: refinement on the exact objective (`part_refine.py`, `run_partB_fs.sh`, `part_res/stageB.jsonl`)
+
+Start from a KaHyPar split (k = 256, w = 1 or 2, seeds 1-3). Each round: the cell driving each tap net is a
+candidate to move to the other die; candidates that do not increase the cut (net pin counts) move in a batch
+within the 3 % balance; the exact objective (0.75 x cross-die nets + 2.3 x taps of rules 1 + 2, recomputed with
+SparseDie) decides whether the batch stays, else the batch size halves. Up to 30 rounds; 0.3 s per round on ibex.
+
+| Design | Plain KaHyPar (w = 1), GE | w = 1 + refine | w = 2 + refine | Change, w = 2 + refine |
+|---|---|---|---|---|
+| aes | 3,744 | 2,979 | 2,847 | -24.0 % |
+| ariane133 | 14,170 | 12,636 | 12,264 | -13.5 % |
+| ariane136 | 15,387 | 13,934 | 12,644 | -17.8 % |
+| bp_be | 5,545 | 5,160 | 5,321 | -4.1 % |
+| bp_fe | 3,892 | 3,520 | 3,569 | -8.3 % |
+| bp_multi | 15,270 | 14,029 | 13,338 | -12.6 % |
+| bp | 18,877 | 18,301 | 16,747 | -11.3 % |
+| ibex | 3,144 | 2,670 | 2,600 | -17.3 % |
+| jpeg | 5,820 | 5,041 | 4,208 | -27.7 % |
+| swerv | 10,772 | 9,681 | 9,149 | -15.1 % |
+| swerv_wrapper | 14,323 | 12,502 | 12,459 | -13.0 % |
+
+- **Median -13.5 % DFT area (w = 2 + refine), every design better (-4.1 .. -27.7 %)**; -10.1 % from w = 1. The
+  refinement alone gives a median -9.3 %. It also lowers the cut (-0.6 .. -6.3 %), since it only takes moves that
+  do not raise it, so fewer bonds as well.
+- Still placement-blind: no wire-length or timing term yet. That is the main caveat before any claim.
