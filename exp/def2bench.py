@@ -21,7 +21,7 @@ reader) through def_dump.tcl, which writes a plain tab-separated dump; this scri
   the pin to (`( PIN x )`), odb keeps the PINS net and drops the NETS connection. This script follows
   NETS instead, as a cell drives that net (19 pins over the 12 Open3DBench designs), and warns.
 
-Outputs: <out>.bench, <out>.die (one die id per gate line, in bench order: 0 bottom, 1 top) and
+Outputs: <out>.ff (state bit, D net and cell of each flip-flop or latch), <out>.bench, <out>.die (one die id per gate line, in bench order: 0 bottom, 1 top) and
 <out>.iodie (die of each flip-flop pseudo input "I" and pseudo output "O"), <out>.macroin (pseudo inputs that are SRAM read data), <out>.xy and <out>.ioxy
 (cell placement, for re-splitting with resplit.py).
 
@@ -282,6 +282,7 @@ def main():
     inputs, outputs, gates, gdie = [], [], collections.OrderedDict(), {}
     macro_in = []  # pseudo inputs from SRAM read data: not scan flip-flops, so no scan chain observes them
     iodie = {}  # pseudo input/output net -> die of the flip-flop it belongs to
+    ffmap = []  # (state bit, D net, cell) per flip-flop or latch: next state = D, set/reset held inactive in test
     gxy, ioxy = {}, {}  # coordinates of the cell behind each gate / pseudo input-output
     counter = [0]  # running number for generated gate names (_g<k>_) and unnamed state bits (_q<k>_)
     # top-level pins -> primary inputs / outputs
@@ -332,6 +333,8 @@ def main():
                     outputs.append(net)         # D, RN, SN, ... -> pseudo primary output
                     iodie[("O", net)] = die
                     ioxy[("O", net)] = at
+            if q is not None and pins.get("D") is not None:
+                ffmap.append((q, pins["D"], base))
             for net in [q] + [n for p, n in pins.items() if p in c["outputs"] and p not in ("Q", "QN")]:
                 if net is not None:
                     inputs.append(net)          # state bit (or other output) -> pseudo primary input
@@ -390,6 +393,8 @@ def main():
         f.write("".join(f"{k} {n} {d}\n" for (k, n), d in iodie.items()))
     with open(a.out + ".macroin", "w") as f:  # pseudo inputs that are SRAM read data, not flip-flop Qs
         f.write("".join(f"{n}\n" for n in dict.fromkeys(macro_in)))
+    with open(a.out + ".ff", "w") as f:  # state bit -> D net, for unrolling two clock cycles (launch-on-capture)
+        f.write("".join(f"{q} {dn} {cell}\n" for q, dn, cell in ffmap))
     with open(a.out + ".xy", "w") as f:  # placement of the cell behind each gate, bench order
         f.write("".join(f"{gxy[g][0]} {gxy[g][1]}\n" for g in gates))
     with open(a.out + ".ioxy", "w") as f:  # placement of each flip-flop / macro pseudo input/output
