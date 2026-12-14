@@ -23,8 +23,20 @@ seeds. DFT area = 0.75 GE per cross-die net (TG injector) + 2.3 GE per tap (rule
   eats most of the gain. w = 16 overshoots. Best cases: jpeg -17 to -23 %, bp -10 to -17 %, swerv_wrapper -9 %.
 - Seed spread is small next to these effects (taps ± 2-8 %).
 - The weight is only a proxy. The right objective is the DFT area itself, 0.75 x cut + 2.3 x taps, where a cut
-  net costs 2.3 more only if it ends up sink-most; at 25-45 % sink-most that suggests w of about 2. Weights 2 and
-  3 are running (`run_part2_fs.sh`, `part_res/stageA2.jsonl`). A refinement pass on the exact objective is next.
+  net costs 2.3 more only if it ends up sink-most; at 25-45 % sink-most that suggests w of about 2.
+
+## Stage A2: weights 2 and 3 (`run_part2_fs.sh`, `part_res/stageA2.jsonl`)
+
+| Setting | Median DFT area change | Mean | Range | Designs improved |
+|---|---|---|---|---|
+| k = 64, w = 2 | -5.1 % | -6.1 % | -23.0 .. +2.3 % | 9 / 11 |
+| k = 256, w = 2 | -5.9 % | -6.2 % | -17.7 .. +2.1 % | 10 / 11 |
+| k = 64, w = 3 | -3.5 % | -4.7 % | -22.2 .. +7.3 % | 9 / 11 |
+| k = 256, w = 3 | -3.8 % | -5.7 % | -21.1 .. +1.1 % | 10 / 11 |
+
+- w = 2, the value the cost model predicts, is best: about -5 to -6 % DFT area, never more than +2.3 % worse.
+- Still a proxy and still placement-blind. Next: a refinement pass on the exact objective (move cells while
+  0.75 x cut + 2.3 x sink-most taps falls), and a wire-length proxy so the comparison is fair.
 - Caveat: KaHyPar ignores placement and timing. The placer's own splits need 37-61 % taps, more than any
   KaHyPar split here, but they optimise wire length and timing, which these do not. No wire-length or timing
   proxy yet.
