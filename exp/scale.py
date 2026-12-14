@@ -101,6 +101,11 @@ class SparseDie:
         outdie: dict[Net, DieId] = die.get("__outdie__", {})
         self.pos: list[Net] = [o for o in outputs if outdie.get(o, die.get(o)) == d
                     and (o in self.gates or o in self.pis)]
+        # Flip-flop data inputs on this die driven from the other die. No die gate reads them, so they
+        # are not inbound nets for stuck-at (scan loads the state directly), but pre-bond they float, so
+        # at-speed capture needs an injector on each (tf_loc.py --ffd-inject). Counted for area.
+        self.ffd_in: list[Net] = [o for o in outputs if outdie.get(o, die.get(o)) == d
+                                  and o not in self.gates and o not in self.pis]
         cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
         # Outbound nets: driven on this die (by a gate or by a die input such as a flip-flop Q or a
         # chip input) and used on the other. Nets driven by die inputs were left out before 2026-12-03,
@@ -469,6 +474,9 @@ def main() -> None:
                     "lowest score first by --tap-rank")
     ap.add_argument("--tap-rank", choices=["private", "noderank"], default="noderank",
                     help="score for --tap-drop: private node count (as rule 3) or NodeRank error flow")
+    ap.add_argument("--share-ff-only", action="store_true",
+                    help="inbound nets share only flip-flop scan cells (launch at capture, for at-speed test), never "
+                         "chip inputs or SRAM read data. Needs <part>.iodie and <part>.macroin")
     ap.add_argument("--sample-atpg", action="store_true",
                     help="Quaigh targets only the sampled faults (quaigh atpg --faults-file): same coverage "
                          "estimate, much faster, but patterns_total no longer counts a complete test set")
@@ -493,7 +501,13 @@ def main() -> None:
         ctl = {s: f"__wc{k}" for k, s in enumerate(D.cut_in)}
         nc = cu = len(ctl)
     else:
-        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, D.pis, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
+        srcs = D.pis
+        if a.share_ff_only:  # inbound nets share only flip-flop scan cells, which launch at capture
+            base_ = a.part.split(":", 1)[1].rsplit(".die", 1)[0]
+            ffq_ = {l.split()[1] for l in open(base_ + ".iodie") if l.startswith("I ")}
+            ffq_ -= {l.strip() for l in open(base_ + ".macroin")}
+            srcs = [p for p in D.pis if p in ffq_]
+        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, srcs, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
     # 2b. which outbound nets to observe (rules 2, 1, 3 below; or the older --obs-frac)
     outs: list[Net] = D.cut_out
     chain: frozenset[Net] = frozenset()
@@ -613,7 +627,7 @@ def main() -> None:
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, tap_budget=budget, chain_nets=len(chain), chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, tap_budget=budget, chain_nets=len(chain), ffd_inbound=len(D.ffd_in), share_ff_only=a.share_ff_only, chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 
