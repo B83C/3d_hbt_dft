@@ -60,8 +60,10 @@ def deck(corner, variant, mode, src_val, hb_ff=5.0):
         L.append(f"Ven en 0 {1.8 if enabled else 0}")
         L.append(f"Venb enb 0 {0 if enabled else 1.8}")
         L.append("Vtgi src srci 0")  # ammeter in series with the gate
-        L.append("Xn srci en hb 0 sky130_fd_pr__nfet_01v8 w=0.42 l=0.15")
-        L.append("Xp srci enb hb VPWR sky130_fd_pr__pfet_01v8 w=0.42 l=0.15")
+        # junction geometry from the drawn 4-bit cell (../layout/tg4.mag, magic extraction)
+        g = "ad=0.1113 pd=1.37 as=0.1113 ps=1.37"
+        L.append(f"Xn srci en hb 0 sky130_fd_pr__nfet_01v8 w=0.42 l=0.15 {g}")
+        L.append(f"Xp srci enb hb VPWR sky130_fd_pr__pfet_01v8 w=0.42 l=0.15 {g}")
     if mode == "float":
         L.append("Vforce hb 0 0.9")
     L.append(f"Vb rb 0 1.8")

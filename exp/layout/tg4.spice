@@ -1,0 +1,13 @@
+* NGSPICE file created from tg4.ext - technology: sky130A
+
+.subckt tg4 IN0 OUT0 IN1 OUT1 IN2 OUT2 IN3 OUT3 EN ENB VPWR VGND VPB VNB
+X0 OUT3 EN IN3 VNB sky130_fd_pr__nfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X1 OUT0 EN IN0 VNB sky130_fd_pr__nfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X2 OUT1 ENB IN1 VPB sky130_fd_pr__pfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X3 OUT1 EN IN1 VNB sky130_fd_pr__nfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X4 OUT3 ENB IN3 VPB sky130_fd_pr__pfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X5 OUT0 ENB IN0 VPB sky130_fd_pr__pfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X6 OUT2 EN IN2 VNB sky130_fd_pr__nfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X7 OUT2 ENB IN2 VPB sky130_fd_pr__pfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+.ends
+

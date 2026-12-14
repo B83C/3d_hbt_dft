@@ -133,7 +133,8 @@ against the undivided design on all 24 dies (`ceil_res/tb_vs_ceiling.jsonl`; the
   a few dies (ariane136, ibex, swerv) have more private nodes per tap at the low end.
 - **Per-die budget** (`adaptive_budget.py`): the largest swept budget with test coverage >= 97.5 %
   (0.5 point margin for sampling). All 24 dies measured against a ceiling run. Result: 28.4 % of outbound
-  nets tapped, **1.25 GE per signal with the TG injector (12.5 % of logic), 1.95 GE with einvn_0 (19.5 %)**,
+  nets tapped, **1.25 GE per signal with the TG injector at the estimated 0.6 GE (12.5 % of logic; 1.40 GE, 14.0 %, with the
+  drawn 0.75 GE cell), 1.95 GE with einvn_0 (19.5 %)**,
   lowest die 97.56 % (bp_multi d0). With a 98 % floor: 35.9 %, 1.43 GE; with 97 %: 27.7 %, 1.24 GE.
   Ariane136 d0 takes 0.5 %; aes d0, ariane133 d1, ariane136 d1, ibex, swerv and swerv_wrapper d1 take 1 %; the
   rest 2 %.
@@ -145,17 +146,19 @@ against the undivided design on all 24 dies (`ceil_res/tb_vs_ceiling.jsonl`; the
 
 ## Cost
 
-Per cross-die signal, from `timing/area_study.md` (sky130 GE): the injector is 1.3 GE (einvn_0) or about 0.6 GE
-(custom transmission gate in a 4-bit cell), and each observed signal adds an XOR leaf of 2.3 GE.
+Per cross-die signal, from `timing/area_study.md` (sky130 GE): the injector is 1.3 GE (einvn_0) or 0.75 GE
+(4-bit transmission-gate cell, drawn 2026-12-14 in `layout/`; estimated at 0.6 before), and each observed signal adds an XOR leaf of 2.3 GE.
 
 | Injector | All taps | Flip-flop rule (60 %) | 1 % budget (36 %) | Per-die budget (28 %) |
 |---|---|---|---|---|
 | einvn_0 | 3.6 GE | 2.7 GE | 2.1 GE | 1.95 GE |
-| Transmission gate, 4-bit cell | 2.9 GE | 2.0 GE | 1.4 GE | 1.25 GE |
+| Transmission gate, 4-bit cell | 3.05 GE | 2.1 GE | 1.6 GE | 1.40 GE |
 
 At 500 k cross-die signals against 5 M GE of logic, 1 GE per signal is 10 % of the logic: the per-die budget
-lands at 12.5 % (TG) or 19.5 % (einvn_0), down from 29 % and 36 % with every net tapped. Against the break-even
-target (overhead below 1 - die yield, about 10-15 % at 85-90 % yield) only the TG injector fits.
+lands at 14.0 % (TG) or 19.5 % (einvn_0), down from 30.5 % and 36 % with every net tapped. Against the break-even
+target (overhead below 1 - die yield, about 10-15 % at 85-90 % yield) only the TG injector fits, and only near
+the top: at 14.0 % it pays off only while die yield is below about 86 % (break-even 14.8 % at 85 %, 10.0 % at
+90 %).
 
 ## Related methods
 

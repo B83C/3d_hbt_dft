@@ -14,14 +14,16 @@ nand2_1, 3.75 µm². The custom transmission gate is an estimate, not a library 
 | mux2_1 | control, papers 11/13 | 11.26 | 3.0 | 1.56 (A0 pin) | yes, in series |
 | ebufn_1 | control, tri-state injector | 10.01 | 2.7 | 2.26 | no, load only |
 | einvn_0 | control, smallest tri-state | 5.00 | 1.3 | 1.46 | no, load only |
-| Custom transmission gate | control | about 3.75 alone; about 2.2 in a 4-bit cell (estimate) | 1.0 / 0.6 | about 0.5 (from SPICE: +1.0 ps) | no, load only |
+| Custom transmission gate | control | about 3.75 alone (estimate); 2.82 in the drawn 4-bit cell | 1.0 / 0.75 | about 1 (from SPICE: +2.1 ps) | no, load only |
 | xor2_1 | observation, compaction leaf | 8.76 | 2.3 | 4.38 | no, load only |
 | buf_1 tap | isolates the XOR leaf | 3.75 | 1.0 | 2.10 | no, load only |
 
-The transmission gate is two transistors, validated in SPICE (`../spice/README.md`): +1.0 ps post-bond, 3–16 pA
+The transmission gate is two transistors, validated in SPICE (`../spice/README.md`): +2.1 ps post-bond, 3–16 pA
 leakage, and fast pre-bond drive. In this library's 2.72 µm row and 0.46 µm site, a single-bit cell is limited by
 pin access to about inv_1's size. A 4-bit cell sharing the enable pair, as multi-bit flip-flops do, would need about
-7 sites, roughly 2.2 µm² per signal. That is a layout estimate, not a drawn cell. The complementary enable pair is
+7 sites, roughly 2.2 µm² per signal. **Drawn on 2026-12-14 (`../layout/`): 9 sites, 11.26 µm², 2.82 µm² or
+0.75 GE per signal, DRC clean.** The pitch is about 2 sites per bit: contact, gate and contact on a diffusion of
+its own, then the 0.27 µm diffusion gap to the next bit. The complementary enable pair is
 shared by all injectors and not counted per signal.
 
 ## Per-signal totals
@@ -33,7 +35,7 @@ shared by all injectors and not counted per signal.
 | einvn_0 + buffer tap | einvn_0 | buf_1 + xor2_1 | 4.7 | +2 to +4 % |
 | Lean: einvn_0 + XOR leaf | einvn_0 | xor2_1 | 3.7 | see placed "lean" run |
 | Lean, 75 % observed | einvn_0 | 0.75 × xor2_1 | 3.1 | slightly below lean |
-| Transmission gate + XOR leaf, 75 % observed | custom TG | 0.75 × xor2_1 | 2.8 | +1.0 ps per crossing (SPICE) |
+| Transmission gate + XOR leaf, 75 % observed | custom TG | 0.75 × xor2_1 | 2.8 | +2.1 ps per crossing (SPICE) |
 | 4-bit TG cell + XOR leaf, 75 % observed | 4-bit TG cell | 0.75 × xor2_1 | 2.3 | as above; layout estimate |
 
 ## Scaled to the target (5 M gates, 500 k cross-die signals)

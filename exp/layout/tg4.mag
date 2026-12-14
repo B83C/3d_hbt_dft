@@ -1,0 +1,145 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 0
+<< nwell >>
+rect -38 261 866 582
+<< pwell >>
+rect 4 21 824 157
+<< nmos >>
+rect 144 47 174 131
+rect 334 47 364 131
+rect 524 47 554 131
+rect 714 47 744 131
+<< pmos >>
+rect 144 413 174 497
+rect 334 413 364 497
+rect 524 413 554 497
+rect 714 413 744 497
+<< ndiff >>
+rect 91 47 144 131
+rect 174 47 227 131
+rect 281 47 334 131
+rect 364 47 417 131
+rect 471 47 524 131
+rect 554 47 607 131
+rect 661 47 714 131
+rect 744 47 797 131
+<< pdiff >>
+rect 91 413 144 497
+rect 174 413 227 497
+rect 281 413 334 497
+rect 364 413 417 497
+rect 471 413 524 497
+rect 554 413 607 497
+rect 661 413 714 497
+rect 744 413 797 497
+<< ndiffc >>
+rect 99 72 133 106
+rect 185 72 219 106
+rect 289 72 323 106
+rect 375 72 409 106
+rect 479 72 513 106
+rect 565 72 599 106
+rect 669 72 703 106
+rect 755 72 789 106
+<< pdiffc >>
+rect 99 438 133 472
+rect 185 438 219 472
+rect 289 438 323 472
+rect 375 438 409 472
+rect 479 438 513 472
+rect 565 438 599 472
+rect 669 438 703 472
+rect 755 438 789 472
+<< poly >>
+rect 144 21 174 47
+rect 144 131 174 180
+rect 144 300 174 413
+rect 144 497 174 523
+rect 334 21 364 47
+rect 334 131 364 180
+rect 334 300 364 413
+rect 334 497 364 523
+rect 524 21 554 47
+rect 524 131 554 180
+rect 524 300 554 413
+rect 524 497 554 523
+rect 714 21 744 47
+rect 714 131 744 180
+rect 714 300 744 413
+rect 714 497 744 523
+rect 21 150 744 180
+rect 21 300 744 330
+rect 21 159 75 225
+rect 21 282 75 348
+<< polycont >>
+rect 31 175 65 209
+rect 31 298 65 332
+<< locali >>
+rect 0 527 828 561
+rect 0 -17 828 17
+rect 99 56 133 488
+rect 185 56 219 488
+rect 289 56 323 488
+rect 375 56 409 488
+rect 479 56 513 488
+rect 565 56 599 488
+rect 669 56 703 488
+rect 755 56 789 488
+rect 31 159 65 225
+rect 31 282 65 348
+<< viali >>
+rect 29 527 63 561
+rect 29 -17 63 17
+rect 121 527 155 561
+rect 121 -17 155 17
+rect 213 527 247 561
+rect 213 -17 247 17
+rect 305 527 339 561
+rect 305 -17 339 17
+rect 397 527 431 561
+rect 397 -17 431 17
+rect 489 527 523 561
+rect 489 -17 523 17
+rect 581 527 615 561
+rect 581 -17 615 17
+rect 673 527 707 561
+rect 673 -17 707 17
+rect 765 527 799 561
+rect 765 -17 799 17
+<< metal1 >>
+rect 0 496 828 592
+rect 0 -48 828 48
+<< labels >>
+flabel locali s 99 289 133 323 0 FreeSans 200 0 0 0 IN0
+port 1 nsew signal input
+flabel locali s 185 221 219 255 0 FreeSans 200 0 0 0 OUT0
+port 2 nsew signal output
+flabel locali s 289 289 323 323 0 FreeSans 200 0 0 0 IN1
+port 3 nsew signal input
+flabel locali s 375 221 409 255 0 FreeSans 200 0 0 0 OUT1
+port 4 nsew signal output
+flabel locali s 479 289 513 323 0 FreeSans 200 0 0 0 IN2
+port 5 nsew signal input
+flabel locali s 565 221 599 255 0 FreeSans 200 0 0 0 OUT2
+port 6 nsew signal output
+flabel locali s 669 289 703 323 0 FreeSans 200 0 0 0 IN3
+port 7 nsew signal input
+flabel locali s 755 221 789 255 0 FreeSans 200 0 0 0 OUT3
+port 8 nsew signal output
+flabel locali s 31 175 65 209 0 FreeSans 200 0 0 0 EN
+port 9 nsew signal input
+flabel locali s 31 298 65 332 0 FreeSans 200 0 0 0 ENB
+port 10 nsew signal input
+flabel metal1 s 29 527 63 561 0 FreeSans 200 0 0 0 VPWR
+port 20 nsew power bidirectional abutment
+flabel metal1 s 29 -17 63 17 0 FreeSans 200 0 0 0 VGND
+port 21 nsew ground bidirectional abutment
+flabel nwell s 29 527 63 561 0 FreeSans 200 0 0 0 VPB
+port 22 nsew power bidirectional
+flabel pwell s 29 -17 63 17 0 FreeSans 200 0 0 0 VNB
+port 23 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 828 544
+<< end >>
