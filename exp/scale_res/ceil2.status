@@ -1,0 +1,12 @@
+2026-12-14 09:14:59 ibex die 0 ok: 130664 KB 782.32 s
+2026-12-14 09:28:26 ibex die 1 ok: 125848 KB 805.62 s
+2026-12-14 09:28:33 aes die 0 ok: 88988 KB 5.38 s
+2026-12-14 09:28:40 aes die 1 ok: 114036 KB 5.30 s
+2026-12-14 09:29:12 bp_fe_tcad25 die 0 ok: 170040 KB 30.40 s
+2026-12-14 09:29:50 bp_fe_tcad25 die 1 ok: 169592 KB 35.61 s
+2026-12-14 09:32:21 bp_be_tcad25 die 0 ok: 234600 KB 148.70 s
+2026-12-14 09:35:01 bp_be_tcad25 die 1 ok: 236168 KB 156.43 s
+2026-12-14 09:45:52 swerv_cadb1021 die 0 ok: 358756 KB 648.02 s
+2026-12-14 09:56:47 swerv_cadb1021 die 1 ok: 361512 KB 648.76 s
+2026-12-14 10:11:48 swerv_wrapper_tcad25 die 0 ok: 404784 KB 895.57 s
+2026-12-14 10:26:35 swerv_wrapper_tcad25 die 1 ok: 406676 KB 880.38 s

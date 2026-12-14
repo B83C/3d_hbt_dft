@@ -119,25 +119,29 @@ einvn_0: 2.80 GE -> 2.69 GE per signal (26.9 % of 5 M GE at 500 k signals)
 `scale.py --tap-budget F` drops, after the flip-flop rule, the kept taps that protect the fewest private nodes
 (nodes with no other path to observation) until the dropped private nodes reach F of the observed nodes.
 Sweep on all 24 dies at F = 0.5, 1, 2 % (`tb_table.py`, `scale_res/tb005_* tb01_* tb02_*`); test coverage
-against the undivided design on the 12 dies with ceiling runs (`ceil_res/tb_vs_ceiling.jsonl`).
+against the undivided design on all 24 dies (`ceil_res/tb_vs_ceiling.jsonl`; the last 12 ceiling runs on
+2026-12-14, `run_ceil2_fs.sh`, `scale_res/ceil2.status`).
 
-| Budget | Taps kept, pooled | Lowest test coverage, 12 ceiling dies | GE per signal, TG / einvn_0 |
+| Budget | Taps kept, pooled | Lowest test coverage, 24 dies | GE per signal, TG / einvn_0 |
 |---|---|---|---|
 | none | 60.2 % | 99.88 % | 1.99 / 2.69 |
-| 0.5 % | 43.0 % | 99.34 % | 1.59 / 2.29 |
+| 0.5 % | 43.0 % | 99.32 % (aes d0) | 1.59 / 2.29 |
 | 1 % | 36.2 % | 97.45 % (ariane136 d0) | 1.43 / 2.13 |
-| 2 % | 26.9 % | 96.30 % (ariane136 d0) | 1.22 / 1.92 |
+| 2 % | 26.9 % | 95.50 % (ibex d1) | 1.22 / 1.92 |
 
 - Coverage lost is about equal to F (0.4-0.6 points at 0.5 %), but varies more at 2 % (1.8-4.4 points):
   a few dies (ariane136, ibex, swerv) have more private nodes per tap at the low end.
 - **Per-die budget** (`adaptive_budget.py`): the largest swept budget with test coverage >= 97.5 %
-  (0.5 point margin for sampling). Where no ceiling run exists, test coverage is estimated as 100 minus the
-  loss against the flip-flop-rule run (ceiling dies show 99.88-100 % for that run). Result: 28.1 % of
-  outbound nets tapped, **1.25 GE per signal with the TG injector (12.5 % of logic), 1.95 GE with einvn_0
-  (19.5 %)**. With a 98 % floor: 35.8 %, 1.42 GE. Ariane136 d0 takes 0.5 %, ariane133 d1, ariane136 d1, ibex
-  and swerv take 1 %, the rest 2 %.
-- Caveats: 12 of the 24 per-die choices use the estimate; 2 % is the top of the sweep, so dies picking it may
-  allow more; jpeg d1 still keeps 69 % of taps at 2 %.
+  (0.5 point margin for sampling). All 24 dies measured against a ceiling run. Result: 28.4 % of outbound
+  nets tapped, **1.25 GE per signal with the TG injector (12.5 % of logic), 1.95 GE with einvn_0 (19.5 %)**,
+  lowest die 97.56 % (bp_multi d0). With a 98 % floor: 35.9 %, 1.43 GE; with 97 %: 27.7 %, 1.24 GE.
+  Ariane136 d0 takes 0.5 %; aes d0, ariane133 d1, ariane136 d1, ibex, swerv and swerv_wrapper d1 take 1 %; the
+  rest 2 %.
+- Until 2026-12-14, 12 dies used an estimate (100 minus the loss against the flip-flop-rule run). Measured
+  coverage came out 0.02-0.24 points below it, because the flip-flop-rule run itself is at 99.93-100 %, not 100.
+  aes d0 (97.46 %) and swerv_wrapper d1 (97.47 %) then miss the floor at 2 % and drop to 1 %: 28.1 % -> 28.4 %
+  of taps, same 1.25 GE.
+- Caveats: 2 % is the top of the sweep, so dies picking it may allow more; jpeg d1 still keeps 69 % of taps at 2 %.
 
 ## Cost
 

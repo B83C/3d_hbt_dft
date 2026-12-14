@@ -52,8 +52,8 @@ Headline:
   placements after repair.
 - A test-only pass-gate injector plus XOR observation costs 2–5 %.
 - Area is the remaining cost. A per-die tap budget taps 28 % of outbound nets
-  and keeps at least 97.5 % of the undivided design's coverage on all 24 dies
-  (12 of them estimated). That is 1.25 GE per signal with a transmission-gate
+  and keeps at least 97.5 % of the undivided design's coverage on all 24 dies.
+  That is 1.25 GE per signal with a transmission-gate
   injector, about 12.5 % of logic at the target, or 19.5 % with the sky130
   `einvn_0` cell. Break-even at 85 % die yield is 14.8 %. See
   `exp/obs_results.md`.
