@@ -76,8 +76,9 @@ def unroll(inputs: list[Net], outputs: list[Net], gates: Gates, loc: dict[Net, N
     return text, [f"f1_{i}" for i in inputs], targets, xin
 
 
-def atpg(text: str, targets: list[tuple[Net, int]], xin: list[Net], path: str, limit: int) -> tuple[str, list[str]]:
-    """Run Quaigh on the unrolled netlist for the given stuck-at targets; returns (path, raw patterns)."""
+def atpg(text: str, targets: list[tuple[Net, int]], xin: list[Net], path: str, limit: int) -> tuple[str, list[str], int]:
+    """Run Quaigh on the unrolled netlist for the given stuck-at targets; returns (path, raw patterns,
+    targets aborted at the conflict limit)."""
     open(path, "w").write(text)
     open(path + ".faults", "w").write("".join(f"{n} {v}\n" for n, v in targets))
     cmd = ["quaigh", "atpg", path, "-o", path + ".test", "--faults-file", path + ".faults", "--conflict-limit", str(limit)]
@@ -87,8 +88,9 @@ def atpg(text: str, targets: list[tuple[Net, int]], xin: list[Net], path: str, l
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"quaigh failed: {r.stderr[-800:]}")
+    m = re.search(r"Aborted at the conflict limit[^:]*: (\d+)", r.stdout)
     ui, _, _ = parse_bench(path)
-    return path, read_patterns(path + ".test", len(ui))
+    return path, read_patterns(path + ".test", len(ui)), int(m.group(1)) if m else 0
 
 
 def main() -> None:
@@ -106,7 +108,12 @@ def main() -> None:
     ap.add_argument("--share-ff-only", action="store_true",
                     help="pre-bond: inbound nets share only flip-flop scan cells (which launch at capture), never chip "
                          "inputs or SRAM read data (which hold); default: any die input")
+    ap.add_argument("--no-ff-chain", action="store_true",
+                    help="pre-bond: rule 2 off (tap outbound nets driven by a flip-flop Q too)")
     ap.add_argument("--sites", type=int, default=2000)
+    ap.add_argument("--sites-file", help="grade these sites (JSON list) instead of a random sample")
+    ap.add_argument("--q", type=int, default=16, help="pre-bond: at most q inbound nets share one cell (1: no sharing)")
+    ap.add_argument("--tag", default="", help="suffix for output names")
     ap.add_argument("--limit", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workdir", default="w_tf")
@@ -121,6 +128,8 @@ def main() -> None:
     rng = random.Random(a.seed)
     pool = sorted(set(D.order) | {i for i in D.pis if i in D.users})
     sites = sorted(rng.sample(pool, min(a.sites, len(pool))))
+    if a.sites_file:
+        sites = sorted(json.load(open(a.sites_file)))
     tag = os.path.basename(a.base) + f"_d{a.die}_" + ("full" if a.full else ("all" if a.no_select else f"tb{a.tap_budget}"))
     rename: dict[Net, Net] = {}
     ctl: dict[Net, str] = {}
@@ -131,13 +140,17 @@ def main() -> None:
         xs: set[Net] = set()
     else:
         ffq = set(ffd) - mac
-        chain = frozenset(x for x in D.cut_out if x in ffq)
+        chain = frozenset() if a.no_ff_chain else frozenset(x for x in D.cut_out if x in ffq)
         r = random.Random(a.seed)
         srcs = [p for p in D.pis if p in ffd and p not in mac] if a.share_ff_only else D.pis
-        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, srcs, D.fanout_cone, 16, 16, 5000, r)
+        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, srcs, D.fanout_cone, a.q, 16, 5000, r)
         new_cells = sum(1 for c in set(ctl.values()) if c.startswith("__wc"))
         if a.share_ff_only:
             tag += "_ffshare"
+        if a.no_ff_chain:
+            tag += "_norule2"
+        if a.q != 16:
+            tag += f"_q{a.q}"
         if a.no_select:
             outs = list(D.cut_out)
         else:
@@ -168,6 +181,7 @@ def main() -> None:
         launch = launch | ffx
         tag += "_ffd"
         print(f"flip-flops with D from the other die: {len(ffx)} of {len(loc)}", file=sys.stderr)
+    tag += a.tag
     res: dict[str, object] = dict(design=os.path.basename(a.base), die=a.die, mode=tag.split(f"_d{a.die}_")[1], sites=len(sites),
                                   new_ctl_cells=(None if a.full else new_cells),
                                   gates=len(cg), inputs=len(ci))
@@ -177,7 +191,7 @@ def main() -> None:
     found: list[list[object]] = []
     for rise in (True, False):
         text, f1order, targets, xin = unroll(ci, co, cg, loc, xs, sites, rise, launch)
-        path, pats = atpg(text, targets, xin, os.path.join(a.workdir, f"{tag}_{'r' if rise else 'f'}.bench"), a.limit)
+        path, pats, nab = atpg(text, targets, xin, os.path.join(a.workdir, f"{tag}_{'r' if rise else 'f'}.bench"), a.limit)
         ui, _, _ = parse_bench(path)
         pos = {n: k for k, n in enumerate(ui)}
         v1 = ["".join(p[pos[f"f1_{i}"]] for i in ci) for p in pats]
@@ -214,7 +228,7 @@ def main() -> None:
             if need and (fs.detects(s, 0 if rise else 1) & need):
                 det += 1
                 found.append([s, 0 if rise else 1])
-        res["rise" if rise else "fall"] = dict(targets=len(targets), patterns=len(pats), detected=det)
+        res["rise" if rise else "fall"] = dict(targets=len(targets), patterns=len(pats), detected=det, aborted=nab)
         tot_det += det; tot += len(sites)
     res["tf_cov"] = round(100 * tot_det / tot, 2)
     res["t"] = round(time.time() - t0, 1)
