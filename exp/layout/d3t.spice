@@ -1,0 +1,8 @@
+* NGSPICE file created from d3t.ext - technology: sky130A
+
+.subckt d3t WWL WBL OUT VPWR VGND VPB VNB
+X0 a_110_47# WWL WBL VNB sky130_fd_pr__nfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X1 OUT a_110_47# VGND VNB sky130_fd_pr__nfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+X2 OUT a_110_47# VPWR VPB sky130_fd_pr__pfet_01v8 ad=0.1113 pd=1.37 as=0.1113 ps=1.37 w=0.42 l=0.15
+.ends
+

@@ -1,0 +1,11 @@
+* NGSPICE file created from s6t.ext - technology: sky130A
+
+.subckt s6t WLa WLb WBL WBLB Q VPWR VGND VPB VNB
+X0 a_154_287# Q VGND VNB sky130_fd_pr__nfet_01v8 ad=0.0588 pd=0.7 as=0.0588 ps=0.7 w=0.42 l=0.15
+X1 WBLB WLb a_154_287# VNB sky130_fd_pr__nfet_01v8 ad=0.1113 pd=1.37 as=0.0588 ps=0.7 w=0.42 l=0.15
+X2 VGND a_154_287# Q VNB sky130_fd_pr__nfet_01v8 ad=0.0588 pd=0.7 as=0.0588 ps=0.7 w=0.42 l=0.15
+X3 VPWR a_154_287# Q VPB sky130_fd_pr__pfet_01v8 ad=0.0588 pd=0.7 as=0.1113 ps=1.37 w=0.42 l=0.15
+X4 Q WLa WBL VNB sky130_fd_pr__nfet_01v8 ad=0.0588 pd=0.7 as=0.1113 ps=1.37 w=0.42 l=0.15
+X5 a_154_287# Q VPWR VPB sky130_fd_pr__pfet_01v8 ad=0.1113 pd=1.37 as=0.0588 ps=0.7 w=0.42 l=0.15
+.ends
+

@@ -1,0 +1,77 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 0
+<< nwell >>
+rect -38 261 498 582
+<< pwell >>
+rect 4 21 456 157
+<< nmos >>
+rect 80 47 110 131
+rect 270 47 300 131
+<< pmos >>
+rect 270 413 300 497
+<< ndiff >>
+rect 27 47 163 131
+rect 217 47 353 131
+<< pdiff >>
+rect 217 413 353 497
+<< ndiffc >>
+rect 35 72 69 106
+rect 121 72 155 106
+rect 225 72 259 106
+rect 311 72 345 106
+<< pdiffc >>
+rect 225 438 259 472
+rect 311 438 345 472
+<< poly >>
+rect 270 21 300 523
+rect 197 217 300 283
+rect 80 21 110 47
+rect 80 131 110 360
+rect 68 330 122 396
+<< polycont >>
+rect 207 233 241 267
+rect 78 346 112 380
+<< locali >>
+rect 0 527 460 561
+rect 0 -17 460 17
+rect 78 330 112 396
+rect 35 56 69 122
+rect 121 56 155 267
+rect 121 233 257 267
+rect 225 -17 259 122
+rect 225 422 259 561
+rect 311 56 345 488
+<< viali >>
+rect 29 527 63 561
+rect 29 -17 63 17
+rect 121 527 155 561
+rect 121 -17 155 17
+rect 213 527 247 561
+rect 213 -17 247 17
+rect 305 527 339 561
+rect 305 -17 339 17
+rect 397 527 431 561
+rect 397 -17 431 17
+<< metal1 >>
+rect 0 496 460 592
+rect 0 -48 460 48
+<< labels >>
+flabel locali s 78 346 112 380 0 FreeSans 200 0 0 0 WWL
+port 1 nsew signal input
+flabel locali s 35 72 69 106 0 FreeSans 200 0 0 0 WBL
+port 2 nsew signal inout
+flabel locali s 311 221 345 255 0 FreeSans 200 0 0 0 OUT
+port 3 nsew signal output
+flabel metal1 s 29 527 63 561 0 FreeSans 200 0 0 0 VPWR
+port 20 nsew power bidirectional abutment
+flabel metal1 s 29 -17 63 17 0 FreeSans 200 0 0 0 VGND
+port 21 nsew ground bidirectional abutment
+flabel nwell s 29 527 63 561 0 FreeSans 200 0 0 0 VPB
+port 22 nsew power bidirectional
+flabel pwell s 29 -17 63 17 0 FreeSans 200 0 0 0 VNB
+port 23 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 460 544
+<< end >>

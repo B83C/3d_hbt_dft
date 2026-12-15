@@ -1,0 +1,17 @@
+{'cell': 'static', 'corner': 'tt', 'temp': 27, 'case': 'write', 'write_ps': 90.7, 'q_end': 1.863963e-08}
+{'cell': 'static', 'corner': 'tt', 'temp': 27, 'case': 'disturb', 'q_max': 0.2893231, 'q_end': 0.000404269, 'flipped': False}
+{'cell': 'dyn3t', 'corner': 'tt', 'temp': 27, 'case': 'write', 'write_ps': 337.1, 's_written': 1.125606}
+{'cell': 'dyn3t', 'corner': 'tt', 'temp': 27, 'case': 'disturb', 'stored': 1, 's_end': 1.894676, 'out_end': 8.048188e-09, 'corrupted': False}
+{'cell': 'dyn3t', 'corner': 'tt', 'temp': 27, 'case': 'disturb', 'stored': 0, 's_end': 1.111327, 'out_end': 0.0005748353, 'corrupted': True}
+{'cell': 'static', 'corner': 'ss', 'temp': 27, 'case': 'write', 'write_ps': 125.8, 'q_end': 8.409712e-09}
+{'cell': 'static', 'corner': 'ss', 'temp': 27, 'case': 'disturb', 'q_max': 0.2780531, 'q_end': 0.008891745, 'flipped': False}
+{'cell': 'dyn3t', 'corner': 'ss', 'temp': 27, 'case': 'write', 'write_ps': 1326.2, 's_written': 1.021635}
+{'cell': 'dyn3t', 'corner': 'ss', 'temp': 27, 'case': 'disturb', 'stored': 1, 's_end': 1.882176, 'out_end': 1.483849e-08, 'corrupted': False}
+{'cell': 'dyn3t', 'corner': 'ss', 'temp': 27, 'case': 'disturb', 'stored': 0, 's_end': 1.000558, 'out_end': 0.001929221, 'corrupted': True}
+{'cell': 'static', 'corner': 'ff', 'temp': 85, 'case': 'write', 'write_ps': 77.0, 'q_end': 9.69241e-06}
+{'cell': 'static', 'corner': 'ff', 'temp': 85, 'case': 'disturb', 'q_max': 0.3175111, 'q_end': 0.000210271, 'flipped': False}
+{'cell': 'dyn3t', 'corner': 'ff', 'temp': 85, 'case': 'write', 'write_ps': 143.9, 's_written': 1.272349}
+{'cell': 'dyn3t', 'corner': 'ff', 'temp': 85, 'case': 'disturb', 'stored': 1, 's_end': 1.907764, 'out_end': 3.183239e-08, 'corrupted': False}
+{'cell': 'dyn3t', 'corner': 'ff', 'temp': 85, 'case': 'disturb', 'stored': 0, 's_end': 1.256643, 'out_end': 0.001392069, 'corrupted': True}
+{'cell': 'dyn3t', 'corner': 'ff', 'temp': 85, 'case': 'hold', 'hold_us': 10.0, 's_end': 1.682478, 'out_end': 2.660133e-06, 's_below_0p9_ns': None}
+{'cell': 'dyn3t', 'corner': 'tt', 'temp': 27, 'case': 'hold', 'hold_us': 10.0, 's_end': 1.790644, 'out_end': 5.859978e-09, 's_below_0p9_ns': None}

@@ -1,0 +1,4 @@
+DRC_COUNT 6
+WHY: All nwells must contain metal-connected N+ taps (nwell.4) (2)
+WHY: P-diff distance to N-tap must be < 15.0um (LU.3) (3)
+WHY: N-diff distance to P-tap must be < 15.0um (LU.2) (5)
