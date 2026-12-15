@@ -312,7 +312,8 @@ class SparseDie:
 
 
 def assign_sparse(signals: list[Net], sig_cone: ConeFn, cells: list[Cell], cell_cone: ConeFn, q: int, cand: int,
-                  cap: int, rng: random.Random) -> tuple[dict[Net, Cell], int, int]:
+                  cap: int, rng: random.Random, loc: dict[str, tuple[int, int]] | None = None,
+                  dmax: float = math.inf) -> tuple[dict[Net, Cell], int, int]:
     """Disjoint-cone sharing with sampled candidates. Returns (assignment, new cells, cells used).
 
     signals    nets to assign (inbound for control, outbound for observation)
@@ -323,7 +324,25 @@ def assign_sparse(signals: list[Net], sig_cone: ConeFn, cells: list[Cell], cell_
     cand       random open cells tried per signal before a new cell is made
     cap        cone size limit; a signal or cell with a larger cone shares with nothing
     Signals go largest cone first. Each cell's cone grows as signals join it, so every pair of signals
-    on one cell has disjoint cones (the rule of Agrawal and Chakrabarty). New cells are named __wc<k>."""
+    on one cell has disjoint cones (the rule of Agrawal and Chakrabarty). New cells are named __wc<k>.
+    loc, dmax  locality (sharing only within reach of the wiring): with a finite dmax, a signal may join a cell
+               only if the cell's anchor is within Manhattan distance dmax of the signal's location (loc, same
+               units). An existing cell's anchor is its own location (cells without one are not shared); a new
+               cell's anchor is its first signal. Candidates come from a grid of dmax-sized buckets."""
+    local = loc is not None and dmax != math.inf
+    grid: dict[tuple[int, int], list[Cell]] = collections.defaultdict(list)
+    anchor: dict[Cell, tuple[int, int]] = {}
+    G = max(1, int(dmax)) if local else 1
+
+    def gkey(p: tuple[int, int]) -> tuple[int, int]:
+        return (p[0] // G, p[1] // G)
+
+    if local:
+        assert loc is not None
+        for c in cells:
+            if c in loc:
+                anchor[c] = loc[c]
+                grid[gkey(loc[c])].append(c)
     cones = {s: sig_cone(s, cap) for s in signals}
     def size(s: Net) -> int:
         c = cones[s]
@@ -332,7 +351,7 @@ def assign_sparse(signals: list[Net], sig_cone: ConeFn, cells: list[Cell], cell_
     order = sorted(signals, key=lambda s: -size(s))
     bins: dict[Cell, Cone] = {}  # cell -> union of the cones of its signals (and its own)
     members: collections.Counter[Cell] = collections.Counter()
-    open_bins = list(cells)
+    open_bins = list(cells) if not local else []
     rng.shuffle(open_bins)
     closed: set[Cell] = set()    # full or unusable; removed from open_bins lazily
     unusable: set[Cell] = set()  # cone over cap: shares with nothing
@@ -341,7 +360,30 @@ def assign_sparse(signals: list[Net], sig_cone: ConeFn, cells: list[Cell], cell_
     for s in order:
         cs = cones[s]
         pick: Cell | None = None
-        if cs is not None and open_bins:
+        if cs is not None and local:
+            assert loc is not None
+            p = loc.get(s)
+            near: list[Cell] = []
+            if p is not None:
+                kx, ky = gkey(p)
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for b in grid.get((kx + dx, ky + dy), ()):
+                            a = anchor[b]
+                            if b not in closed and b not in unusable and abs(a[0] - p[0]) + abs(a[1] - p[1]) <= dmax:
+                                near.append(b)
+            for b in rng.sample(near, min(cand, len(near))):
+                if b not in bins:
+                    c = cell_cone(b, cap) if not b.startswith("__wc") else set()
+                    if c is None:
+                        unusable.add(b)
+                        closed.add(b)
+                        continue
+                    bins[b] = c
+                if cs.isdisjoint(bins[b]):
+                    pick = b
+                    break
+        elif cs is not None and open_bins:
             if len(closed) > len(open_bins) // 2:  # compact lazily removed bins
                 open_bins = [b for b in open_bins if b not in closed]
                 closed = set()
@@ -364,7 +406,13 @@ def assign_sparse(signals: list[Net], sig_cone: ConeFn, cells: list[Cell], cell_
             pick = f"__wc{new}"
             new += 1
             bins[pick] = set()
-            open_bins.append(pick)
+            if local:
+                assert loc is not None
+                if s in loc:
+                    anchor[pick] = loc[s]
+                    grid[gkey(loc[s])].append(pick)
+            else:
+                open_bins.append(pick)
         out[s] = pick
         members[pick] += 1
         if cs is not None:
@@ -375,6 +423,25 @@ def assign_sparse(signals: list[Net], sig_cone: ConeFn, cells: list[Cell], cell_
             closed.add(pick)
     used = len(set(out.values()))
     return out, new, used
+
+
+def net_locations(D: "SparseDie", xy_path: str, ioxy_path: str, gate_order: list[Net]) -> dict[str, tuple[int, int]]:
+    """Placement location (DEF units) of every net and scan cell a die's sharing can use: a gate's output net
+    at its cell, a flip-flop or SRAM pin (.ioxy) at its cell, an inbound net at its first sink on this die
+    (where its injector would sit). Chip pins have no location."""
+    loc: dict[str, tuple[int, int]] = {}
+    for g_, l in zip(gate_order, open(xy_path)):
+        x, y = l.split()
+        loc[g_] = (int(x), int(y))
+    for l in open(ioxy_path):
+        k, n, x, y = l.split()
+        loc.setdefault(n, (int(x), int(y)))
+    for s in D.cut_in:
+        for u in D.users.get(s, ()):
+            if u in loc:
+                loc[s] = loc[u]
+                break
+    return loc
 
 
 def run_group(job: GroupJob) -> GroupResult:
@@ -474,6 +541,9 @@ def main() -> None:
                     "lowest score first by --tap-rank")
     ap.add_argument("--tap-rank", choices=["private", "noderank"], default="noderank",
                     help="score for --tap-drop: private node count (as rule 3) or NodeRank error flow")
+    ap.add_argument("--share-dist", type=float, default=math.inf,
+                    help="locality: a net shares a cell only with nets within this Manhattan distance (um) of the "
+                         "cell's anchor; needs <part>.xy, .ioxy and the bench in their gate order (DEF units: 2000/um)")
     ap.add_argument("--share-ff-only", action="store_true",
                     help="inbound nets share only flip-flop scan cells (launch at capture, for at-speed test), never "
                          "chip inputs or SRAM read data. Needs <part>.iodie and <part>.macroin")
@@ -488,6 +558,7 @@ def main() -> None:
     # 1. netlist, partition and die
     t0 = time.time()
     inputs, outputs, gates = parse_bench(a.bench)
+    gate_order = list(gates)
     die = read_partition(a.part.split(":", 1)[1], gates, inputs)
     T["parse"] = time.time() - t0
     t0 = time.time()
@@ -497,6 +568,12 @@ def main() -> None:
     t0 = time.time()
     # 2a. control: each inbound net gets an existing scan input or a new injector
     rng = random.Random(a.seed)
+    loc: dict[str, tuple[int, int]] | None = None
+    dmax = math.inf
+    if a.share_dist != math.inf:  # sharing only within reach of the wiring
+        base_l = a.part.split(":", 1)[1].rsplit(".die", 1)[0]
+        loc = net_locations(D, base_l + ".xy", base_l + ".ioxy", gate_order)
+        dmax = a.share_dist * 2000
     if a.full_wrapper:
         ctl = {s: f"__wc{k}" for k, s in enumerate(D.cut_in)}
         nc = cu = len(ctl)
@@ -507,7 +584,7 @@ def main() -> None:
             ffq_ = {l.split()[1] for l in open(base_ + ".iodie") if l.startswith("I ")}
             ffq_ -= {l.strip() for l in open(base_ + ".macroin")}
             srcs = [p for p in D.pis if p in ffq_]
-        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, srcs, D.fanout_cone, a.q, a.cand, a.cone_cap, rng)
+        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, srcs, D.fanout_cone, a.q, a.cand, a.cone_cap, rng, loc, dmax)
     # 2b. which outbound nets to observe (rules 2, 1, 3 below; or the older --obs-frac)
     outs: list[Net] = D.cut_out
     chain: frozenset[Net] = frozenset()
@@ -536,7 +613,7 @@ def main() -> None:
         obs = {s: f"__wc{k}" for k, s in enumerate(outs)}
         no = ou = len(obs)
     else:
-        obs, no, ou = assign_sparse(outs, D.fanin_cone, D.pos, D.fanin_cone, a.q, a.cand, a.cone_cap, rng)
+        obs, no, ou = assign_sparse(outs, D.fanin_cone, D.pos, D.fanin_cone, a.q, a.cand, a.cone_cap, rng, loc, dmax)
     T["assign"] = time.time() - t0
     # 3. pre-bond die netlist (inbound nets with no cell stay as free inputs) and fault sample
     t0 = time.time()
@@ -627,7 +704,7 @@ def main() -> None:
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, tap_budget=budget, chain_nets=len(chain), ffd_inbound=len(D.ffd_in), share_ff_only=a.share_ff_only, chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, tap_budget=budget, chain_nets=len(chain), ffd_inbound=len(D.ffd_in), share_ff_only=a.share_ff_only, share_dist=(None if a.share_dist == math.inf else a.share_dist), chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 

@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prebond_exp import parse_bench  # noqa: E402
 from reuse_exp import build_netlist, read_partition  # noqa: E402
 from fsim import FaultSim, read_patterns  # noqa: E402
-from scale import SparseDie, assign_sparse  # noqa: E402
+from scale import SparseDie, assign_sparse, net_locations  # noqa: E402
 from nltypes import Gates, Net  # noqa: E402
 
 
@@ -112,6 +112,8 @@ def main() -> None:
                     help="pre-bond: rule 2 off (tap outbound nets driven by a flip-flop Q too)")
     ap.add_argument("--sites", type=int, default=2000)
     ap.add_argument("--sites-file", help="grade these sites (JSON list) instead of a random sample")
+    ap.add_argument("--share-dist", type=float, default=float("inf"),
+                    help="pre-bond: sharing only within this Manhattan distance (um), as scale.py --share-dist")
     ap.add_argument("--q", type=int, default=16, help="pre-bond: at most q inbound nets share one cell (1: no sharing)")
     ap.add_argument("--tag", default="", help="suffix for output names")
     ap.add_argument("--limit", type=int, default=10000)
@@ -134,6 +136,7 @@ def main() -> None:
     rename: dict[Net, Net] = {}
     ctl: dict[Net, str] = {}
     new_cells = 0
+    new_obs = 0
     if a.full:
         ci, co, cg = inputs, outputs, gates
         loc: dict[Net, Net | None] = {q: d for q, d in ffd.items()}
@@ -143,7 +146,13 @@ def main() -> None:
         chain = frozenset() if a.no_ff_chain else frozenset(x for x in D.cut_out if x in ffq)
         r = random.Random(a.seed)
         srcs = [p for p in D.pis if p in ffd and p not in mac] if a.share_ff_only else D.pis
-        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, srcs, D.fanout_cone, a.q, 16, 5000, r)
+        place: dict[str, tuple[int, int]] | None = None
+        dmax = float("inf")
+        if a.share_dist != float("inf"):
+            place = net_locations(D, a.base + ".xy", a.base + ".ioxy", list(gates))
+            dmax = a.share_dist * 2000
+            tag += f"_sd{a.share_dist:g}"
+        ctl, nc, cu = assign_sparse(D.cut_in, D.fanout_cone, srcs, D.fanout_cone, a.q, 16, 5000, r, place, dmax)
         new_cells = sum(1 for c in set(ctl.values()) if c.startswith("__wc"))
         if a.share_ff_only:
             tag += "_ffshare"
@@ -157,7 +166,8 @@ def main() -> None:
             outs = D.select_observed(chain)
             if a.tap_budget:
                 outs = D.budget_drop(outs, chain, a.tap_budget)[0]
-        obs, _, _ = assign_sparse(outs, D.fanin_cone, D.pos, D.fanin_cone, 16, 16, 5000, r)
+        obs, no_, _ = assign_sparse(outs, D.fanin_cone, D.pos, D.fanin_cone, 16, 16, 5000, r, place, dmax)
+        new_obs = no_
         text, _ = build_netlist(D, ctl, obs)
         p = os.path.join(a.workdir, tag + ".die.bench")
         open(p, "w").write(text)
@@ -183,7 +193,7 @@ def main() -> None:
         print(f"flip-flops with D from the other die: {len(ffx)} of {len(loc)}", file=sys.stderr)
     tag += a.tag
     res: dict[str, object] = dict(design=os.path.basename(a.base), die=a.die, mode=tag.split(f"_d{a.die}_")[1], sites=len(sites),
-                                  new_ctl_cells=(None if a.full else new_cells),
+                                  new_ctl_cells=(None if a.full else new_cells), new_obs_cells=(None if a.full else new_obs),
                                   gates=len(cg), inputs=len(ci))
     fs = FaultSim(ci, co, cg)
     xin_orig = [i for i in ci if i in xs]
