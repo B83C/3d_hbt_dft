@@ -100,3 +100,20 @@ SparseDie) decides whether the batch stays, else the batch size halves. Up to 30
 - Fairness: all columns are costed with our model (0.75 GE per cross-die net + 2.3 GE per rule 1 + 2 tap).
   Under Kumar's own model (a cell for every cut net not driven by a flip-flop) the ranking may differ; their
   method optimises that model, not ours. Dedicated scan cells are not in this objective. Placement-blind.
+
+## Re-cost with dedicated scan cells and under Kumar's own model (`part_recost.py`, `run_recost_fs.sh`, `part_res/recost.jsonl`)
+
+Splits regenerated (k = 256, seeds 1-3; min-cut w = 1, Kumar w = 10, ours w = 2 + 30 rounds of refinement) and
+costed three ways: our objective (0.75 x cut + 2.3 x rule 1 + 2 taps); the same plus 7 GE per dedicated scan cell
+after disjoint-cone sharing; and Kumar's own model (one scan cell per cut-net end not at a flip-flop, no sharing).
+
+| Ours vs Kumar w = 10 | Median | Range | Designs better |
+|---|---|---|---|
+| Objective only | -14.8 % | -24.8 .. -0.5 % | 11 / 11 |
+| With dedicated scan cells | -14.8 % | -23.7 .. +0.8 % | 10 / 11 (bp +0.8 %) |
+| Kumar's own model (cells) | -9.2 % | -19.6 .. -3.3 % | 11 / 11 |
+
+- Including dedicated cells does not change the ranking. They add 1-40 % on top of the objective for our splits
+  (ariane 37-40 %, bp_multi 25 %, most others 1-7 %), so a next objective should count them.
+- Ours wins under Kumar's own model too, because the refinement also lowers the cut.
+- Values differ slightly from the stage A/B tables above (seeds 1-3 regenerated, not 1-5). Still placement-blind.
