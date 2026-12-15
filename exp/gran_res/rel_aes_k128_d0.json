@@ -1,0 +1,1 @@
+{"die": "aes_k128_d0", "sampled": 50057, "sample_match": false, "used": 48941, "cov_used": 98.84, "ceil_used": 99.56, "split_only": 532, "both": 37, "ceil_only": 177, "rel": 98.91}

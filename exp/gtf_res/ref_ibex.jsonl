@@ -1,0 +1,1 @@
+{"design": "ibex", "die": 0, "mode": "full", "sites": 2000, "new_ctl_cells": null, "new_obs_cells": null, "gates": 54116, "inputs": 2090, "rise": {"targets": 2000, "patterns": 636, "detected": 1902, "aborted": 0}, "fall": {"targets": 2000, "patterns": 705, "detected": 1889, "aborted": 0}, "tf_cov": 94.78, "t": 997.9}

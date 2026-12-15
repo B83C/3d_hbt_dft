@@ -1,0 +1,1 @@
+{"design": "ibex_placer", "die": 0, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 1105, "new_ctl_cells": 64, "new_obs_cells": 8, "gates": 30104, "inputs": 1122, "rise": {"targets": 1105, "patterns": 342, "detected": 1056, "aborted": 2}, "fall": {"targets": 1105, "patterns": 352, "detected": 1057, "aborted": 3}, "tf_cov": 95.61, "t": 57.0}

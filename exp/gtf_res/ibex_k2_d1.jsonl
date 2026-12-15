@@ -1,0 +1,1 @@
+{"design": "ibex_k2", "die": 1, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 984, "new_ctl_cells": 5, "new_obs_cells": 9, "gates": 26571, "inputs": 1234, "rise": {"targets": 984, "patterns": 334, "detected": 969, "aborted": 0}, "fall": {"targets": 984, "patterns": 367, "detected": 961, "aborted": 0}, "tf_cov": 98.07, "t": 38.1}

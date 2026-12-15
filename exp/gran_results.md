@@ -54,6 +54,30 @@ divides by GE at 5 M gates).
 
 All points, including k = 16 and 128 and the random upper bound: `part_res/gran.jsonl`.
 
+## Coverage per split (ATPG part, 2026-12-15)
+
+Same splits (saved by `part_gran.py`, identical cut sizes), each die graded against its design's undivided reference
+on one whole-design sample: stuck-at 100 k faults (`gran_prep_fs.sh` / `gran_fs2.sh` on fs; cmp_ceiling, rules 1 + 2,
+1 % budget) and at-speed 2,000 sites (`run_gtf.sh` on wn; full recipe: rule 2 off, flip-flop D injectors,
+flip-flop-only sharing, launch-capable cells, 1 % budget; reference at conflict limit 100 k). Each die uses its share
+of the sample (`gran_filter.py`, `tf_loc.py --sites-file`). Table: `gran_res/coverage_table.txt` (`gran_ana.py`).
+
+| Design | Splits (signals per cell) | Stuck-at relative, both dies | At-speed relative, both dies |
+|---|---|---|---|
+| ibex | 0.021-0.195 | 98.59-98.94 % | 97.5-99.4 % |
+| aes | 0.012-0.276 | 98.67-99.16 % | 98.5-99.3 % |
+| jpeg | 0.005-0.203 | 98.21-99.66 % | 97.9-99.2 % |
+| bp_be | 0.004-0.116 | 97.83-99.02 % | 97.8-99.2 % |
+| ariane133 | 0.007-0.089 | 98.15-98.85 % | 96.7-99.2 % |
+
+- **Coverage does not depend on cut density.** All 50 stuck-at die points are >= 97.83 % (fixed 1 % budget, no
+  per-die tuning); at-speed 96.7-99.4 %, one point below 97.5 % (ariane133 placer split d1, 96.7 %).
+- So across the range, the schemes differ in cost and timing, not coverage: ours 1.1-2.2 GE per signal and 2-4 ps
+  per crossing; series-MUX reuse 4.1-8.5 GE and one MUX delay per crossing, with crossings per path growing to
+  12-14 at gate-level density.
+- Not run: the random split (no locality; structural upper bound only), coverage for the full wrapper and MUX-reuse
+  schemes (assumed equal to ours: they observe every outbound net).
+
 - **Coarse cuts (<= 0.04 signals per cell): everything is cheap in absolute terms** (ours 0.5-10 %, MUX reuse
   2-33 %), but the schemes do not converge per signal: ours stays 2-5x cheaper.
 - **At about 0.1 signals per cell (the target's 500 k / 5 M), MUX reuse needs 47-104 % against ours 12.5-17 %.**

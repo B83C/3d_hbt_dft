@@ -1,0 +1,1 @@
+{"design": "aes_k128", "die": 1, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 999, "new_ctl_cells": 1, "new_obs_cells": 0, "gates": 24614, "inputs": 404, "rise": {"targets": 999, "patterns": 235, "detected": 944, "aborted": 0}, "fall": {"targets": 999, "patterns": 250, "detected": 943, "aborted": 0}, "tf_cov": 94.44, "t": 5.9}

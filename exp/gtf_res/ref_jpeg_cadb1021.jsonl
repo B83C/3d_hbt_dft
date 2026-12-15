@@ -1,0 +1,1 @@
+{"design": "jpeg_cadb1021", "die": 0, "mode": "full", "sites": 2000, "new_ctl_cells": null, "new_obs_cells": null, "gates": 190983, "inputs": 4390, "rise": {"targets": 2000, "patterns": 82, "detected": 1827, "aborted": 0}, "fall": {"targets": 2000, "patterns": 85, "detected": 1829, "aborted": 0}, "tf_cov": 91.4, "t": 18.8}

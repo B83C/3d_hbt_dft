@@ -1,0 +1,1 @@
+{"design": "aes_k16", "die": 1, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 993, "new_ctl_cells": 7, "new_obs_cells": 0, "gates": 24694, "inputs": 430, "rise": {"targets": 993, "patterns": 169, "detected": 950, "aborted": 0}, "fall": {"targets": 993, "patterns": 175, "detected": 947, "aborted": 0}, "tf_cov": 95.52, "t": 3.8}

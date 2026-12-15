@@ -1,0 +1,1 @@
+{"design": "aes_placer", "die": 0, "mode": "tb0.01_ffshare_norule2_ffd", "sites": 617, "new_ctl_cells": 0, "new_obs_cells": 31, "gates": 15095, "inputs": 612, "rise": {"targets": 617, "patterns": 83, "detected": 543, "aborted": 0}, "fall": {"targets": 617, "patterns": 78, "detected": 543, "aborted": 0}, "tf_cov": 88.01, "t": 1.9}

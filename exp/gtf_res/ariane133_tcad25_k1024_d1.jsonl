@@ -1,0 +1,1 @@
+{"design": "ariane133_tcad25_k1024", "die": 1, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 1047, "new_ctl_cells": 133, "new_obs_cells": 5, "gates": 269282, "inputs": 12710, "rise": {"targets": 1047, "patterns": 308, "detected": 910, "aborted": 0}, "fall": {"targets": 1047, "patterns": 318, "detected": 908, "aborted": 0}, "tf_cov": 86.82, "t": 105.4}

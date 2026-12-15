@@ -1,0 +1,1 @@
+{"design": "ibex_k1024", "die": 1, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 975, "new_ctl_cells": 28, "new_obs_cells": 0, "gates": 27458, "inputs": 1105, "rise": {"targets": 975, "patterns": 246, "detected": 945, "aborted": 0}, "fall": {"targets": 975, "patterns": 257, "detected": 946, "aborted": 0}, "tf_cov": 96.97, "t": 13.8}

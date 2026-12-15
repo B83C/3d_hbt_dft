@@ -1,0 +1,1 @@
+{"design": "jpeg_cadb1021_k128", "die": 1, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 977, "new_ctl_cells": 14, "new_obs_cells": 0, "gates": 95657, "inputs": 1921, "rise": {"targets": 977, "patterns": 80, "detected": 936, "aborted": 0}, "fall": {"targets": 977, "patterns": 76, "detected": 935, "aborted": 0}, "tf_cov": 95.75, "t": 10.0}

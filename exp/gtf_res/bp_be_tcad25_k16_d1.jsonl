@@ -1,0 +1,1 @@
+{"design": "bp_be_tcad25_k16", "die": 1, "mode": "tb0.01_ffshare_norule2_launch_ffd", "sites": 998, "new_ctl_cells": 15, "new_obs_cells": 0, "gates": 79048, "inputs": 4095, "rise": {"targets": 998, "patterns": 155, "detected": 923, "aborted": 0}, "fall": {"targets": 998, "patterns": 170, "detected": 900, "aborted": 0}, "tf_cov": 91.33, "t": 13.0}

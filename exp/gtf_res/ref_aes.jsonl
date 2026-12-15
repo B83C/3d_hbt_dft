@@ -1,0 +1,1 @@
+{"design": "aes", "die": 0, "mode": "full", "sites": 2000, "new_ctl_cells": null, "new_obs_cells": null, "gates": 48871, "inputs": 821, "rise": {"targets": 2000, "patterns": 256, "detected": 1907, "aborted": 0}, "fall": {"targets": 2000, "patterns": 256, "detected": 1905, "aborted": 0}, "tf_cov": 95.3, "t": 7.4}

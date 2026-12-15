@@ -1,0 +1,1 @@
+{"design": "bp_be_tcad25", "die": 0, "mode": "full", "sites": 2000, "new_ctl_cells": null, "new_obs_cells": null, "gates": 156783, "inputs": 10456, "rise": {"targets": 2000, "patterns": 414, "detected": 1791, "aborted": 0}, "fall": {"targets": 2000, "patterns": 477, "detected": 1735, "aborted": 0}, "tf_cov": 88.15, "t": 95.6}
