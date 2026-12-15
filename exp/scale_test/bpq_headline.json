@@ -1,0 +1,55 @@
+{
+ "design": "bp_quad_cadb0013",
+ "design_ge": 3468054,
+ "logic_cells": 1170093,
+ "other_cells": {
+  "other:fakeram45": 220,
+  "other:HBT": 53139
+ },
+ "cross_signals": 51697,
+ "signals_per_ge": 0.0149,
+ "per_die": {
+  "0": {
+   "inbound": 24444,
+   "outbound": 26139,
+   "taps": 7780,
+   "taps_full": 17899,
+   "new_ctl": 625,
+   "new_obs": 75,
+   "ours_xor": 41438.2,
+   "ours_mat": 31018.640000000003,
+   "ours_mat_full": 41209.13,
+   "mux_reuse": 135503.78,
+   "wrapper": 427413
+  },
+  "1": {
+   "inbound": 25520,
+   "outbound": 25558,
+   "taps": 6991,
+   "taps_full": 17285,
+   "new_ctl": 514,
+   "new_obs": 108,
+   "ours_xor": 39852.94,
+   "ours_mat": 30257.69,
+   "ours_mat_full": 40627.450000000004,
+   "mux_reuse": 141021.4,
+   "wrapper": 434106
+  }
+ },
+ "ge_per_signal": {
+  "ours_xor": 1.572,
+  "ours_mat": 1.185,
+  "ours_mat_full": 1.583,
+  "mux_reuse": 5.349,
+  "wrapper": 16.665
+ },
+ "pct_of_design": {
+  "ours_xor": 2.34,
+  "ours_mat": 1.77,
+  "ours_mat_full": 2.36,
+  "mux_reuse": 7.97,
+  "wrapper": 24.84
+ },
+ "crossings_mean": 3.12,
+ "crossings_max": 13
+}
