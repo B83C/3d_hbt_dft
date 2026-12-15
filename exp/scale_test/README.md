@@ -40,3 +40,16 @@ an input-position index and a fault-by-site index, keeping the original order). 
 | Group split | 384 s | 363 s (still about 6x for 4x: a superlinear part remains) |
 | Total wall time / peak memory | 1,810 s / 12.35 GB | 1,622 s / 11.7 GB |
 | Results | cov 87.86 %, 31,118 taps, 2,791 cells | identical |
+
+## Step 2: target density (2026-12-16, wn1, `run_fine4x_wn1.sh`)
+
+bp_quad re-split densely with the placement checkerboard (`resplit.py --target 0.107`, keeps locality): 126,753
+cross-die nets per copy, 0.108 per cell; tiled 4x: **about 507 k cross-die signals on 4.7 M cells** (14.6 M primitive
+gates, about 13.9 M NAND2 equivalents) - the target's signal count, and its 0.1 signals per cell ratio (per NAND2
+equivalent it is 0.036, since a NanGate cell averages about 3 NAND2 equivalents).
+
+Stuck-at flow on die 0 (7.33 M gates, 278,028 outbound / 251,556 inbound nets, rules 1 + 2, 2 % budget, 100 k sampled
+faults, 12 jobs): **705 s, 14.4 GB peak**; 82,552 taps (29.7 % of outbound nets), 1,928 dedicated cells, raw coverage
+89.26 % (no undivided reference at this size, so no relative coverage). Stage times: parse 74, die build 83, sharing
+183, group split 189, ATPG + grading 172 s. Caveat: the copies are independent and the split is a checkerboard, not
+a placer's 3D split.

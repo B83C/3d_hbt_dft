@@ -51,10 +51,12 @@ with the read matrix (at most 64).
 | C, share within 50 um, the rest as bits | 1.155 (-7 %) | 11.6 % | today's (sharing loses no coverage, `locality_results.md`) |
 | C, share within 20 um | 1.255 (+2 %) | 12.6 % | today's |
 | C, share within 10 um | 1.406 (+14 %) | 14.1 % | today's |
-| B: one bit per inbound net, no sharing (no sharing wires) | 2.801 (+127 %) | 28.0 % | ATPG running (`run_ctlown_fs.sh`) |
+| B: one bit per inbound net, no sharing (no sharing wires) | 2.801 (+127 %) | 28.0 % | graded on 24 dies (`run_ctlown_fs.sh`, `ceil_res/own_vs_ceiling.jsonl`): -0.10 .. +0.00 points vs today, median -0.01; no die better |
 
 - **A is the win**: 11.0 % of logic at the target with today's coverage. C at 50 um keeps sharing wires short (<= 50
-  um) for 11.6 %. B is too expensive: 105,368 bits at 1.67 GE cost more than the sharing they replace.
+  um) for 11.6 %. B is too expensive (105,368 bits at 1.67 GE) and buys no coverage: fully independent control
+  of every inbound net changes coverage by -0.10 .. +0.00 points, confirming that disjoint-cone sharing loses
+  nothing.
 - Test time: per pattern, R row writes (R <= 64) and, for each row, its write columns' data loaded (W chains of the
   column-data scan flip-flops). With 8 chains, A adds R write cycles; it exceeds the scan shift only on aes d1 (22 vs
   14 cycles) and jpeg d1 (64 vs 58), as for the read matrix. B adds up to 896 cycles (jpeg d1) against a 58-cycle
