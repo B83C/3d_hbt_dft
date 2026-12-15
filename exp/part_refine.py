@@ -6,12 +6,14 @@ Each round: for every tap net, its driving cell is a candidate to move to the ot
 crossing if all its sinks are there). Candidates whose move does not increase the cut (counted from net pins)
 are sorted by cut gain and moved in a batch of at most M, within the 3 % balance. The exact objective is then
 recomputed; the batch is kept if the objective fell, otherwise undone and M halved. Stops after R rounds or M < 1.
-usage: part_refine.py EXPDIR base OUTDIR CONFIG K W SEED [R]   -> one JSON line per round
+usage: part_refine.py EXPDIR base OUTDIR CONFIG K W SEED [R [SAVE]]   -> one JSON line per round
+SAVE: write the final split as SAVE.die / SAVE.iodie (R = 0: the KaHyPar split itself)
 """
 import sys, collections, random, json, time, os
 exp, base, outd, cfg = sys.argv[1:5]
 K, W, SEED = int(sys.argv[5]), int(sys.argv[6]), int(sys.argv[7])
 R = int(sys.argv[8]) if len(sys.argv) > 8 else 15
+SAVE = sys.argv[9] if len(sys.argv) > 9 else None
 sys.path.insert(0, exp)
 import kahypar  # pyright: ignore[reportMissingImports]
 from prebond_exp import parse_bench
@@ -121,5 +123,9 @@ for rnd in range(1, R + 1):
         M //= 2
     print(json.dumps(dict(design=name, k=K, w=W, seed=SEED, round=rnd, moved=len(moved), kept=keep, cut=cut,
                           taps=len(taps), obj=round(obj, 1), t=round(time.time() - t0, 1))), flush=True)
+if SAVE:
+    die_ = [dv[gv[gn]] for gn in names]
+    open(SAVE + ".die", "w").write("\n".join(map(str, die_)) + "\n")
+    open(SAVE + ".iodie", "w").write("".join(f"{a} {b} {dv[V(('c',) + p)]}\n" for (a, b), p in ioxy.items()))
 print(json.dumps(dict(design=name, k=K, w=W, seed=SEED, final=True, start=start, cut=cut, taps=len(taps), obj=round(obj, 1),
                       change_pct=round(100 * (obj / start["obj"] - 1), 2))), flush=True)
