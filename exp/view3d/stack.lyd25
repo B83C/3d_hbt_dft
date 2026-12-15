@@ -1,0 +1,19 @@
+# KLayout 2.5D view of a two-die hybrid-bonded stack (build.py output). Open the GDS, then Tools > 2.5d View and
+# run this script. Face to face: die 0 (bottom) from active up to metal1, the bond interface (hybrid-bond pads and
+# DFT markers), die 1 (top) flipped: metal1 down to active. Heights in um, exaggerated; use the view's z scale.
+# die 0
+z(input(1, 0), zstart: 0.00, zstop: 0.04, color: 0x8fbc8f, name: "die0 active")
+z(input(9, 0), zstart: 0.04, zstop: 0.07, color: 0xcc3333, name: "die0 poly")
+z(input(10, 0), zstart: 0.07, zstop: 0.10, color: 0x444444, name: "die0 contact")
+z(input(11, 0), zstart: 0.10, zstop: 0.16, color: 0x3366cc, name: "die0 metal1")
+# bond interface: DFT markers of die 0, hybrid-bond pads, DFT markers of die 1
+z(input(202, 0), zstart: 0.16, zstop: 0.30, color: 0x00a0ff, name: "die0 injector sites")
+z(input(201, 0), zstart: 0.16, zstop: 0.45, color: 0xff0000, name: "die0 tapped outbound nets")
+z(input(200, 0), zstart: 0.45, zstop: 0.55, color: 0xd4a017, name: "hybrid-bond pads")
+z(input(211, 0), zstart: 0.55, zstop: 0.84, color: 0xff3399, name: "die1 tapped outbound nets")
+z(input(212, 0), zstart: 0.70, zstop: 0.84, color: 0x66ccff, name: "die1 injector sites")
+# die 1, flipped
+z(input(111, 0), zstart: 0.84, zstop: 0.90, color: 0x3366cc, name: "die1 metal1")
+z(input(110, 0), zstart: 0.90, zstop: 0.93, color: 0x444444, name: "die1 contact")
+z(input(109, 0), zstart: 0.93, zstop: 0.96, color: 0xcc3333, name: "die1 poly")
+z(input(101, 0), zstart: 0.96, zstop: 1.00, color: 0x8fbc8f, name: "die1 active")
