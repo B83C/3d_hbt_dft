@@ -98,5 +98,46 @@ def main():
             print(column(c, t, n, "read0"), flush=True)
 
 
+def column_p(corner, temp, n, case, wire_ff_per_um=0.2, length_um=500.0, keeper_l=1.0, hold_ns=50.0):
+    """PMOS read ports on a bitline precharged LOW (for a denser cell using the n-well half of the row): VDD - M2p
+    (gate = RWLB, active low) - M1p (gate = tapped net) - RBL. A net at 0 charges RBL; sense inverter output falls.
+    read1 = selected net 0 (bitline rises); read0 = selected net 1, every other net 0, their rows off (worst
+    leakage up). Weak NMOS keeper (gate = sense output) holds RBL low; NMOS precharge to ground."""
+    L = [f"* pcolumn {n} {case} {corner}", f'.lib "{PDK}/libs.tech/ngspice/sky130.lib.spice" {corner}',
+         f'.include "{PDK}/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"', f".temp {temp}",
+         "Vdd VPWR 0 1.8",
+         "Vpre pre 0 PWL(0 1.8 1n 1.8 1.05n 0)",
+         f"Cw rbl 0 {wire_ff_per_um * length_um}f",
+         f"Xpc rbl pre 0 0 {NF} w=0.65 l=0.15",
+         f"Xkp rbl so 0 0 {NF} w=0.42 l={keeper_l}",
+         "Xsa rbl 0 0 VPWR VPWR so sky130_fd_sc_hd__inv_1"]
+    for k in range(n):
+        sel = k == 0
+        net = (0 if case == "read1" else 1) if sel else 0
+        L.append(f"Vn{k} n{k} 0 {1.8 * net}")
+        L.append(f"Vw{k} wb{k} 0 " + ("PWL(0 1.8 1.2n 1.8 1.25n 0)" if sel else "1.8"))
+        L.append(f"Xa{k} x{k} wb{k} VPWR VPWR {PF} w=0.42 l=0.15 {G}")
+        L.append(f"Xb{k} rbl n{k} x{k} VPWR {PF} w=0.42 l=0.15 {G}")
+    if case == "read1":
+        L += [".tran 2p 8n", ".meas tran tread TRIG v(wb0) VAL=0.9 FALL=1 TARG v(so) VAL=0.9 FALL=1"]
+    else:
+        end = 1.25 + hold_ns
+        L += [f".tran 20p {end}n", f".meas tran vso FIND v(so) AT={end - 0.01}n",
+              f".meas tran vmax MAX v(rbl) FROM=1.3n TO={end - 0.01}n"]
+    L.append(".end")
+    o = run("\n".join(L))
+    if case == "read1":
+        t = num(r"\btread", o)
+        return dict(port="pmos", corner=corner, temp=temp, n=n, case=case, read_ps=round(1e12 * t, 1) if t else None)
+    return dict(port="pmos", corner=corner, temp=temp, n=n, case=case, hold_ns=hold_ns, rbl_max_v=num(r"\bvmax", o),
+                so_end_v=num(r"\bvso", o), error=(num(r"\bvso", o) or 1.8) < 0.9)
+
+
+def main_p():
+    for c, t in (("tt", 27), ("ss", 27), ("ff", 85)):
+        print(column_p(c, t, 64, "read1"), flush=True)
+        print(column_p(c, t, 64, "read0"), flush=True)
+
+
 if __name__ == "__main__":
-    main()
+    main_p() if sys.argv[1:2] == ["pmos"] else main()

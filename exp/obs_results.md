@@ -201,8 +201,16 @@ the top: at 14.0 % it pays off only while die yield is below about 86 % (break-e
 **Correction (2026-12-15): dedicated scan cells were not counted.** The figures above count the injector and the
 tap XOR leaf only. Where disjoint-cone sharing finds no existing scan cell, a new dedicated scan cell is added
 (control or observation). At the per-die budget that is 3,711 cells over 24 dies (113,504 cross-die signals),
-at about 7 GE each (sky130 `sdfxtp_1`, 26.3 um2): **+0.23 GE per signal, so the per-die budget with the TG
-injector is 1.63 GE (16.3 % of logic), not 1.40 GE (14.0 %)**, above the 10-15 % budget. einvn_0: 2.18 GE.
+at about 7 GE each (sky130 `sdfxtp_1`, 26.3 um2): +0.23 GE per signal.
+
+**Single area model (2026-12-15, `area_model.py` -> `am64.jsonl`; the source for README, limitations and
+matrix_results).** It recomputes each die's taps and its new control and observation cells with the same random
+sequence as `scale.py` and checks both against the stuck-at run (all 24 dies equal). Pooled over 113,504 cross-die
+signals: TG injectors 0.696 (0.75 GE on each of the 105,368 *inbound* nets; flip-flop D inputs fed from the other
+die need none for stuck-at, scan loads those flip-flops) + XOR leaves 0.664 (2.34 GE x 32,197 taps) + dedicated
+scan cells 0.229 (2,957 control + 754 observation, 7 GE) = **1.59 GE per signal, 15.9 % of logic** at 5 M gates /
+500 k signals. einvn_0 instead of the TG cell: 2.10 GE, 21.0 %. The earlier 1.63 GE charged an injector to every
+outbound net (+0.05) and rounded the XOR leaf to 2.3 GE.
 
 ## Related methods
 

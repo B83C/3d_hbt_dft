@@ -37,7 +37,8 @@ undivided design, over those detected in the undivided design. The undivided ref
 | Launch capability on dedicated control cells (estimate: a toggle/hold mux, about 2.5 GE each, on top of the cell) | 3,008 cells | ~+0.07 |
 
 Total about +0.24 GE per signal on top of the stuck-at scheme. **Corrected 2026-12-15:** the stuck-at scheme itself
-is 1.63 GE, not 1.40 GE, once its 3,711 dedicated scan cells (about 7 GE each, sky130 `sdfxtp_1`) are counted
-(`../../obs_results.md`, Cost). At-speed total: about 1.87 GE per signal, 18.7 % of logic, above the 10-15 %
-budget. Which cell costs what: 7 GE is the dedicated scan cell itself (needed for stuck-at too); 2.5 GE is the
+is 1.59 GE, not 1.40 GE, once its 3,711 dedicated scan cells (about 7 GE each, sky130 `sdfxtp_1`) are counted
+(single model, `../../area_model.py`, `../../obs_results.md` Cost). At-speed total: about 1.82 GE per signal,
+18.2 % of logic, above the 10-15 % budget. Matrix observation does not help here: it is static and cannot observe
+transition faults, so at-speed observation stays on XOR taps and scan cells. Which cell costs what: 7 GE is the dedicated scan cell itself (needed for stuck-at too); 2.5 GE is the
 extra to make a dedicated control cell launch-capable (at-speed only). The 2.5 GE is an estimate, not a drawn cell.

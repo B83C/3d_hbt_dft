@@ -1,0 +1,6 @@
+{'port': 'pmos', 'corner': 'tt', 'temp': 27, 'n': 64, 'case': 'read1', 'read_ps': None}
+{'port': 'pmos', 'corner': 'tt', 'temp': 27, 'n': 64, 'case': 'read0', 'hold_ns': 50.0, 'rbl_max_v': 9.554305e-06, 'so_end_v': 1.8, 'error': False}
+{'port': 'pmos', 'corner': 'ss', 'temp': 27, 'n': 64, 'case': 'read1', 'read_ps': None}
+{'port': 'pmos', 'corner': 'ss', 'temp': 27, 'n': 64, 'case': 'read0', 'hold_ns': 50.0, 'rbl_max_v': 3.75976e-06, 'so_end_v': 1.8, 'error': False}
+{'port': 'pmos', 'corner': 'ff', 'temp': 85, 'n': 64, 'case': 'read1', 'read_ps': 4624.7}
+{'port': 'pmos', 'corner': 'ff', 'temp': 85, 'n': 64, 'case': 'read0', 'hold_ns': 50.0, 'rbl_max_v': 0.005904886, 'so_end_v': 1.8, 'error': False}

@@ -31,32 +31,43 @@ latch-up rules every library cell fails on its own; extraction gives two series 
 upper (n-well) half of the row is empty; a denser variant could use it for PMOS read ports on low-precharged
 bitlines (not drawn).
 
-## Cost on 24 dies (`matrix_cost.py`, `matrix_cost.txt`)
+## Denser cell with PMOS ports (not pursued)
 
-Per tap 0.83 GE; periphery about 11 GE per column (precharge, keeper, sense inverter, MISR bit) and 7 GE per row
-(shift-register bit and row buffer), grid R x C >= taps with R <= 128 and C chosen to minimise periphery. With a
-matrix, observation needs no dedicated scan cells (only control does).
+Idea: put PMOS read ports in the empty n-well half on bitlines precharged low, about 4 taps per 5 sites. Two findings
+(`spice/matrix_read.py pmos`, raw `spice/matrix_read_p_raw.txt`):
+- **Geometry.** The PMOS strip's four gate lines and contact pads would share the row's middle with the NMOS strip's:
+  a 54-unit pad on an 84-86-unit gate pitch needs two staggered heights per strip, and poly contacts must stay
+  0.235 um from p-diffusion, which leaves no room for a second pad set in a 2.72 um row. The best arrangement is the
+  PMOS strip beside the NMOS one: 4 taps in 9 sites, 0.75 GE per tap instead of 0.83 (-10 %). Not drawn.
+- **Speed.** 64-cell column, minimum PMOS ports (W/L 0.42/0.15, two in series), NMOS precharge to ground and weak
+  NMOS keeper: holding a 0 is fine at all corners, but reading a 1 does not complete within 6.75 ns at tt or ss and
+  takes 4.6 ns at ff 85 C (NMOS ports: 1.1-2.1 ns). Wider PMOS ports would fix the speed but eat the area gain.
 
-| Pooled over 24 dies | Taps | GE per signal | Stuck-at test coverage (relative) |
-|---|---|---|---|
-| XOR taps at the per-die budget (as now) | 32,197 | 1.58 | 97.5-99.6 % |
-| Matrix, same taps | 32,197 | **1.23 (-22 %)**, periphery 0.11 | same |
-| Matrix, full rule 1 + 2 set (no budget) | about 70,000 | **1.55** (about the XOR figure), periphery 0.17 | **99.9-100 % on every die** |
+## Cost on 24 dies (single area model: `area_model.py` -> `am64.jsonl`, `am128.jsonl`)
 
-So the matrix either cuts area by about a fifth at the same coverage, or reaches essentially full stuck-at
-coverage at today's area: the tap budget (rule 3) stops being needed. In % of logic at the target (5 M gates,
-500 k signals): about 12.3 % at the budget, 15.5 % with the full rule-1 set (from 15.8 % for XOR in this
-accounting; the headline 16.3 % counts observation cells from the stuck-at runs, which this script estimates as
-total minus control cells).
+Per tap 0.83 GE (drawn cell). Periphery from sky130 cells: per column 11.34 GE (sense inv_1 1.0, precharge +
+keeper about 1.0, MISR bit = sdfxtp_1 7.0 + xor2_1 2.34), per row 7.34 GE (row shift-register bit dfxtp_1 5.34 +
+buf_4 row driver 2.0); grid R x C >= taps, R <= the column height (64 cells by default for slow-corner margin,
+2.05 vs 2.33 ns; 128 as a variant), C chosen to minimise cost. Observation needs no dedicated scan cells; control
+does (2,957 cells, 0.18 GE per signal). The model recomputes each die's taps and dedicated cells and checks them
+against the stuck-at run: equal on all 24 dies.
 
-## Test time and wiring
+| Pooled over 24 dies (113,504 signals) | Taps | GE per signal, 64-cell columns | 128-cell | % logic | Stuck-at test coverage (relative, graded) |
+|---|---|---|---|---|---|
+| XOR taps at the per-die budget (today) | 32,197 | 1.589 | - | 15.9 % | 97.56-99.55 %, median 98.08 % |
+| (a) Matrix, same taps | 32,197 | **1.236 (-22 %)** | 1.232 | 12.4 % | **identical to today** (same tap set on every die) |
+| (b) Matrix, every rule 1 + 2 tap (no budget) | 68,376 | **1.572 (-1 %)** | 1.552 | 15.7 % | **99.88-100 %, median 99.99 %** (tap set equals the flip-flop-rule runs') |
 
-- Rows per pattern: 21-128 row reads (about 2.5 ns each at ss), against a scan shift of flops / chains cycles per
-  pattern. Small for most dies (1-128 k flip-flops); significant only where a die has few flip-flops (jpeg d1: 17
-  flip-flops, 100 rows; aes d1: 209, 24).
-- Wiring: R row lines across the die width and C column lines across its height: 5-670 mm per die (bp_quad 670 mm
-  on a 2.5 mm die), 2-15 % of one metal layer's tracks (jpeg d1 15 %). Stubs from each tap to its row and column
-  and the routed cost are not modelled.
+Coverage checks: (a) uses the per-die tap sets of today's runs (taps equal on all dies), so its coverage is today's
+XOR coverage; (b) uses exactly the taps the flip-flop-rule runs observed (equal on all dies), whose coverage was
+graded against the undivided design. Both less MISR aliasing (about 2^-C per pattern).
+
+So the matrix either cuts the stuck-at area by about a fifth at the same coverage, or reaches essentially full
+stuck-at coverage at today's area; the tap budget (rule 3) is then not needed.
+
+**Stuck-at only.** The matrix readout is static: rows are read after the capture, so it cannot sample a net at the
+capture edge and does not observe transition (launch-on-capture) faults. At-speed observation stays on XOR taps
+and scan cells (`tf_res/o3d/README.md`).
 
 ## Prior art and novelty
 

@@ -6,12 +6,15 @@ What the results do and do not show. Status: **measured** (we ran it), **estimat
 ## Cost and whether it pays
 
 1. **Area is above the budget.** Measured (cell counts) and estimated (GE per cell).
-   - Stuck-at scheme at the per-die budget: 1.63 GE per cross-die signal, 16.3 % of logic at 5 M gates / 500 k
-     signals (TG injector 0.75 + tap XOR leaves 0.65 + dedicated scan cells 0.23). At-speed recipe: about
-     1.87 GE, 18.7 %. Target 10-15 %. Library-only (einvn_0): 2.18 GE, 21.8 %.
+   - Stuck-at scheme at the per-die budget (single model, `area_model.py`): 1.59 GE per cross-die signal, 15.9 %
+     of logic at 5 M gates / 500 k signals (TG injectors 0.70 + tap XOR leaves 0.66 + dedicated scan cells 0.23).
+     With matrix observation (`matrix_results.md`): 1.24 GE, 12.4 % at the same taps and coverage, or 1.57 GE with
+     every rule 1 + 2 tap (99.9-100 % stuck-at coverage). At-speed recipe (XOR + scan observation; the matrix is
+     static and cannot observe transition faults): about 1.82 GE, 18.2 %. Target 10-15 %. Library-only injector
+     (einvn_0): 2.10 GE, 21.0 %.
    - Break-even (`obs_results.md`: (1 + a) Y^(1-a) = 1, cost proportional to area, two dies): pre-bond test pays
-     only while die yield is **below 83.5 %** (stuck-at) or **81.0 %** (at-speed); at 12.5 % overhead it was
-     87.4 %. Higher overhead lowers the yield at which it pays.
+     only while die yield is **below 83.9 %** (XOR, 15.9 %), **87.5 %** (matrix, 12.4 %) or **81.4 %** (at-speed,
+     18.2 %). Higher overhead lowers the yield at which it pays.
    - Close: the stacked 2-bit TG cell (about 0.42 GE instead of 0.75, undrawn), fewer dedicated cells (they are
      7 GE each; the locality sweep shows how many sharing really saves), testability-aware partitioning
      (stage B: -13.5 % DFT area, placement-blind), a cheaper observation leaf.

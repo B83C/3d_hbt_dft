@@ -27,7 +27,7 @@ series-MUX reuse row here. So: **ours is about 1/3 of the papers' series-MUX sch
 wrapper; the 1/10 ratio holds only against a literal wrapper with a scan cell per signal.**
 
 "% logic" below = DFT GE / number of library cells x 100. A NanGate cell averages more than 1 GE, so true
-percentages of logic area are lower by that factor and are not directly comparable to the 16.3 % headline (which
+percentages of logic area are lower by that factor and are not directly comparable to the 15.9 % headline (which
 divides by GE at 5 M gates).
 
 ## Results (one KaHyPar seed per point)
