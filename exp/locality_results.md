@@ -9,10 +9,17 @@ the stuck-at scheme at its per-die budget (graded against the ceiling runs) and 
 the conflict-limit-100k undivided runs). Dedicated scan cells at 7 GE (sky130 `sdfxtp_1`). Table:
 `dsweep_res/table_partial.txt` (`dsana.py`: new cells / their GE per cross-die signal / stuck-at rel / at-speed rel).
 
-Dies: ibex, aes, jpeg, ariane133 (both dies, complete). bp_quad: 21 of 40 points finished on wn1 before it went
-down (2026-12-15); its results are on wn1 and not reachable. The one point read before (d0, d = 1 um: 31,030
-dedicated cells, 8.31 GE per signal, stuck-at rel 97.7 %) matches the trend below. Rerun elsewhere if needed (its
-at-speed references existed only on wn1 too).
+Dies: ibex, aes, jpeg, ariane133 (both dies, complete) in the table below. bp_quad: wn1 went down partway, so its
+stuck-at points were rerun on fs (`run_dsweep_bpq_fs.sh`, all 20 ok; `dsweep_res/bp_quad_stuckat.txt`); its
+at-speed points were not rerun (their references existed only on wn1).
+
+| d (um) | 1 | 2 | 5 | 10 | 20 | 50 | 100 | 200 | 500 | inf |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bp_quad (2.5 mm dies), dedicated-cell GE per signal, both dies | 8.41 | 6.73 | 2.98 | 1.71 | 1.14 | 0.54 | 0.24 | 0.18 | 0.18 | 0.18 |
+| bp_quad stuck-at rel, d0 / d1 (%) | 97.65 / 97.80 | 97.65 / 97.80 | 97.66 / 97.80 | 97.66 / 97.80 | 97.66 / 97.81 | 97.68 / 97.81 | 97.67 / 97.82 | 97.70 / 97.82 | 97.68 / 97.83 | 97.69 / 97.83 |
+
+bp_quad's knee is at 100-200 um (its dies are 2.5 mm wide), coverage is flat in d, and d = inf reproduces the
+per-die runs exactly (700 and 622 dedicated cells).
 
 | d | 1 um | 2 | 5 | 10 | 20 | 50 | 100 | 200 | 500 | inf |
 |---|---|---|---|---|---|---|---|---|---|---|

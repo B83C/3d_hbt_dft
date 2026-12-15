@@ -72,8 +72,9 @@ What the results do and do not show. Status: **measured** (we ran it), **estimat
 ## Scale and generality
 
 15. **Largest die is far below the target.** Largest: bp_quad, about 26 k outbound nets per die, 1.17 M cells;
-    the target is 5 M gates and 500 k cross-die signals. The per-signal costs are extrapolated. Runtime of the
-    flow at 5 M gates is not shown. Close: one run at target scale (or a synthetic scale-up).
+    the target is 5 M gates and 500 k cross-die signals. The per-signal costs are extrapolated. A tiled scale test
+    (bp_quad x 4, about 4.7 M cells, `scale_test/README.md`) runs the stuck-at flow on a 7.5 M-gate die in 30 min and
+    12.4 GB; two stages scale superlinearly. No public 3D design at the target scale exists. Close: one run at target scale (or a synthetic scale-up).
 16. **Designs and splits.** 12 Open3DBench designs, logic-on-logic, NanGate45, their placer's splits. No
     industrial design; no memory-on-logic or three-die stacks.
 17. **Novelty is narrower than the full scheme.** Rule 2 is scan reuse (Agrawal 2015, Ho 2019); cone-disjoint
