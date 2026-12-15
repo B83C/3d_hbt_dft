@@ -60,13 +60,22 @@ total minus control cells).
 
 ## Prior art and novelty
 
-- **CrossCheck** (Gheewala, DAC 1989, doi 10.1145/74382.74509; also ITC 1989, CompCon 1990, ATS 1992): test points
-  designed into library cells, read through an on-chip grid of orthogonal probe and sense lines, so ATPG reduces to
-  "providing control only". That is the same idea in 2D, about 35 years old. About 60 citing papers (mostly
-  1990-1995), e.g. matrix-based delay testing (ITC 1993) and probe-point insertion for at-speed test (VTS 1992).
-  We have not read the full CrossCheck paper: from the abstract its test points connect cell nodes to sense lines
-  (analogue measurement too); a gate-isolated 2T read port that only loads the net is our choice, not checked
-  against their circuit.
-- No 3D or pre-bond use of matrix observation turned up (web and OpenAlex searches). Honest claim: applying
-  CrossCheck-style matrix readout to pre-bond observation of cross-die nets, with the read port and costs measured
-  here, is new as far as we found; the circuit idea itself is not.
+- **CrossCheck** (Swan, Trivedi and Wharton, "Crosscheck - A Practical Solution for ASIC Testability", ITC 1989,
+  paper 39.2, Crosscheck Technology Inc.; `prebond-papers/22-*`, read in full; related: Gheewala, DAC 1989, doi
+  10.1145/74382.74509, abstract only). A grid of probe (row) and sense (column) lines is built into the gate-array
+  base; every cell node gets "a very small transistor" whose gate is the probe line and which passes the node's
+  value onto the sense line when the row is selected. Readout selects probe lines one at a time, loads the sense
+  values into a signature register and clocks it. Taps on every cell node, about 10 % area on gate arrays, and
+  claimed no performance overhead. **The grid, the row-by-row readout and the signature compaction are CrossCheck's.**
+- Our differences:
+  1. **Node-on-gate 2T read port.** CrossCheck puts the node on the source/drain of its pass transistor, so when
+     probed the node sees diffusion load and charge sharing with the sense line. Ours puts the node only on a gate
+     (as an 8T-SRAM read port): no charge sharing, isolated from the bitline; measured +1.9 ps (tt) / +2.8 ps (ss)
+     per tapped net.
+  2. **Selective taps.** Only cross-die outbound nets, and only the sink-most ones (rule 1), not every cell node.
+  3. **Pre-bond 3D use with measured cost**: drawn cell (0.83 GE per tap), periphery, and GE per cross-die signal
+     on 24 dies, against XOR-tree taps.
+- About 60 papers cite CrossCheck (mostly 1990-1995, e.g. matrix-based delay testing, ITC 1993; probe-point
+  insertion for at-speed test, VTS 1992). No 3D or pre-bond use of matrix observation turned up (web and OpenAlex).
+  Honest claim: the circuit concept and readout flow are not new; the read-port choice, the rule-1 tap selection
+  and the pre-bond application with measured cost are.

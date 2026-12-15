@@ -75,6 +75,7 @@ What the results do and do not show. Status: **measured** (we ran it), **estimat
     industrial design; no memory-on-logic or three-die stacks.
 17. **Novelty is narrower than the full scheme.** Rule 2 is scan reuse (Agrawal 2015, Ho 2019); cone-disjoint
     sharing is from Agrawal/Chakrabarty; rule 3's ranking ties NodeRank (`obs_results.md`, Baselines); weighted
-    partitioning toward flip-flop nets is Kumar et al. 2011/2012. What remains ours: the exact minimal
-    observation set (rule 1) and its use as a partitioning objective (stage B), the off-path TG injector measured
-    end to end, and the at-speed recipe for gate-level pre-bond dies.
+    partitioning toward flip-flop nets is Kumar et al. 2011/2012. Matrix observation (`matrix_results.md`) is
+    CrossCheck's grid and readout (Swan et al., ITC 1989). What remains ours: the exact minimal observation set (rule
+    1) and its use as a partitioning objective (stage B), the off-path TG injector measured end to end, the at-speed
+    recipe for gate-level pre-bond dies, and the node-on-gate read port with rule-1 tap selection for pre-bond use.
