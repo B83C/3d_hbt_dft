@@ -1,5 +1,15 @@
 # Testability-aware partitioning (2026-12-14)
 
+**Prior work (read 2026-12-15).** Kumar, Reddy, Pomeranz and Becker partition gate-level netlists to cut pre-bond
+DFT cost: DATE 2011 (hyperedge weight 1 for nets driven by a flip-flop, w = 10 for the rest; cone-disjoint
+flip-flop sharing), ISQED 2012 (`prebond-papers/18-*`, multi-objective with TSV cost, same weights after
+"extensive experimentation"), ISOCC 2012 (adds timing). Their DFT cost: every cross-die node not driven by a
+flip-flop needs an extra scan cell, one at each end if neither is a flip-flop; no reachability argument, so every
+such cut net counts. TSV stacks, cuts of hundreds to about a thousand nets, 1 % imbalance. Panth, Samadi and
+Lim (`prebond-papers/06-*`) estimate test-access TSVs during partitioning, not observation points. OpenAlex lists
+9 papers citing DATE 2011; none extends the cost model. **Stage A below is their method** (with w = 2-16);
+stage B (refinement on the exact rule-1 objective) and the dense gate-level setting are the difference.
+
 Question: does the way a design is split into two dies change the DFT it needs, beyond the number of cross-die
 nets? Rule 1 makes the tap count exact for any split (the outbound nets with no observation point downstream),
 so it can be measured per partition without ATPG.
