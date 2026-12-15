@@ -76,3 +76,27 @@ SparseDie) decides whether the batch stays, else the batch size halves. Up to 30
   refinement alone gives a median -9.3 %. It also lowers the cut (-0.6 .. -6.3 %), since it only takes moves that
   do not raise it, so fewer bonds as well.
 - Still placement-blind: no wire-length or timing term yet. That is the main caveat before any claim.
+
+## Against Kumar et al. (w = 10), k = 256 (`run_part10_fs.sh`, `run_partB10_fs.sh`, `part_res/stage*10.*`)
+
+| Design | Plain min-cut, GE | Kumar w = 10 | Ours (w = 2 + refine) | Ours vs Kumar |
+|---|---|---|---|---|
+| aes | 3,744 | 3,520 | 2,847 | -19.1 % |
+| ariane133 | 14,170 | 15,341 | 12,264 | -20.1 % |
+| ariane136 | 15,387 | 16,850 | 12,644 | -25.0 % |
+| bp_be | 5,545 | 6,888 | 5,321 | -22.8 % |
+| bp_fe | 3,892 | 4,209 | 3,569 | -15.2 % |
+| bp_multi | 15,270 | 15,325 | 13,338 | -13.0 % |
+| bp | 18,877 | 16,595 | 16,747 | +0.9 % |
+| ibex | 3,144 | 3,021 | 2,600 | -14.0 % |
+| jpeg | 5,820 | 4,603 | 4,208 | -8.6 % |
+| swerv | 10,772 | 10,596 | 9,149 | -13.7 % |
+| swerv_wrapper | 14,323 | 14,220 | 12,459 | -12.4 % |
+
+- At dense cuts Kumar's weighting is a wash against plain min-cut (median -0.7 %, -20.9 .. +24.2 %) and
+  raises the cut by up to 50 % (ariane, bp: +25 .. +50 %), so more bonds.
+- Ours is a median 14.0 % below Kumar (10 of 11 better). Refining from Kumar's split also helps: -6.9 % median,
+  all 11 better.
+- Fairness: all columns are costed with our model (0.75 GE per cross-die net + 2.3 GE per rule 1 + 2 tap).
+  Under Kumar's own model (a cell for every cut net not driven by a flip-flop) the ranking may differ; their
+  method optimises that model, not ours. Dedicated scan cells are not in this objective. Placement-blind.

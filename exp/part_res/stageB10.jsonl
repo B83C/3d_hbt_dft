@@ -1,0 +1,605 @@
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 2187, "taps": 593, "obj": 3004.1}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 59, "kept": true, "cut": 2133, "taps": 540, "obj": 2841.8, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 59, "kept": true, "cut": 2127, "taps": 511, "obj": 2770.6, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 59, "kept": true, "cut": 2119, "taps": 485, "obj": 2704.8, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 46, "kept": true, "cut": 2114, "taps": 470, "obj": 2666.5, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 24, "kept": true, "cut": 2107, "taps": 456, "obj": 2629.1, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 16, "kept": false, "cut": 2107, "taps": 456, "obj": 2629.1, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 16, "kept": false, "cut": 2107, "taps": 456, "obj": 2629.1, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 14, "kept": true, "cut": 2107, "taps": 455, "obj": 2626.8, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 13, "kept": true, "cut": 2105, "taps": 453, "obj": 2620.6, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 12, "kept": false, "cut": 2105, "taps": 453, "obj": 2620.6, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 7, "kept": true, "cut": 2101, "taps": 448, "obj": 2606.1, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 7, "kept": false, "cut": 2101, "taps": 448, "obj": 2606.1, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 3, "kept": true, "cut": 2099, "taps": 447, "obj": 2602.3, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 3, "kept": false, "cut": 2099, "taps": 447, "obj": 2602.3, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 1, "kept": false, "cut": 2099, "taps": 447, "obj": 2602.3, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 2187, "taps": 593, "obj": 3004.1}, "cut": 2099, "taps": 447, "obj": 2602.3, "change_pct": -13.37}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 2254, "taps": 639, "obj": 3160.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 63, "kept": true, "cut": 2186, "taps": 588, "obj": 2991.9, "t": 0.3}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 63, "kept": true, "cut": 2169, "taps": 555, "obj": 2903.2, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 63, "kept": true, "cut": 2164, "taps": 531, "obj": 2844.3, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 53, "kept": true, "cut": 2159, "taps": 518, "obj": 2810.6, "t": 0.3}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 22, "kept": true, "cut": 2152, "taps": 510, "obj": 2787.0, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 13, "kept": true, "cut": 2151, "taps": 508, "obj": 2781.6, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 10, "kept": true, "cut": 2151, "taps": 507, "obj": 2779.3, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 6, "kept": true, "cut": 2148, "taps": 506, "obj": 2774.8, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 5, "kept": false, "cut": 2148, "taps": 506, "obj": 2774.8, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 5, "kept": false, "cut": 2148, "taps": 506, "obj": 2774.8, "t": 0.3}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 5, "kept": false, "cut": 2148, "taps": 506, "obj": 2774.8, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 5, "kept": false, "cut": 2148, "taps": 506, "obj": 2774.8, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 3, "kept": true, "cut": 2146, "taps": 504, "obj": 2768.7, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 3, "kept": false, "cut": 2146, "taps": 504, "obj": 2768.7, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 1, "kept": true, "cut": 2144, "taps": 502, "obj": 2762.6, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 1, "kept": false, "cut": 2144, "taps": 502, "obj": 2762.6, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 2254, "taps": 639, "obj": 3160.2}, "cut": 2144, "taps": 502, "obj": 2762.6, "change_pct": -12.58}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 2163, "taps": 582, "obj": 2960.8}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 58, "kept": true, "cut": 2106, "taps": 538, "obj": 2816.9, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 58, "kept": true, "cut": 2100, "taps": 518, "obj": 2766.4, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 58, "kept": true, "cut": 2092, "taps": 490, "obj": 2696.0, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 38, "kept": true, "cut": 2083, "taps": 476, "obj": 2657.1, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 19, "kept": true, "cut": 2073, "taps": 466, "obj": 2626.6, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 4, "kept": true, "cut": 2069, "taps": 464, "obj": 2618.9, "t": 0.2}
+{"design": "ibex", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 2163, "taps": 582, "obj": 2960.8}, "cut": 2069, "taps": 464, "obj": 2618.9, "change_pct": -11.55}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 2687, "taps": 650, "obj": 3510.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 65, "kept": true, "cut": 2613, "taps": 593, "obj": 3323.6, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 65, "kept": true, "cut": 2561, "taps": 532, "obj": 3144.3, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 65, "kept": true, "cut": 2556, "taps": 494, "obj": 3053.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 65, "kept": true, "cut": 2545, "taps": 445, "obj": 2932.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 57, "kept": true, "cut": 2532, "taps": 407, "obj": 2835.1, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 15, "kept": true, "cut": 2526, "taps": 398, "obj": 2809.9, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 6, "kept": true, "cut": 2523, "taps": 396, "obj": 2803.1, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 5, "kept": true, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 3, "kept": false, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 3, "kept": false, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 3, "kept": false, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 3, "kept": false, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 3, "kept": false, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 2, "kept": false, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 1, "kept": false, "cut": 2522, "taps": 394, "obj": 2797.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 2687, "taps": 650, "obj": 3510.2}, "cut": 2522, "taps": 394, "obj": 2797.7, "change_pct": -20.3}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 2593, "taps": 651, "obj": 3442.1}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 65, "kept": true, "cut": 2522, "taps": 591, "obj": 3250.8, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 65, "kept": true, "cut": 2457, "taps": 536, "obj": 3075.6, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 65, "kept": true, "cut": 2446, "taps": 492, "obj": 2966.1, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 65, "kept": true, "cut": 2435, "taps": 459, "obj": 2881.9, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 64, "kept": true, "cut": 2407, "taps": 414, "obj": 2757.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 26, "kept": true, "cut": 2398, "taps": 398, "obj": 2713.9, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 12, "kept": true, "cut": 2396, "taps": 394, "obj": 2703.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 7, "kept": true, "cut": 2392, "taps": 392, "obj": 2695.6, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 5, "kept": true, "cut": 2390, "taps": 389, "obj": 2687.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 3, "kept": false, "cut": 2390, "taps": 389, "obj": 2687.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 3, "kept": false, "cut": 2390, "taps": 389, "obj": 2687.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 3, "kept": false, "cut": 2390, "taps": 389, "obj": 2687.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 3, "kept": false, "cut": 2390, "taps": 389, "obj": 2687.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 3, "kept": false, "cut": 2390, "taps": 389, "obj": 2687.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 2, "kept": false, "cut": 2390, "taps": 389, "obj": 2687.2, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 1, "kept": true, "cut": 2388, "taps": 388, "obj": 2683.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "round": 17, "moved": 1, "kept": false, "cut": 2388, "taps": 388, "obj": 2683.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 2593, "taps": 651, "obj": 3442.1}, "cut": 2388, "taps": 388, "obj": 2683.4, "change_pct": -22.04}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 2725, "taps": 671, "obj": 3587.1}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 67, "kept": true, "cut": 2657, "taps": 607, "obj": 3388.8, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 67, "kept": true, "cut": 2627, "taps": 555, "obj": 3246.8, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 67, "kept": true, "cut": 2615, "taps": 506, "obj": 3125.1, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 67, "kept": true, "cut": 2605, "taps": 467, "obj": 3027.8, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 58, "kept": true, "cut": 2591, "taps": 427, "obj": 2925.3, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 12, "kept": true, "cut": 2584, "taps": 419, "obj": 2901.7, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 4, "kept": true, "cut": 2586, "taps": 418, "obj": 2900.9, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 3, "kept": true, "cut": 2584, "taps": 418, "obj": 2899.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 3, "kept": false, "cut": 2584, "taps": 418, "obj": 2899.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 3, "kept": false, "cut": 2584, "taps": 418, "obj": 2899.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 3, "kept": false, "cut": 2584, "taps": 418, "obj": 2899.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 3, "kept": false, "cut": 2584, "taps": 418, "obj": 2899.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 3, "kept": false, "cut": 2584, "taps": 418, "obj": 2899.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 2, "kept": false, "cut": 2584, "taps": 418, "obj": 2899.4, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 1, "kept": true, "cut": 2584, "taps": 417, "obj": 2897.1, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 1, "kept": false, "cut": 2584, "taps": 417, "obj": 2897.1, "t": 0.2}
+{"design": "aes", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 2725, "taps": 671, "obj": 3587.1}, "cut": 2584, "taps": 417, "obj": 2897.1, "change_pct": -19.24}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 3088, "taps": 812, "obj": 4183.6}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 81, "kept": true, "cut": 3025, "taps": 767, "obj": 4032.8, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 81, "kept": true, "cut": 3006, "taps": 737, "obj": 3949.6, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 81, "kept": true, "cut": 2996, "taps": 702, "obj": 3861.6, "t": 1.2}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 81, "kept": true, "cut": 2978, "taps": 668, "obj": 3769.9, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 81, "kept": true, "cut": 2980, "taps": 648, "obj": 3725.4, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 51, "kept": true, "cut": 2970, "taps": 637, "obj": 3692.6, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 38, "kept": false, "cut": 2970, "taps": 637, "obj": 3692.6, "t": 1.2}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 38, "kept": false, "cut": 2970, "taps": 637, "obj": 3692.6, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 20, "kept": true, "cut": 2960, "taps": 626, "obj": 3659.8, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 20, "kept": true, "cut": 2957, "taps": 625, "obj": 3655.2, "t": 1.2}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 20, "kept": false, "cut": 2957, "taps": 625, "obj": 3655.2, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 10, "kept": true, "cut": 2952, "taps": 620, "obj": 3640.0, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 10, "kept": true, "cut": 2950, "taps": 617, "obj": 3631.6, "t": 1.2}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 10, "kept": true, "cut": 2948, "taps": 616, "obj": 3627.8, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 10, "kept": false, "cut": 2948, "taps": 616, "obj": 3627.8, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 16, "moved": 5, "kept": true, "cut": 2947, "taps": 615, "obj": 3624.8, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 17, "moved": 5, "kept": false, "cut": 2947, "taps": 615, "obj": 3624.8, "t": 1.2}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 18, "moved": 2, "kept": false, "cut": 2947, "taps": 615, "obj": 3624.8, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 19, "moved": 1, "kept": false, "cut": 2947, "taps": 615, "obj": 3624.8, "t": 1.2}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 3088, "taps": 812, "obj": 4183.6}, "cut": 2947, "taps": 615, "obj": 3624.8, "change_pct": -13.36}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 3294, "taps": 930, "obj": 4609.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 93, "kept": true, "cut": 3206, "taps": 854, "obj": 4368.7, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 93, "kept": true, "cut": 3196, "taps": 824, "obj": 4292.2, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 93, "kept": true, "cut": 3192, "taps": 793, "obj": 4217.9, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 93, "kept": true, "cut": 3189, "taps": 770, "obj": 4162.8, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 61, "kept": true, "cut": 3186, "taps": 758, "obj": 4132.9, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 43, "kept": false, "cut": 3186, "taps": 758, "obj": 4132.9, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 43, "kept": false, "cut": 3186, "taps": 758, "obj": 4132.9, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 23, "kept": true, "cut": 3176, "taps": 750, "obj": 4107.0, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 23, "kept": false, "cut": 3176, "taps": 750, "obj": 4107.0, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 11, "kept": true, "cut": 3173, "taps": 745, "obj": 4093.2, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 11, "kept": false, "cut": 3173, "taps": 745, "obj": 4093.2, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 5, "kept": true, "cut": 3171, "taps": 745, "obj": 4091.8, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 5, "kept": false, "cut": 3171, "taps": 745, "obj": 4091.8, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 2, "kept": true, "cut": 3170, "taps": 744, "obj": 4088.7, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 2, "kept": true, "cut": 3169, "taps": 743, "obj": 4085.6, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 2, "kept": false, "cut": 3169, "taps": 743, "obj": 4085.6, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 17, "moved": 1, "kept": false, "cut": 3169, "taps": 743, "obj": 4085.6, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 3294, "taps": 930, "obj": 4609.5}, "cut": 3169, "taps": 743, "obj": 4085.6, "change_pct": -11.36}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 3373, "taps": 971, "obj": 4763.0}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 97, "kept": true, "cut": 3273, "taps": 903, "obj": 4531.6, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 97, "kept": true, "cut": 3267, "taps": 863, "obj": 4435.1, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 97, "kept": true, "cut": 3251, "taps": 818, "obj": 4319.6, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 97, "kept": true, "cut": 3241, "taps": 778, "obj": 4220.1, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 75, "kept": true, "cut": 3234, "taps": 761, "obj": 4175.8, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 35, "kept": true, "cut": 3224, "taps": 753, "obj": 4149.9, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 29, "kept": false, "cut": 3224, "taps": 753, "obj": 4149.9, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 29, "kept": false, "cut": 3224, "taps": 753, "obj": 4149.9, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 24, "kept": true, "cut": 3223, "taps": 749, "obj": 4139.9, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 24, "kept": true, "cut": 3216, "taps": 744, "obj": 4123.2, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 22, "kept": false, "cut": 3216, "taps": 744, "obj": 4123.2, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 12, "kept": true, "cut": 3212, "taps": 741, "obj": 4113.3, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 12, "kept": true, "cut": 3211, "taps": 739, "obj": 4107.9, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 12, "kept": true, "cut": 3209, "taps": 739, "obj": 4106.4, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 12, "kept": false, "cut": 3209, "taps": 739, "obj": 4106.4, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 6, "kept": true, "cut": 3209, "taps": 737, "obj": 4101.9, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 17, "moved": 6, "kept": true, "cut": 3207, "taps": 737, "obj": 4100.4, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 18, "moved": 6, "kept": true, "cut": 3206, "taps": 736, "obj": 4097.3, "t": 1.3}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 19, "moved": 6, "kept": false, "cut": 3206, "taps": 736, "obj": 4097.3, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 20, "moved": 3, "kept": false, "cut": 3206, "taps": 736, "obj": 4097.3, "t": 1.5}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 21, "moved": 1, "kept": false, "cut": 3206, "taps": 736, "obj": 4097.3, "t": 1.4}
+{"design": "jpeg_cadb1021", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 3373, "taps": 971, "obj": 4763.0}, "cut": 3206, "taps": 736, "obj": 4097.3, "change_pct": -13.98}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 3428, "taps": 754, "obj": 4305.2}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 75, "kept": true, "cut": 3400, "taps": 706, "obj": 4173.8, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 25, "kept": true, "cut": 3391, "taps": 695, "obj": 4141.8, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 9, "kept": true, "cut": 3388, "taps": 688, "obj": 4123.4, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 3428, "taps": 754, "obj": 4305.2}, "cut": 3388, "taps": 688, "obj": 4123.4, "change_pct": -4.22}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 3597, "taps": 637, "obj": 4162.9}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 63, "kept": true, "cut": 3568, "taps": 591, "obj": 4035.3, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 46, "kept": true, "cut": 3563, "taps": 565, "obj": 3971.8, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 13, "kept": true, "cut": 3559, "taps": 563, "obj": 3964.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 5, "kept": true, "cut": 3555, "taps": 563, "obj": 3961.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 3, "kept": false, "cut": 3555, "taps": 563, "obj": 3961.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 3, "kept": false, "cut": 3555, "taps": 563, "obj": 3961.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 3, "kept": false, "cut": 3555, "taps": 563, "obj": 3961.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 3, "kept": false, "cut": 3555, "taps": 563, "obj": 3961.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 3, "kept": false, "cut": 3555, "taps": 563, "obj": 3961.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 1, "kept": true, "cut": 3554, "taps": 562, "obj": 3958.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 1, "kept": false, "cut": 3554, "taps": 562, "obj": 3958.1, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 3597, "taps": 637, "obj": 4162.9}, "cut": 3554, "taps": 562, "obj": 3958.1, "change_pct": -4.92}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 3359, "taps": 761, "obj": 4269.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 76, "kept": true, "cut": 3338, "taps": 720, "obj": 4159.5, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 19, "kept": true, "cut": 3332, "taps": 706, "obj": 4122.8, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 5, "kept": true, "cut": 3329, "taps": 703, "obj": 4113.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 3, "kept": false, "cut": 3329, "taps": 703, "obj": 4113.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 3, "kept": false, "cut": 3329, "taps": 703, "obj": 4113.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 3, "kept": false, "cut": 3329, "taps": 703, "obj": 4113.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 3, "kept": false, "cut": 3329, "taps": 703, "obj": 4113.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 3, "kept": false, "cut": 3329, "taps": 703, "obj": 4113.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 2, "kept": true, "cut": 3328, "taps": 702, "obj": 4110.6, "t": 0.5}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 2, "kept": false, "cut": 3328, "taps": 702, "obj": 4110.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 1, "kept": true, "cut": 3327, "taps": 701, "obj": 4107.6, "t": 0.6}
+{"design": "bp_fe_tcad25", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 3359, "taps": 761, "obj": 4269.6}, "cut": 3327, "taps": 701, "obj": 4107.6, "change_pct": -3.8}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 5838, "taps": 1059, "obj": 6814.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 105, "kept": true, "cut": 5768, "taps": 985, "obj": 6591.5, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 105, "kept": true, "cut": 5756, "taps": 946, "obj": 6492.8, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 47, "kept": true, "cut": 5744, "taps": 931, "obj": 6449.3, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 20, "kept": true, "cut": 5737, "taps": 915, "obj": 6407.2, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 9, "kept": false, "cut": 5737, "taps": 915, "obj": 6407.2, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 9, "kept": false, "cut": 5737, "taps": 915, "obj": 6407.2, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 9, "kept": false, "cut": 5737, "taps": 915, "obj": 6407.2, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 9, "kept": false, "cut": 5737, "taps": 915, "obj": 6407.2, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 6, "kept": false, "cut": 5737, "taps": 915, "obj": 6407.2, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 3, "kept": true, "cut": 5734, "taps": 915, "obj": 6405.0, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 3, "kept": true, "cut": 5733, "taps": 915, "obj": 6404.2, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 3, "kept": false, "cut": 5733, "taps": 915, "obj": 6404.2, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 1, "kept": false, "cut": 5733, "taps": 915, "obj": 6404.2, "t": 1.0}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 5838, "taps": 1059, "obj": 6814.2}, "cut": 5733, "taps": 915, "obj": 6404.2, "change_pct": -6.02}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 5603, "taps": 1157, "obj": 6863.4}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 115, "kept": true, "cut": 5539, "taps": 1090, "obj": 6661.2, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 115, "kept": true, "cut": 5528, "taps": 1046, "obj": 6551.8, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 84, "kept": true, "cut": 5515, "taps": 1012, "obj": 6463.9, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 30, "kept": true, "cut": 5510, "taps": 996, "obj": 6423.3, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 8, "kept": true, "cut": 5506, "taps": 993, "obj": 6413.4, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 4, "kept": true, "cut": 5505, "taps": 992, "obj": 6410.4, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 3, "kept": false, "cut": 5505, "taps": 992, "obj": 6410.4, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 3, "kept": false, "cut": 5505, "taps": 992, "obj": 6410.4, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 3, "kept": false, "cut": 5505, "taps": 992, "obj": 6410.4, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 3, "kept": false, "cut": 5505, "taps": 992, "obj": 6410.4, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 3, "kept": false, "cut": 5505, "taps": 992, "obj": 6410.4, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 3, "kept": false, "cut": 5505, "taps": 992, "obj": 6410.4, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 1, "kept": true, "cut": 5504, "taps": 991, "obj": 6407.3, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 1, "kept": false, "cut": 5504, "taps": 991, "obj": 6407.3, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 5603, "taps": 1157, "obj": 6863.4}, "cut": 5504, "taps": 991, "obj": 6407.3, "change_pct": -6.65}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 5871, "taps": 1142, "obj": 7029.9}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 114, "kept": true, "cut": 5812, "taps": 1086, "obj": 6856.8, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 114, "kept": true, "cut": 5811, "taps": 1059, "obj": 6793.9, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 60, "kept": true, "cut": 5794, "taps": 1030, "obj": 6714.5, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 34, "kept": false, "cut": 5794, "taps": 1030, "obj": 6714.5, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 34, "kept": false, "cut": 5794, "taps": 1030, "obj": 6714.5, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 28, "kept": false, "cut": 5794, "taps": 1030, "obj": 6714.5, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 14, "kept": true, "cut": 5784, "taps": 1023, "obj": 6690.9, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 14, "kept": true, "cut": 5784, "taps": 1022, "obj": 6688.6, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 14, "kept": false, "cut": 5784, "taps": 1022, "obj": 6688.6, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 7, "kept": true, "cut": 5783, "taps": 1022, "obj": 6687.9, "t": 1.1}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 7, "kept": true, "cut": 5780, "taps": 1018, "obj": 6676.4, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 7, "kept": false, "cut": 5780, "taps": 1018, "obj": 6676.4, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 3, "kept": true, "cut": 5778, "taps": 1017, "obj": 6672.6, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 3, "kept": true, "cut": 5779, "taps": 1016, "obj": 6671.0, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 3, "kept": false, "cut": 5779, "taps": 1016, "obj": 6671.0, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 1, "kept": true, "cut": 5777, "taps": 1014, "obj": 6664.9, "t": 1.3}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 17, "moved": 1, "kept": true, "cut": 5776, "taps": 1013, "obj": 6661.9, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "round": 18, "moved": 1, "kept": false, "cut": 5776, "taps": 1013, "obj": 6661.9, "t": 1.2}
+{"design": "bp_be_tcad25", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 5871, "taps": 1142, "obj": 7029.9}, "cut": 5776, "taps": 1013, "obj": 6661.9, "change_pct": -5.23}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 9660, "taps": 1695, "obj": 11143.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 169, "kept": true, "cut": 9489, "taps": 1573, "obj": 10734.6, "t": 3.0}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 169, "kept": true, "cut": 9460, "taps": 1499, "obj": 10542.7, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 169, "kept": true, "cut": 9437, "taps": 1445, "obj": 10401.2, "t": 2.9}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 129, "kept": true, "cut": 9409, "taps": 1403, "obj": 10283.6, "t": 2.8}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 55, "kept": true, "cut": 9393, "taps": 1379, "obj": 10216.5, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 27, "kept": true, "cut": 9390, "taps": 1366, "obj": 10184.3, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 17, "kept": false, "cut": 9390, "taps": 1366, "obj": 10184.3, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 17, "kept": false, "cut": 9390, "taps": 1366, "obj": 10184.3, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 17, "kept": false, "cut": 9390, "taps": 1366, "obj": 10184.3, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 17, "kept": false, "cut": 9390, "taps": 1366, "obj": 10184.3, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 10, "kept": false, "cut": 9390, "taps": 1366, "obj": 10184.3, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 5, "kept": true, "cut": 9387, "taps": 1364, "obj": 10177.5, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 5, "kept": false, "cut": 9387, "taps": 1364, "obj": 10177.5, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 2, "kept": false, "cut": 9387, "taps": 1364, "obj": 10177.5, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 1, "kept": false, "cut": 9387, "taps": 1364, "obj": 10177.5, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 9660, "taps": 1695, "obj": 11143.5}, "cut": 9387, "taps": 1364, "obj": 10177.5, "change_pct": -8.67}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 9310, "taps": 1469, "obj": 10361.2}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 146, "kept": true, "cut": 9151, "taps": 1357, "obj": 9984.4, "t": 2.8}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 146, "kept": true, "cut": 9126, "taps": 1302, "obj": 9839.1, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 146, "kept": true, "cut": 9112, "taps": 1258, "obj": 9727.4, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 94, "kept": true, "cut": 9093, "taps": 1237, "obj": 9664.9, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 40, "kept": true, "cut": 9084, "taps": 1224, "obj": 9628.2, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 21, "kept": true, "cut": 9078, "taps": 1222, "obj": 9619.1, "t": 2.3}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 19, "kept": false, "cut": 9078, "taps": 1222, "obj": 9619.1, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 19, "kept": false, "cut": 9078, "taps": 1222, "obj": 9619.1, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 19, "kept": false, "cut": 9078, "taps": 1222, "obj": 9619.1, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 18, "kept": false, "cut": 9078, "taps": 1222, "obj": 9619.1, "t": 2.3}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 9, "kept": true, "cut": 9076, "taps": 1221, "obj": 9615.3, "t": 2.4}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 9, "kept": false, "cut": 9076, "taps": 1221, "obj": 9615.3, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 4, "kept": true, "cut": 9073, "taps": 1220, "obj": 9610.8, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 4, "kept": false, "cut": 9073, "taps": 1220, "obj": 9610.8, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 2, "kept": false, "cut": 9073, "taps": 1220, "obj": 9610.8, "t": 2.4}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 1, "kept": true, "cut": 9073, "taps": 1219, "obj": 9608.5, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 17, "moved": 1, "kept": true, "cut": 9073, "taps": 1218, "obj": 9606.1, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "round": 18, "moved": 1, "kept": false, "cut": 9073, "taps": 1218, "obj": 9606.1, "t": 2.4}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 9310, "taps": 1469, "obj": 10361.2}, "cut": 9073, "taps": 1218, "obj": 9606.1, "change_pct": -7.29}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 9553, "taps": 1543, "obj": 10713.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 154, "kept": true, "cut": 9375, "taps": 1421, "obj": 10299.5, "t": 2.9}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 154, "kept": true, "cut": 9347, "taps": 1349, "obj": 10113.0, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 154, "kept": true, "cut": 9317, "taps": 1290, "obj": 9954.8, "t": 2.7}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 81, "kept": true, "cut": 9303, "taps": 1267, "obj": 9891.4, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 37, "kept": true, "cut": 9286, "taps": 1258, "obj": 9857.9, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 19, "kept": true, "cut": 9279, "taps": 1254, "obj": 9843.5, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 16, "kept": true, "cut": 9276, "taps": 1252, "obj": 9836.6, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 13, "kept": true, "cut": 9275, "taps": 1251, "obj": 9833.5, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 13, "kept": false, "cut": 9275, "taps": 1251, "obj": 9833.5, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 13, "kept": false, "cut": 9275, "taps": 1251, "obj": 9833.5, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 13, "kept": false, "cut": 9275, "taps": 1251, "obj": 9833.5, "t": 2.4}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 13, "kept": false, "cut": 9275, "taps": 1251, "obj": 9833.5, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 9, "kept": false, "cut": 9275, "taps": 1251, "obj": 9833.5, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 4, "kept": true, "cut": 9272, "taps": 1248, "obj": 9824.4, "t": 2.5}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 4, "kept": true, "cut": 9271, "taps": 1248, "obj": 9823.6, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 4, "kept": false, "cut": 9271, "taps": 1248, "obj": 9823.6, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 17, "moved": 2, "kept": true, "cut": 9271, "taps": 1247, "obj": 9821.4, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 18, "moved": 2, "kept": false, "cut": 9271, "taps": 1247, "obj": 9821.4, "t": 2.4}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "round": 19, "moved": 1, "kept": false, "cut": 9271, "taps": 1247, "obj": 9821.4, "t": 2.6}
+{"design": "swerv_cadb1021", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 9553, "taps": 1543, "obj": 10713.6}, "cut": 9271, "taps": 1247, "obj": 9821.4, "change_pct": -8.33}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 12422, "taps": 2232, "obj": 14450.1}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 223, "kept": true, "cut": 12228, "taps": 2078, "obj": 13950.4, "t": 4.8}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 223, "kept": true, "cut": 12190, "taps": 1999, "obj": 13740.2, "t": 4.1}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 223, "kept": true, "cut": 12167, "taps": 1926, "obj": 13555.0, "t": 4.1}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 223, "kept": true, "cut": 12141, "taps": 1839, "obj": 13335.5, "t": 4.0}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 130, "kept": true, "cut": 12123, "taps": 1808, "obj": 13250.6, "t": 3.7}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 66, "kept": true, "cut": 12104, "taps": 1792, "obj": 13199.6, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 28, "kept": true, "cut": 12096, "taps": 1784, "obj": 13175.2, "t": 3.8}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 16, "kept": true, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 7, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.8}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 7, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.7}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 7, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 7, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.8}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 7, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.7}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 6, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 3, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "round": 16, "moved": 1, "kept": false, "cut": 12094, "taps": 1778, "obj": 13159.9, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 12422, "taps": 2232, "obj": 14450.1}, "cut": 12094, "taps": 1778, "obj": 13159.9, "change_pct": -8.93}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 12394, "taps": 2168, "obj": 14281.9}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 216, "kept": true, "cut": 12186, "taps": 2005, "obj": 13751.0, "t": 4.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 216, "kept": true, "cut": 12155, "taps": 1915, "obj": 13520.8, "t": 3.9}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 216, "kept": true, "cut": 12128, "taps": 1843, "obj": 13334.9, "t": 4.1}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 216, "kept": true, "cut": 12100, "taps": 1766, "obj": 13136.8, "t": 3.9}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 214, "kept": true, "cut": 12064, "taps": 1700, "obj": 12958.0, "t": 3.8}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 82, "kept": true, "cut": 12046, "taps": 1687, "obj": 12914.6, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 43, "kept": true, "cut": 12030, "taps": 1665, "obj": 12852.0, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 13, "kept": true, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 8, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.3}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 8, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 8, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 8, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 8, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 6, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 3, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 1, "kept": false, "cut": 12029, "taps": 1664, "obj": 12849.0, "t": 3.4}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 12394, "taps": 2168, "obj": 14281.9}, "cut": 12029, "taps": 1664, "obj": 12849.0, "change_pct": -10.03}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 12062, "taps": 2205, "obj": 14118.0}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 220, "kept": true, "cut": 11810, "taps": 2030, "obj": 13526.5, "t": 4.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 220, "kept": true, "cut": 11747, "taps": 1925, "obj": 13237.8, "t": 4.0}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 220, "kept": true, "cut": 11716, "taps": 1842, "obj": 13023.6, "t": 4.1}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 220, "kept": true, "cut": 11691, "taps": 1764, "obj": 12825.5, "t": 4.0}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 188, "kept": true, "cut": 11674, "taps": 1701, "obj": 12667.8, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 72, "kept": true, "cut": 11658, "taps": 1678, "obj": 12602.9, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 30, "kept": true, "cut": 11652, "taps": 1670, "obj": 12580.0, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 15, "kept": true, "cut": 11650, "taps": 1667, "obj": 12571.6, "t": 3.3}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 9, "kept": false, "cut": 11650, "taps": 1667, "obj": 12571.6, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 9, "kept": false, "cut": 11650, "taps": 1667, "obj": 12571.6, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 9, "kept": false, "cut": 11650, "taps": 1667, "obj": 12571.6, "t": 3.4}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 9, "kept": false, "cut": 11650, "taps": 1667, "obj": 12571.6, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 9, "kept": false, "cut": 11650, "taps": 1667, "obj": 12571.6, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 6, "kept": true, "cut": 11649, "taps": 1666, "obj": 12568.5, "t": 3.4}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 6, "kept": false, "cut": 11649, "taps": 1666, "obj": 12568.5, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 3, "kept": true, "cut": 11647, "taps": 1664, "obj": 12562.5, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 17, "moved": 3, "kept": false, "cut": 11647, "taps": 1664, "obj": 12562.5, "t": 3.6}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "round": 18, "moved": 1, "kept": false, "cut": 11647, "taps": 1664, "obj": 12562.5, "t": 3.5}
+{"design": "swerv_wrapper_tcad25", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 12062, "taps": 2205, "obj": 14118.0}, "cut": 11647, "taps": 1664, "obj": 12562.5, "change_pct": -11.02}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 11501, "taps": 2859, "obj": 15201.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 285, "kept": true, "cut": 11415, "taps": 2749, "obj": 14884.0, "t": 7.7}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 285, "kept": true, "cut": 11413, "taps": 2711, "obj": 14795.0, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 285, "kept": true, "cut": 11408, "taps": 2663, "obj": 14680.9, "t": 7.4}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 285, "kept": true, "cut": 11412, "taps": 2626, "obj": 14598.8, "t": 7.4}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 149, "kept": true, "cut": 11393, "taps": 2595, "obj": 14513.2, "t": 7.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 61, "kept": false, "cut": 11393, "taps": 2595, "obj": 14513.2, "t": 7.3}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 61, "kept": false, "cut": 11393, "taps": 2595, "obj": 14513.2, "t": 7.3}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 61, "kept": false, "cut": 11393, "taps": 2595, "obj": 14513.2, "t": 7.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 35, "kept": false, "cut": 11393, "taps": 2595, "obj": 14513.2, "t": 7.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 17, "kept": true, "cut": 11381, "taps": 2584, "obj": 14479.0, "t": 6.8}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 17, "kept": true, "cut": 11368, "taps": 2572, "obj": 14441.6, "t": 7.6}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 17, "kept": true, "cut": 11366, "taps": 2566, "obj": 14426.3, "t": 7.1}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 17, "kept": false, "cut": 11366, "taps": 2566, "obj": 14426.3, "t": 7.3}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 8, "kept": false, "cut": 11366, "taps": 2566, "obj": 14426.3, "t": 6.9}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 4, "kept": false, "cut": 11366, "taps": 2566, "obj": 14426.3, "t": 7.1}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 16, "moved": 2, "kept": false, "cut": 11366, "taps": 2566, "obj": 14426.3, "t": 7.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "round": 17, "moved": 1, "kept": false, "cut": 11366, "taps": 2566, "obj": 14426.3, "t": 6.8}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 11501, "taps": 2859, "obj": 15201.5}, "cut": 11366, "taps": 2566, "obj": 14426.3, "change_pct": -5.1}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 11519, "taps": 2971, "obj": 15472.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 297, "kept": true, "cut": 11405, "taps": 2813, "obj": 15023.6, "t": 8.3}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 297, "kept": true, "cut": 11375, "taps": 2724, "obj": 14796.5, "t": 8.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 297, "kept": true, "cut": 11360, "taps": 2673, "obj": 14667.9, "t": 7.6}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 297, "kept": true, "cut": 11353, "taps": 2623, "obj": 14547.6, "t": 7.0}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 131, "kept": true, "cut": 11348, "taps": 2594, "obj": 14477.2, "t": 7.4}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 44, "kept": true, "cut": 11343, "taps": 2590, "obj": 14464.2, "t": 7.3}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 12, "kept": true, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 7.0}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 4, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 6.9}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 4, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 7.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 4, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 4, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 6.9}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 4, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 4, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 7.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 4, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 7.2}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 2, "kept": false, "cut": 11341, "taps": 2589, "obj": 14460.5, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 1, "kept": true, "cut": 11341, "taps": 2588, "obj": 14458.1, "t": 7.0}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "round": 17, "moved": 1, "kept": false, "cut": 11341, "taps": 2588, "obj": 14458.1, "t": 6.9}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 11519, "taps": 2971, "obj": 15472.5}, "cut": 11341, "taps": 2588, "obj": 14458.1, "change_pct": -6.56}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 11869, "taps": 3162, "obj": 16174.3}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 316, "kept": true, "cut": 11789, "taps": 3050, "obj": 15856.8, "t": 8.4}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 316, "kept": true, "cut": 11791, "taps": 3000, "obj": 15743.2, "t": 8.0}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 316, "kept": true, "cut": 11803, "taps": 2961, "obj": 15662.5, "t": 8.1}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 316, "kept": true, "cut": 11807, "taps": 2914, "obj": 15557.5, "t": 8.0}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 277, "kept": true, "cut": 11824, "taps": 2899, "obj": 15535.7, "t": 7.8}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 162, "kept": false, "cut": 11824, "taps": 2899, "obj": 15535.7, "t": 8.1}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 158, "kept": true, "cut": 11819, "taps": 2895, "obj": 15522.8, "t": 7.7}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 122, "kept": false, "cut": 11819, "taps": 2895, "obj": 15522.8, "t": 7.7}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 79, "kept": true, "cut": 11771, "taps": 2847, "obj": 15376.3, "t": 7.8}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 79, "kept": false, "cut": 11771, "taps": 2847, "obj": 15376.3, "t": 7.8}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 39, "kept": true, "cut": 11750, "taps": 2828, "obj": 15316.9, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 39, "kept": false, "cut": 11750, "taps": 2828, "obj": 15316.9, "t": 7.9}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 19, "kept": true, "cut": 11733, "taps": 2810, "obj": 15262.8, "t": 7.8}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 19, "kept": true, "cut": 11719, "taps": 2798, "obj": 15224.6, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 19, "kept": true, "cut": 11717, "taps": 2792, "obj": 15209.3, "t": 7.4}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 19, "kept": true, "cut": 11714, "taps": 2786, "obj": 15193.3, "t": 7.9}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 17, "moved": 19, "kept": false, "cut": 11714, "taps": 2786, "obj": 15193.3, "t": 7.4}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 18, "moved": 9, "kept": false, "cut": 11714, "taps": 2786, "obj": 15193.3, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 19, "moved": 4, "kept": false, "cut": 11714, "taps": 2786, "obj": 15193.3, "t": 7.5}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 20, "moved": 2, "kept": false, "cut": 11714, "taps": 2786, "obj": 15193.3, "t": 7.6}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 21, "moved": 1, "kept": true, "cut": 11714, "taps": 2785, "obj": 15191.0, "t": 7.4}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "round": 22, "moved": 1, "kept": false, "cut": 11714, "taps": 2785, "obj": 15191.0, "t": 7.6}
+{"design": "bp_multi_tcad25", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 11869, "taps": 3162, "obj": 16174.3}, "cut": 11714, "taps": 2785, "obj": 15191.0, "change_pct": -6.08}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 13297, "taps": 2320, "obj": 15308.8}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 232, "kept": true, "cut": 13078, "taps": 2139, "obj": 14728.2, "t": 7.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 232, "kept": true, "cut": 13039, "taps": 2043, "obj": 14478.1, "t": 6.6}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 232, "kept": true, "cut": 13002, "taps": 1957, "obj": 14252.6, "t": 6.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 167, "kept": true, "cut": 12988, "taps": 1903, "obj": 14117.9, "t": 6.1}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 68, "kept": true, "cut": 12984, "taps": 1897, "obj": 14101.1, "t": 6.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 55, "kept": true, "cut": 12979, "taps": 1890, "obj": 14081.2, "t": 5.8}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 52, "kept": true, "cut": 12973, "taps": 1886, "obj": 14067.5, "t": 5.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 45, "kept": true, "cut": 12973, "taps": 1881, "obj": 14056.0, "t": 5.7}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 43, "kept": false, "cut": 12973, "taps": 1881, "obj": 14056.0, "t": 5.8}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 43, "kept": false, "cut": 12973, "taps": 1881, "obj": 14056.0, "t": 5.6}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 43, "kept": false, "cut": 12973, "taps": 1881, "obj": 14056.0, "t": 6.1}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 29, "kept": false, "cut": 12973, "taps": 1881, "obj": 14056.0, "t": 6.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 14, "kept": true, "cut": 12973, "taps": 1874, "obj": 14040.0, "t": 6.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 14, "kept": false, "cut": 12973, "taps": 1874, "obj": 14040.0, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 7, "kept": true, "cut": 12973, "taps": 1871, "obj": 14033.0, "t": 5.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 16, "moved": 7, "kept": false, "cut": 12973, "taps": 1871, "obj": 14033.0, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 17, "moved": 3, "kept": false, "cut": 12973, "taps": 1871, "obj": 14033.0, "t": 5.8}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "round": 18, "moved": 1, "kept": false, "cut": 12973, "taps": 1871, "obj": 14033.0, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 13297, "taps": 2320, "obj": 15308.8}, "cut": 12973, "taps": 1871, "obj": 14033.0, "change_pct": -8.33}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 13264, "taps": 2295, "obj": 15226.5}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 229, "kept": true, "cut": 13097, "taps": 2149, "obj": 14765.5, "t": 7.5}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 229, "kept": true, "cut": 13072, "taps": 2071, "obj": 14567.3, "t": 6.7}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 229, "kept": true, "cut": 13056, "taps": 2007, "obj": 14408.1, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 172, "kept": true, "cut": 13040, "taps": 1951, "obj": 14267.3, "t": 6.6}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 87, "kept": true, "cut": 13019, "taps": 1930, "obj": 14203.2, "t": 6.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 61, "kept": true, "cut": 13020, "taps": 1926, "obj": 14194.8, "t": 6.3}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 57, "kept": true, "cut": 13015, "taps": 1920, "obj": 14177.2, "t": 5.7}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 52, "kept": false, "cut": 13015, "taps": 1920, "obj": 14177.2, "t": 6.3}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 52, "kept": false, "cut": 13015, "taps": 1920, "obj": 14177.2, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 52, "kept": false, "cut": 13015, "taps": 1920, "obj": 14177.2, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 28, "kept": true, "cut": 13018, "taps": 1916, "obj": 14170.3, "t": 6.1}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 28, "kept": true, "cut": 13008, "taps": 1909, "obj": 14146.7, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 28, "kept": false, "cut": 13008, "taps": 1909, "obj": 14146.7, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 14, "kept": true, "cut": 13008, "taps": 1906, "obj": 14139.8, "t": 6.3}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 14, "kept": false, "cut": 13008, "taps": 1906, "obj": 14139.8, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 7, "kept": true, "cut": 13006, "taps": 1906, "obj": 14138.3, "t": 6.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 17, "moved": 7, "kept": true, "cut": 13004, "taps": 1905, "obj": 14134.5, "t": 6.3}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 18, "moved": 7, "kept": true, "cut": 13004, "taps": 1904, "obj": 14132.2, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 19, "moved": 7, "kept": false, "cut": 13004, "taps": 1904, "obj": 14132.2, "t": 6.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 20, "moved": 3, "kept": true, "cut": 13004, "taps": 1903, "obj": 14129.9, "t": 6.1}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 21, "moved": 3, "kept": false, "cut": 13004, "taps": 1903, "obj": 14129.9, "t": 6.1}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 22, "moved": 1, "kept": true, "cut": 13004, "taps": 1902, "obj": 14127.6, "t": 6.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "round": 23, "moved": 1, "kept": false, "cut": 13004, "taps": 1902, "obj": 14127.6, "t": 6.3}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 13264, "taps": 2295, "obj": 15226.5}, "cut": 13004, "taps": 1902, "obj": 14127.6, "change_pct": -7.22}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 13718, "taps": 2492, "obj": 16020.1}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 249, "kept": true, "cut": 13494, "taps": 2285, "obj": 15376.0, "t": 7.0}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 249, "kept": true, "cut": 13472, "taps": 2189, "obj": 15138.7, "t": 6.6}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 249, "kept": true, "cut": 13445, "taps": 2111, "obj": 14939.0, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 89, "kept": true, "cut": 13419, "taps": 2090, "obj": 14871.2, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 57, "kept": true, "cut": 13414, "taps": 2084, "obj": 14853.7, "t": 6.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 46, "kept": true, "cut": 13407, "taps": 2074, "obj": 14825.5, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 36, "kept": false, "cut": 13407, "taps": 2074, "obj": 14825.5, "t": 5.9}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 36, "kept": false, "cut": 13407, "taps": 2074, "obj": 14825.5, "t": 5.8}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 36, "kept": false, "cut": 13407, "taps": 2074, "obj": 14825.5, "t": 6.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 31, "kept": false, "cut": 13407, "taps": 2074, "obj": 14825.5, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 15, "kept": true, "cut": 13407, "taps": 2070, "obj": 14816.2, "t": 6.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 15, "kept": false, "cut": 13407, "taps": 2070, "obj": 14816.2, "t": 6.2}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 7, "kept": true, "cut": 13407, "taps": 2069, "obj": 14814.0, "t": 6.3}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 7, "kept": false, "cut": 13407, "taps": 2069, "obj": 14814.0, "t": 6.1}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 3, "kept": false, "cut": 13407, "taps": 2069, "obj": 14814.0, "t": 6.4}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 1, "kept": false, "cut": 13407, "taps": 2069, "obj": 14814.0, "t": 6.3}
+{"design": "ariane133_tcad25", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 13718, "taps": 2492, "obj": 16020.1}, "cut": 13407, "taps": 2069, "obj": 14814.0, "change_pct": -7.53}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 14796, "taps": 2720, "obj": 17353.0}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 272, "kept": true, "cut": 14567, "taps": 2512, "obj": 16702.8, "t": 8.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 272, "kept": true, "cut": 14549, "taps": 2431, "obj": 16503.0, "t": 7.5}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 272, "kept": true, "cut": 14509, "taps": 2337, "obj": 16256.8, "t": 6.9}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 87, "kept": true, "cut": 14491, "taps": 2308, "obj": 16176.6, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 39, "kept": true, "cut": 14487, "taps": 2302, "obj": 16159.8, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 27, "kept": true, "cut": 14485, "taps": 2300, "obj": 16153.8, "t": 7.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 24, "kept": true, "cut": 14485, "taps": 2299, "obj": 16151.5, "t": 7.1}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 23, "kept": false, "cut": 14485, "taps": 2299, "obj": 16151.5, "t": 6.9}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 23, "kept": false, "cut": 14485, "taps": 2299, "obj": 16151.5, "t": 6.8}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 23, "kept": false, "cut": 14485, "taps": 2299, "obj": 16151.5, "t": 6.9}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 23, "kept": false, "cut": 14485, "taps": 2299, "obj": 16151.5, "t": 6.6}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 17, "kept": false, "cut": 14485, "taps": 2299, "obj": 16151.5, "t": 7.1}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 8, "kept": true, "cut": 14483, "taps": 2296, "obj": 16143.0, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 8, "kept": false, "cut": 14483, "taps": 2296, "obj": 16143.0, "t": 7.1}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 4, "kept": false, "cut": 14483, "taps": 2296, "obj": 16143.0, "t": 6.9}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 16, "moved": 2, "kept": true, "cut": 14483, "taps": 2295, "obj": 16140.8, "t": 6.7}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 17, "moved": 2, "kept": false, "cut": 14483, "taps": 2295, "obj": 16140.8, "t": 7.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 18, "moved": 1, "kept": true, "cut": 14483, "taps": 2294, "obj": 16138.5, "t": 7.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "round": 19, "moved": 1, "kept": false, "cut": 14483, "taps": 2294, "obj": 16138.5, "t": 6.8}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 14796, "taps": 2720, "obj": 17353.0}, "cut": 14483, "taps": 2294, "obj": 16138.5, "change_pct": -7.0}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 14793, "taps": 2325, "obj": 16442.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 232, "kept": true, "cut": 14596, "taps": 2163, "obj": 15921.9, "t": 7.7}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 232, "kept": true, "cut": 14561, "taps": 2069, "obj": 15679.5, "t": 7.1}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 232, "kept": true, "cut": 14531, "taps": 1987, "obj": 15468.3, "t": 6.7}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 160, "kept": true, "cut": 14514, "taps": 1943, "obj": 15354.4, "t": 6.8}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 77, "kept": true, "cut": 14503, "taps": 1930, "obj": 15316.2, "t": 6.9}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 62, "kept": true, "cut": 14499, "taps": 1917, "obj": 15283.3, "t": 6.9}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 47, "kept": true, "cut": 14496, "taps": 1914, "obj": 15274.2, "t": 6.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 44, "kept": false, "cut": 14496, "taps": 1914, "obj": 15274.2, "t": 6.8}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 44, "kept": false, "cut": 14496, "taps": 1914, "obj": 15274.2, "t": 6.9}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 44, "kept": false, "cut": 14496, "taps": 1914, "obj": 15274.2, "t": 6.6}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 29, "kept": false, "cut": 14496, "taps": 1914, "obj": 15274.2, "t": 6.6}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 14, "kept": true, "cut": 14493, "taps": 1907, "obj": 15255.8, "t": 6.7}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 14, "kept": true, "cut": 14492, "taps": 1906, "obj": 15252.8, "t": 6.5}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 14, "kept": false, "cut": 14492, "taps": 1906, "obj": 15252.8, "t": 6.5}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 7, "kept": false, "cut": 14492, "taps": 1906, "obj": 15252.8, "t": 6.5}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 3, "kept": false, "cut": 14492, "taps": 1906, "obj": 15252.8, "t": 6.7}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "round": 17, "moved": 1, "kept": false, "cut": 14492, "taps": 1906, "obj": 15252.8, "t": 6.4}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 14793, "taps": 2325, "obj": 16442.2}, "cut": 14492, "taps": 1906, "obj": 15252.8, "change_pct": -7.23}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 13989, "taps": 2678, "obj": 16651.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 267, "kept": true, "cut": 13740, "taps": 2484, "obj": 16018.2, "t": 9.1}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 267, "kept": true, "cut": 13690, "taps": 2375, "obj": 15730.0, "t": 8.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 267, "kept": true, "cut": 13659, "taps": 2313, "obj": 15564.1, "t": 7.4}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 131, "kept": true, "cut": 13638, "taps": 2267, "obj": 15442.6, "t": 7.5}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 61, "kept": true, "cut": 13625, "taps": 2250, "obj": 15393.8, "t": 7.5}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 45, "kept": true, "cut": 13620, "taps": 2249, "obj": 15387.7, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 37, "kept": true, "cut": 13616, "taps": 2241, "obj": 15366.3, "t": 7.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 33, "kept": false, "cut": 13616, "taps": 2241, "obj": 15366.3, "t": 7.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 33, "kept": false, "cut": 13616, "taps": 2241, "obj": 15366.3, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 33, "kept": false, "cut": 13616, "taps": 2241, "obj": 15366.3, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 33, "kept": false, "cut": 13616, "taps": 2241, "obj": 15366.3, "t": 7.1}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 16, "kept": true, "cut": 13616, "taps": 2240, "obj": 15364.0, "t": 7.0}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 16, "kept": true, "cut": 13616, "taps": 2239, "obj": 15361.7, "t": 7.4}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 16, "kept": true, "cut": 13614, "taps": 2239, "obj": 15360.2, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 16, "kept": true, "cut": 13616, "taps": 2237, "obj": 15357.1, "t": 7.0}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 16, "kept": false, "cut": 13616, "taps": 2237, "obj": 15357.1, "t": 7.4}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 17, "moved": 8, "kept": true, "cut": 13614, "taps": 2233, "obj": 15346.4, "t": 7.2}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 18, "moved": 8, "kept": false, "cut": 13614, "taps": 2233, "obj": 15346.4, "t": 7.4}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 19, "moved": 4, "kept": false, "cut": 13614, "taps": 2233, "obj": 15346.4, "t": 6.6}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 20, "moved": 2, "kept": true, "cut": 13614, "taps": 2232, "obj": 15344.1, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 21, "moved": 2, "kept": false, "cut": 13614, "taps": 2232, "obj": 15344.1, "t": 7.3}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "round": 22, "moved": 1, "kept": false, "cut": 13614, "taps": 2232, "obj": 15344.1, "t": 7.5}
+{"design": "ariane136_tcad25", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 13989, "taps": 2678, "obj": 16651.2}, "cut": 13614, "taps": 2232, "obj": 15344.1, "change_pct": -7.85}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 0, "cut": 14856, "taps": 2295, "obj": 16420.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 1, "moved": 229, "kept": true, "cut": 14812, "taps": 2224, "obj": 16224.2, "t": 16.7}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 2, "moved": 229, "kept": true, "cut": 14804, "taps": 2203, "obj": 16169.9, "t": 15.9}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 3, "moved": 229, "kept": true, "cut": 14798, "taps": 2188, "obj": 16130.9, "t": 15.9}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 4, "moved": 206, "kept": false, "cut": 14798, "taps": 2188, "obj": 16130.9, "t": 15.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 5, "moved": 114, "kept": true, "cut": 14796, "taps": 2173, "obj": 16094.9, "t": 16.2}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 6, "moved": 114, "kept": true, "cut": 14796, "taps": 2172, "obj": 16092.6, "t": 15.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 7, "moved": 114, "kept": false, "cut": 14796, "taps": 2172, "obj": 16092.6, "t": 16.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 8, "moved": 57, "kept": true, "cut": 14795, "taps": 2167, "obj": 16080.3, "t": 16.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 9, "moved": 57, "kept": false, "cut": 14795, "taps": 2167, "obj": 16080.3, "t": 15.7}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 10, "moved": 28, "kept": true, "cut": 14795, "taps": 2165, "obj": 16075.8, "t": 16.2}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 11, "moved": 28, "kept": false, "cut": 14795, "taps": 2165, "obj": 16075.8, "t": 16.1}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 12, "moved": 14, "kept": false, "cut": 14795, "taps": 2165, "obj": 16075.8, "t": 16.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 13, "moved": 7, "kept": true, "cut": 14795, "taps": 2164, "obj": 16073.5, "t": 16.2}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 14, "moved": 7, "kept": true, "cut": 14795, "taps": 2163, "obj": 16071.1, "t": 15.0}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 15, "moved": 7, "kept": false, "cut": 14795, "taps": 2163, "obj": 16071.1, "t": 15.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 16, "moved": 3, "kept": false, "cut": 14795, "taps": 2163, "obj": 16071.1, "t": 16.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 17, "moved": 1, "kept": true, "cut": 14795, "taps": 2161, "obj": 16066.5, "t": 16.1}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "round": 18, "moved": 1, "kept": false, "cut": 14795, "taps": 2161, "obj": 16066.5, "t": 15.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 1, "final": true, "start": {"cut": 14856, "taps": 2295, "obj": 16420.5}, "cut": 14795, "taps": 2161, "obj": 16066.5, "change_pct": -2.16}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 0, "cut": 15191, "taps": 2492, "obj": 17124.8}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 1, "moved": 249, "kept": true, "cut": 15155, "taps": 2425, "obj": 16943.8, "t": 17.8}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 2, "moved": 249, "kept": true, "cut": 15147, "taps": 2404, "obj": 16889.5, "t": 18.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 3, "moved": 249, "kept": false, "cut": 15147, "taps": 2404, "obj": 16889.5, "t": 17.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 4, "moved": 124, "kept": true, "cut": 15144, "taps": 2398, "obj": 16873.4, "t": 17.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 5, "moved": 124, "kept": true, "cut": 15144, "taps": 2388, "obj": 16850.4, "t": 18.0}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 6, "moved": 124, "kept": true, "cut": 15143, "taps": 2384, "obj": 16840.5, "t": 17.1}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 7, "moved": 124, "kept": false, "cut": 15143, "taps": 2384, "obj": 16840.5, "t": 16.6}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 8, "moved": 62, "kept": false, "cut": 15143, "taps": 2384, "obj": 16840.5, "t": 16.1}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 9, "moved": 31, "kept": true, "cut": 15143, "taps": 2379, "obj": 16829.0, "t": 16.9}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 10, "moved": 31, "kept": true, "cut": 15142, "taps": 2379, "obj": 16828.2, "t": 16.6}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 11, "moved": 31, "kept": true, "cut": 15142, "taps": 2378, "obj": 16825.9, "t": 16.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 12, "moved": 31, "kept": true, "cut": 15142, "taps": 2369, "obj": 16805.2, "t": 18.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 13, "moved": 31, "kept": true, "cut": 15142, "taps": 2366, "obj": 16798.3, "t": 16.5}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 14, "moved": 31, "kept": false, "cut": 15142, "taps": 2366, "obj": 16798.3, "t": 17.7}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 15, "moved": 15, "kept": false, "cut": 15142, "taps": 2366, "obj": 16798.3, "t": 16.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 16, "moved": 7, "kept": false, "cut": 15142, "taps": 2366, "obj": 16798.3, "t": 17.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 17, "moved": 3, "kept": false, "cut": 15142, "taps": 2366, "obj": 16798.3, "t": 17.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "round": 18, "moved": 1, "kept": false, "cut": 15142, "taps": 2366, "obj": 16798.3, "t": 16.9}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 2, "final": true, "start": {"cut": 15191, "taps": 2492, "obj": 17124.8}, "cut": 15142, "taps": 2366, "obj": 16798.3, "change_pct": -1.91}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 0, "cut": 15255, "taps": 2392, "obj": 16942.8}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 1, "moved": 239, "kept": true, "cut": 15227, "taps": 2342, "obj": 16806.8, "t": 18.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 2, "moved": 239, "kept": true, "cut": 15223, "taps": 2317, "obj": 16746.3, "t": 16.2}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 3, "moved": 234, "kept": false, "cut": 15223, "taps": 2317, "obj": 16746.3, "t": 16.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 4, "moved": 119, "kept": true, "cut": 15222, "taps": 2309, "obj": 16727.2, "t": 15.8}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 5, "moved": 119, "kept": true, "cut": 15222, "taps": 2303, "obj": 16713.4, "t": 16.9}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 6, "moved": 119, "kept": true, "cut": 15221, "taps": 2298, "obj": 16701.2, "t": 16.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 7, "moved": 119, "kept": false, "cut": 15221, "taps": 2298, "obj": 16701.2, "t": 16.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 8, "moved": 59, "kept": true, "cut": 15221, "taps": 2293, "obj": 16689.7, "t": 17.0}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 9, "moved": 59, "kept": true, "cut": 15221, "taps": 2289, "obj": 16680.5, "t": 17.1}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 10, "moved": 59, "kept": false, "cut": 15221, "taps": 2289, "obj": 16680.5, "t": 16.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 11, "moved": 29, "kept": true, "cut": 15221, "taps": 2288, "obj": 16678.2, "t": 16.4}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 12, "moved": 29, "kept": true, "cut": 15221, "taps": 2286, "obj": 16673.5, "t": 17.0}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 13, "moved": 29, "kept": false, "cut": 15221, "taps": 2286, "obj": 16673.5, "t": 16.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 14, "moved": 14, "kept": true, "cut": 15221, "taps": 2285, "obj": 16671.2, "t": 15.3}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 15, "moved": 14, "kept": false, "cut": 15221, "taps": 2285, "obj": 16671.2, "t": 16.6}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 16, "moved": 7, "kept": false, "cut": 15221, "taps": 2285, "obj": 16671.2, "t": 17.0}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 17, "moved": 3, "kept": false, "cut": 15221, "taps": 2285, "obj": 16671.2, "t": 16.1}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "round": 18, "moved": 1, "kept": false, "cut": 15221, "taps": 2285, "obj": 16671.2, "t": 16.2}
+{"design": "bp_tcad25", "k": 256, "w": 10, "seed": 3, "final": true, "start": {"cut": 15255, "taps": 2392, "obj": 16942.8}, "cut": 15221, "taps": 2285, "obj": 16671.2, "change_pct": -1.6}
