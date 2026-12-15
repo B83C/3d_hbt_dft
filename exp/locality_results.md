@@ -21,6 +21,15 @@ at-speed points were not rerun (their references existed only on wn1).
 bp_quad's knee is at 100-200 um (its dies are 2.5 mm wide), coverage is flat in d, and d = inf reproduces the
 per-die runs exactly (700 and 622 dedicated cells).
 
+**bp_quad at speed and all 10 dies (2026-12-16).** wn1 came back with its full sweep intact (all 40 bp_quad points
+ok; `dsweep_res/table_full.txt`). Its stuck-at cell counts equal the fs rerun at every d (e.g. 31,030 / 25,288 at
+1 / 2 um on d0), so the two machines reproduce each other. bp_quad at-speed relative coverage stays 96.4-98.1 % at
+every d (d0 97.1-98.1 %, d1 96.4-97.8 %), within the sampling noise of the other dies.
+
+| d (um) | 1 | 2 | 5 | 10 | 20 | 50 | 100 | 200 | 500 | inf |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Dedicated-cell GE per signal, 10 dies pooled (incl. bp_quad) | 8.27 | 6.87 | 3.49 | 2.05 | 1.30 | 0.61 | 0.31 | 0.26 | 0.25 | 0.25 |
+
 | d | 1 um | 2 | 5 | 10 | 20 | 50 | 100 | 200 | 500 | inf |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Dedicated-cell GE per signal, 8 dies pooled | 8.13 | 7.21 | 4.66 | 2.84 | 1.65 | 0.76 | 0.49 | 0.43 | 0.43 | 0.41 |
