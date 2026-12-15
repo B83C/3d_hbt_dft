@@ -1,0 +1,1 @@
+{"die": "aes_k128_d0_muxr", "sampled": 50057, "sample_match": false, "used": 48941, "cov_used": 99.93, "ceil_used": 99.56, "split_only": 0, "both": 33, "ceil_only": 181, "rel": 100.0}

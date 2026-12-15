@@ -1,0 +1,1 @@
+{"die": "aes_k1024_d1_muxr", "sampled": 50018, "sample_match": false, "used": 48784, "cov_used": 99.92, "ceil_used": 99.62, "split_only": 0, "both": 38, "ceil_only": 149, "rel": 100.0}

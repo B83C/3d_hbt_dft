@@ -75,8 +75,15 @@ of the sample (`gran_filter.py`, `tf_loc.py --sites-file`). Table: `gran_res/cov
 - So across the range, the schemes differ in cost and timing, not coverage: ours 1.1-2.2 GE per signal and 2-4 ps
   per crossing; series-MUX reuse 4.1-8.5 GE and one MUX delay per crossing, with crossings per path growing to
   12-14 at gate-level density.
-- Not run: the random split (no locality; structural upper bound only), coverage for the full wrapper and MUX-reuse
-  schemes (assumed equal to ours: they observe every outbound net).
+- Not run: the random split (no locality; structural upper bound only).
+
+**Prior schemes' coverage on the same splits (2026-12-16, `gran_prior_fs.sh`, `gran_res/prior_vs_ours.txt`).**
+Stuck-at, same whole-design samples and references, all 5 designs x 5 splits x 2 dies (100 runs, none failed):
+series-MUX reuse (rule 2 + sharing, every outbound net not driven by a flip-flop observed) median 100.00 % (min
+99.99 %); full wrapper median 100.00 % (min 98.95 %, one point; the known wrapper-run grading artefact). Ours at the
+1 % budget: median 98.78 % (97.83-99.66 %), i.e. 1.2 points lower (range 0.3-2.2): the budget's trade. Observing
+every rule 1 + 2 tap instead (matrix readout at the same area, `matrix_results.md`) closes it to 99.9-100 %. So the
+prior schemes buy about 1 point of coverage at 3-15x the area per signal and one series MUX per crossing.
 
 - **Coarse cuts (<= 0.04 signals per cell): everything is cheap in absolute terms** (ours 0.5-10 %, MUX reuse
   2-33 %), but the schemes do not converge per signal: ours stays 2-5x cheaper.

@@ -1,0 +1,6 @@
+jsonl equal (without times): False
+times old {'parse': 26.7, 'die': 34.2, 'assign': 59.2, 'split': 59.5, 'atpg_grade': 939.6}
+times new {'parse': 26.7, 'die': 26.8, 'assign': 61.1, 'split': 56.9, 'atpg_grade': 926.9}
+sample.json True
+undetected.json True
+group benches + fault files identical: True 382

@@ -1,0 +1,1 @@
+{"die": "bp_be_tcad25_k128_d1_fw", "sampled": 49636, "sample_match": false, "used": 46685, "cov_used": 99.6, "ceil_used": 98.55, "split_only": 113, "both": 76, "ceil_only": 601, "rel": 99.75}

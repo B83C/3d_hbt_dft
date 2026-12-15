@@ -25,3 +25,18 @@ Stage times (s), x 1 -> x 4: parse 15 -> 126 (8.4x), die build 14 -> 301 (22x), 
 24 -> 384 (16x), ATPG + grading 157 -> 675 (4.3x). ATPG scales linearly; the die build and the output-group split
 scale superlinearly and are what to fix before 5 M-gate dies. Memory is linear (about 1.6 KB per primitive gate).
 Not run: a denser split to reach 500 k cross-die signals (step 2), or a genuinely large design.
+
+## Scaling fix (2026-12-16)
+
+Two quadratic steps removed from `scale.py`: the die constructor tested membership in the die-input *list* for every
+output (now a set), and the output-group split scanned all die inputs and the whole fault sample for every group (now
+an input-position index and a fault-by-site index, keeping the original order). Byte-identical results: ibex die 0
+(jsonl, sample, undetected list, all 32 group sub-netlists and fault files) and bp_quad 1x die 0 (382 group files;
+`scalefix_bpq_compare.txt`; the only jsonl difference is the new `ctl_own` field).
+
+| bp_quad x 4, die 0 | Before | After |
+|---|---|---|
+| Die build | 301 s | 140 s (about 5x the 1x time: linear) |
+| Group split | 384 s | 363 s (still about 6x for 4x: a superlinear part remains) |
+| Total wall time / peak memory | 1,810 s / 12.35 GB | 1,622 s / 11.7 GB |
+| Results | cov 87.86 %, 31,118 taps, 2,791 cells | identical |

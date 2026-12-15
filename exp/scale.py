@@ -92,6 +92,7 @@ class SparseDie:
         # die: net or gate -> die id (reuse_exp.read_partition), plus "__outdie__" for pseudo outputs
         self.gates: Gates = {g: v for g, v in gates.items() if die[g] == d}
         self.pis: list[Net] = [i for i in inputs if die.get(i) == d]
+        pis_set = set(self.pis)  # membership tests below: a list here made the constructor quadratic
         self.cut_in = sorted({i for g in self.gates for i in self.gates[g][1] if die.get(i) != d})
         off: set[Net] = set()  # this die's nets read on the other die
         for g, (_, ins) in gates.items():
@@ -100,17 +101,16 @@ class SparseDie:
         po_set = set(outputs)
         outdie: dict[Net, DieId] = die.get("__outdie__", {})
         self.pos: list[Net] = [o for o in outputs if outdie.get(o, die.get(o)) == d
-                    and (o in self.gates or o in self.pis)]
+                    and (o in self.gates or o in pis_set)]
         # Flip-flop data inputs on this die driven from the other die. No die gate reads them, so they
         # are not inbound nets for stuck-at (scan loads the state directly), but pre-bond they float, so
         # at-speed capture needs an injector on each (tf_loc.py --ffd-inject). Counted for area.
         self.ffd_in: list[Net] = [o for o in outputs if outdie.get(o, die.get(o)) == d
-                                  and o not in self.gates and o not in self.pis]
+                                  and o not in self.gates and o not in pis_set]
         cross_po = {o for o in outputs if o in self.gates and outdie.get(o, d) != d}
         # Outbound nets: driven on this die (by a gate or by a die input such as a flip-flop Q or a
         # chip input) and used on the other. Nets driven by die inputs were left out before 2026-12-03,
         # which left their faults unobserved and undercounted the cross-die signals.
-        pis_set = set(self.pis)
         self.cut_out: list[Net] = sorted({n for n in off if (n in self.gates or n in pis_set) and n not in po_set} | cross_po)
         self.order: list[Net] = self._topo()
         self.idx: dict[Net, int] = {g: k for k, g in enumerate(self.order)}
@@ -541,6 +541,9 @@ def main() -> None:
                     "lowest score first by --tap-rank")
     ap.add_argument("--tap-rank", choices=["private", "noderank"], default="noderank",
                     help="score for --tap-drop: private node count (as rule 3) or NodeRank error flow")
+    ap.add_argument("--ctl-own", action="store_true",
+                    help="every inbound net gets its own control cell (no sharing), e.g. one control-matrix bit each; "
+                         "observation as selected by --obs-select")
     ap.add_argument("--share-dist", type=float, default=math.inf,
                     help="locality: a net shares a cell only with nets within this Manhattan distance (um) of the "
                          "cell's anchor; needs <part>.xy, .ioxy and the bench in their gate order (DEF units: 2000/um)")
@@ -574,7 +577,7 @@ def main() -> None:
         base_l = a.part.split(":", 1)[1].rsplit(".die", 1)[0]
         loc = net_locations(D, base_l + ".xy", base_l + ".ioxy", gate_order)
         dmax = a.share_dist * 2000
-    if a.full_wrapper:
+    if a.full_wrapper or a.ctl_own:  # every inbound net its own control cell (full wrapper, or a control-matrix bit)
         ctl = {s: f"__wc{k}" for k, s in enumerate(D.cut_in)}
         nc = cu = len(ctl)
     else:
@@ -646,6 +649,10 @@ def main() -> None:
     # neighbouring outputs share logic: contiguous groups overlap far less than shuffled ones
     o = list(oo)
     sized_jobs: list[tuple[int, GroupJob]] = []  # (gates in the group's cone, job)
+    in_pos = {x: k for k, x in enumerate(ii)}  # input order, so each group's inputs keep the file order
+    by_site: dict[Net, list[int]] = collections.defaultdict(list)  # fault site -> positions in the sample
+    for k, f in enumerate(sample):
+        by_site[f[0]].append(k)
     size = math.ceil(len(o) / a.groups)
     for gi in range(a.groups):
         grp = o[gi * size:(gi + 1) * size]
@@ -653,7 +660,7 @@ def main() -> None:
             continue
         cg = cone_of_outputs(gg, grp)
         used = {i for g in cg for i in gg[g][1] if i not in gg} | {x for x in grp if x not in gg}
-        sub_in = [i for i in ii if i in used]
+        sub_in = sorted((i for i in used if i in in_pos), key=in_pos.__getitem__)
         sp = os.path.join(a.workdir, f"g{gi}.bench")
         with open(sp, "w") as f:
             f.write("".join(f"INPUT({i})\n" for i in sub_in))
@@ -662,7 +669,7 @@ def main() -> None:
                 t, ins = gg[g]
                 f.write(f"{g} = {t.lower()}\n" if t in ("VDD", "GND") else f"{g} = {t}({', '.join(ins)})\n")
         inset = set(sub_in)
-        mine = [f for f in sample if f[0] in cg or f[0] in inset]
+        mine = [sample[k] for k in sorted({k for x in (cg | inset) for k in by_site.get(x, ())})]
         in_group.update(mine)
         sized_jobs.append((len(cg), GroupJob(gi, sp, free & inset, mine, a.conflict_limit, a.sample_atpg)))
     del gg
@@ -704,7 +711,7 @@ def main() -> None:
                           observed=len(outs), q=a.q, new_cells=nc + no, ctl_cells=cu, obs_cells=ou,
                           faults_total=total, faults_sampled=n, groups=a.groups, group_gates_max=max(sizes),
                           group_gates_sum=sum(sizes), patterns_total=npat, cov=round(100 * p, 2), ci95=round(100 * ci, 2),
-                          full_wrapper=a.full_wrapper, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, tap_budget=budget, chain_nets=len(chain), ffd_inbound=len(D.ffd_in), share_ff_only=a.share_ff_only, share_dist=(None if a.share_dist == math.inf else a.share_dist), chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
+                          full_wrapper=a.full_wrapper, ctl_own=a.ctl_own, obs_select=a.obs_select, conflict_limit=a.conflict_limit, sample_atpg=a.sample_atpg, ff_chain=a.ff_chain, tap_budget=budget, chain_nets=len(chain), ffd_inbound=len(D.ffd_in), share_ff_only=a.share_ff_only, share_dist=(None if a.share_dist == math.inf else a.share_dist), chain_credited=len(credited), atpg_aborted=nab, undetected=len(und), undetected_where=dict(why),
                           undetected_gate_types=dict(kinds.most_common(6)), undetected_inside_cells=internal,
                           t={k: round(v, 1) for k, v in T.items()})), flush=True)
 
