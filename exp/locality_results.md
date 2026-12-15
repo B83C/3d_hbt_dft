@@ -9,7 +9,10 @@ the stuck-at scheme at its per-die budget (graded against the ceiling runs) and 
 the conflict-limit-100k undivided runs). Dedicated scan cells at 7 GE (sky130 `sdfxtp_1`). Table:
 `dsweep_res/table_partial.txt` (`dsana.py`: new cells / their GE per cross-die signal / stuck-at rel / at-speed rel).
 
-Dies: ibex, aes, jpeg, ariane133 (both dies, complete); bp_quad running (results to be added).
+Dies: ibex, aes, jpeg, ariane133 (both dies, complete). bp_quad: 21 of 40 points finished on wn1 before it went
+down (2026-12-15); its results are on wn1 and not reachable. The one point read before (d0, d = 1 um: 31,030
+dedicated cells, 8.31 GE per signal, stuck-at rel 97.7 %) matches the trend below. Rerun elsewhere if needed (its
+at-speed references existed only on wn1 too).
 
 | d | 1 um | 2 | 5 | 10 | 20 | 50 | 100 | 200 | 500 | inf |
 |---|---|---|---|---|---|---|---|---|---|---|
