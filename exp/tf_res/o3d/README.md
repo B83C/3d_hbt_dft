@@ -34,7 +34,10 @@ undivided design, over those detected in the undivided design. The undivided ref
 | Taps without rule 2 (per-die budget): 28.4 -> 32.1 % of outbound nets; almost all on jpeg d0 | +4,182 taps | +0.085 |
 | Injectors on flip-flop D inputs from the other die | 12,350 | +0.082 |
 | Flip-flop-only sharing: more dedicated cells | +51 | ~0 |
-| Launch capability on dedicated cells (estimate: a toggle/hold mux, about 2.5 GE each) | 3,008 cells | ~+0.07 |
+| Launch capability on dedicated control cells (estimate: a toggle/hold mux, about 2.5 GE each, on top of the cell) | 3,008 cells | ~+0.07 |
 
-Total about +0.24 GE per signal: 1.40 GE (stuck-at, TG injector) -> about 1.64 GE, 16.4 % of logic at the target,
-above the 10-15 % budget. The launch-cell cost is an estimate, not a drawn cell.
+Total about +0.24 GE per signal on top of the stuck-at scheme. **Corrected 2026-12-15:** the stuck-at scheme itself
+is 1.63 GE, not 1.40 GE, once its 3,711 dedicated scan cells (about 7 GE each, sky130 `sdfxtp_1`) are counted
+(`../../obs_results.md`, Cost). At-speed total: about 1.87 GE per signal, 18.7 % of logic, above the 10-15 %
+budget. Which cell costs what: 7 GE is the dedicated scan cell itself (needed for stuck-at too); 2.5 GE is the
+extra to make a dedicated control cell launch-capable (at-speed only). The 2.5 GE is an estimate, not a drawn cell.

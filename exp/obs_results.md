@@ -197,6 +197,13 @@ target (overhead below 1 - die yield, about 10-15 % at 85-90 % yield) only the T
 the top: at 14.0 % it pays off only while die yield is below about 86 % (break-even 14.8 % at 85 %, 10.0 % at
 90 %).
 
+
+**Correction (2026-12-15): dedicated scan cells were not counted.** The figures above count the injector and the
+tap XOR leaf only. Where disjoint-cone sharing finds no existing scan cell, a new dedicated scan cell is added
+(control or observation). At the per-die budget that is 3,711 cells over 24 dies (113,504 cross-die signals),
+at about 7 GE each (sky130 `sdfxtp_1`, 26.3 um2): **+0.23 GE per signal, so the per-die budget with the TG
+injector is 1.63 GE (16.3 % of logic), not 1.40 GE (14.0 %)**, above the 10-15 % budget. einvn_0: 2.18 GE.
+
 ## Related methods
 
 - Choosing where to observe is observation-point selection, as in test point insertion (Touba and McCluskey,
