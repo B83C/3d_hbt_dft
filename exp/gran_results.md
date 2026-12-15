@@ -5,6 +5,14 @@ assigned to two dies by size, the placer's own Open3DBench split (the realistic 
 cell-level split (labelled upper bound, no locality). Structural part: `part_gran.py`, `run_gran_fs.sh`,
 `part_res/gran.jsonl`. ATPG part (coverage per point) to follow on wn1.
 
+**Tap budget.** "1 % budget" is the same `--tap-budget F` as everywhere else (`scale.py`, `SparseDie.budget_drop`):
+after rules 1 + 2, drop the kept taps that protect the fewest private nodes until the private nodes given up reach
+F = 1 % of the observed nodes. The 24-die headline uses the same definition but picks F per die from {0, 0.5, 1,
+2} % to keep test coverage >= 97.5 % (28.4 % of outbound nets tapped; most dies at 1-2 %). Here F is fixed at 1 %
+for every split so the splits compare with each other; the ATPG part reports each point's coverage, which shows
+whether it clears 97.5 %. Rule 2 (no tap on flip-flop outputs crossing the die) is applied to the stuck-at points
+only; the at-speed points (`run_gtf.sh`) run with rule 2 off (`--no-ff-chain`), as the at-speed recipe requires.
+
 ## Cost model, per cross-die signal (sky130 GE)
 
 | Scheme | Components | Typical GE per signal |

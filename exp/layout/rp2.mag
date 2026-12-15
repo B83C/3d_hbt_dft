@@ -1,0 +1,85 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 0
+<< nwell >>
+rect -38 261 498 582
+<< pwell >>
+rect 4 21 456 157
+<< nmos >>
+rect 80 47 110 131
+rect 164 47 194 131
+rect 250 47 280 131
+rect 334 47 364 131
+<< ndiff >>
+rect 27 47 417 131
+<< ndiffc >>
+rect 35 72 69 106
+rect 205 72 239 106
+rect 375 72 409 106
+<< poly >>
+rect 164 21 194 47
+rect 164 131 194 233
+rect 152 167 206 233
+rect 250 21 280 47
+rect 250 131 280 343
+rect 238 277 292 343
+rect 80 21 110 47
+rect 80 131 110 403
+rect 68 337 122 403
+rect 334 21 364 47
+rect 334 131 364 473
+rect 322 407 376 473
+<< polycont >>
+rect 162 183 196 217
+rect 248 293 282 327
+rect 78 353 112 387
+rect 332 423 366 457
+<< locali >>
+rect 0 527 460 561
+rect 0 -17 460 17
+rect 162 167 196 233
+rect 248 277 282 343
+rect 78 337 112 403
+rect 332 407 366 473
+rect 35 56 69 122
+rect 375 56 409 122
+rect 205 -17 239 122
+<< viali >>
+rect 29 527 63 561
+rect 29 -17 63 17
+rect 121 527 155 561
+rect 121 -17 155 17
+rect 213 527 247 561
+rect 213 -17 247 17
+rect 305 527 339 561
+rect 305 -17 339 17
+rect 397 527 431 561
+rect 397 -17 431 17
+<< metal1 >>
+rect 0 496 460 592
+rect 0 -48 460 48
+<< labels >>
+flabel locali s 162 183 196 217 0 FreeSans 200 0 0 0 NETa
+port 1 nsew signal input
+flabel locali s 248 293 282 327 0 FreeSans 200 0 0 0 NETb
+port 2 nsew signal input
+flabel locali s 78 353 112 387 0 FreeSans 200 0 0 0 RWLa
+port 3 nsew signal input
+flabel locali s 332 423 366 457 0 FreeSans 200 0 0 0 RWLb
+port 4 nsew signal input
+flabel locali s 35 72 69 106 0 FreeSans 200 0 0 0 RBLa
+port 5 nsew signal output
+flabel locali s 375 72 409 106 0 FreeSans 200 0 0 0 RBLb
+port 6 nsew signal output
+flabel metal1 s 29 527 63 561 0 FreeSans 200 0 0 0 VPWR
+port 20 nsew power bidirectional abutment
+flabel metal1 s 29 -17 63 17 0 FreeSans 200 0 0 0 VGND
+port 21 nsew ground bidirectional abutment
+flabel nwell s 29 527 63 561 0 FreeSans 200 0 0 0 VPB
+port 22 nsew power bidirectional
+flabel pwell s 29 -17 63 17 0 FreeSans 200 0 0 0 VNB
+port 23 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 460 544
+<< end >>

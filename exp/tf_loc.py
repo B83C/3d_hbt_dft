@@ -130,8 +130,9 @@ def main() -> None:
     rng = random.Random(a.seed)
     pool = sorted(set(D.order) | {i for i in D.pis if i in D.users})
     sites = sorted(rng.sample(pool, min(a.sites, len(pool))))
-    if a.sites_file:
-        sites = sorted(json.load(open(a.sites_file)))
+    if a.sites_file:  # e.g. a whole-design sample: keep the sites on this die (all of them in --full mode)
+        want = set(json.load(open(a.sites_file)))
+        sites = sorted(want) if a.full else sorted(want & set(pool))
     tag = os.path.basename(a.base) + f"_d{a.die}_" + ("full" if a.full else ("all" if a.no_select else f"tb{a.tap_budget}"))
     rename: dict[Net, Net] = {}
     ctl: dict[Net, str] = {}

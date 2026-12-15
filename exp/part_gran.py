@@ -12,10 +12,12 @@ TG injector 0.75 (drawn 4-bit cell). Per die (both dies summed per split):
   wrapper   full wrapper, no sharing: 10 per inbound net (scan cell + series MUX) + 7 per outbound net
 Crossings: longest number of die crossings on a combinational path (flip-flop/input to flip-flop/output) and the
 mean over endpoints; a series-MUX scheme pays one MUX delay per crossing.
-usage: part_gran.py EXPDIR base OUTDIR CONFIG die_um2   -> one JSON line per split
+usage: part_gran.py EXPDIR base OUTDIR CONFIG die_um2 [SAVEDIR] [--structural-skip]  -> one JSON line per split
+SAVEDIR: also write each split as SAVEDIR/<design>_<split>.die / .iodie (for the ATPG part)
 """
 import sys, collections, random, json, os, math
 exp, base, outd, cfg, area_um2 = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5])
+SAVEDIR = sys.argv[6] if len(sys.argv) > 6 else None
 sys.path.insert(0, exp)
 import kahypar  # pyright: ignore[reportMissingImports]
 from prebond_exp import parse_bench
@@ -108,6 +110,10 @@ def crossings(part):
 
 def evaluate(dv, label, k=None):
     pfx = to_files(dv, label) if dv is not None else base
+    if SAVEDIR and dv is not None:
+        tag_ = f"{os.path.basename(base)}_{'k' + str(k) if k else 'random'}"
+        for ext in (".die", ".iodie"):
+            open(os.path.join(SAVEDIR, tag_ + ext), "w").write(open(pfx + ext).read())
     part = read_partition(pfx + ".die", g, i)
     ffd_all = ffq
     tot = collections.Counter()
