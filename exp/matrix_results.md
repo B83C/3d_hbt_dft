@@ -41,7 +41,8 @@ Idea: put PMOS read ports in the empty n-well half on bitlines precharged low, a
   PMOS strip beside the NMOS one: 4 taps in 9 sites, 0.75 GE per tap instead of 0.83 (-10 %). Not drawn.
 - **Speed.** 64-cell column, minimum PMOS ports (W/L 0.42/0.15, two in series), NMOS precharge to ground and weak
   NMOS keeper: holding a 0 is fine at all corners, but reading a 1 does not complete within 6.75 ns at tt or ss and
-  takes 4.6 ns at ff 85 C (NMOS ports: 1.1-2.1 ns). Wider PMOS ports would fix the speed but eat the area gain.
+  takes 4.6 ns at ff 85 C (NMOS ports: 1.1-2.1 ns). A weaker keeper (L 2 um) gives 5.5 ns at tt and still no read
+  at ss within the window. Wider PMOS ports would fix the speed but eat the area gain.
 
 ## Cost on 24 dies (single area model: `area_model.py` -> `am64.jsonl`, `am128.jsonl`)
 
